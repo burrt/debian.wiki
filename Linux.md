@@ -1,17 +1,53 @@
 
+
+## Initialisation functions - .ctors, .dtors, .init
+
+* Constructors - initialisation routines - functions to initialise data in the program when the program is started ie. before main()
+    * called in reverse order
+* Destructors - termination routines - that are called when the program terminates
+    * called in forward order
+* The linker must generate a list of these constructors/descructors __CTOR_LIST__ and the exec file format traverses these lists at startup/exit.
+* Sections .ctors and .dtors and usually set aside for these lists
+* On systems that support .init, parts of crtstuff.c are compiled into that section. The program is linked by the gcc driver by:
+   `ld -o output_file crti.o crtegin.o ... -lgcc crtend.o crtn.o`
+* The prologue of a function `__init` appears in the .init section of crti.o
+* The epilogue `__fini` appears in crtn.o
+* The objects crtbegin.o and crtend.o are (for most targets) compiled from crtstuff.c.
+  They contain, among other things, code fragments within the .init and .fini sections that branch to routines in the .text section.
+  The linker will pull all parts of a section together, which results in a complete __init function that invokes the routines we need at startup.
+* If **no** .init section is available, gcc compiles any function called main, it inserts a procedure call to __main as the first executable code after the function prologue. The __main fcuntion is degined in libhcc2.c and runs the global constructors.
+* The last method *doesn't* use arbitrary sections nor the GNU linker. This is useful for dynamic linking and when using file formats the linker doesn't support eg. ECOFF.
+    * The initialisation and termination functions are recognised by their names.
+    * An extra program called `collect2` which pretends to be the linker (as the GNU linked is not called) ie. it does the same as the original linker but also arranges to include the vectors of initialisation and terminations functions.
+    * These functions are called via `__main`.
+    * `use_collect2` needs to be defined in the target in `config.gcc`
+
+## GOT: Global Offset Table
+
+
+
+## PIC: Position Independent Code
+
+
 ## Static, shared, dynamic libraries
+
+`.so` files are dynamic libraries. The suffix stands for "shared object", because all the applications that are linked with the library use the same file, rather than making a copy in the resulting executable.
+
+`.a` files are static libraries. The suffix stands for "archive", because they're actually just an archive (made with the ar command -- a predecessor of tar that's now just used for making libraries) of the original .o object files.
+
+`.la` files are static libraries used by the GNU "libtools" package. You can find more information about them in this question: What is libtool's .la file for?
 
 
 ## ABI - Application Binary Interface
-* Is the interface between two program modules, one of which is often a library or operating system, at the level of machine code. 
+* Is the interface between two program modules, one of which is often a library or operating system, at the level of machine code.
 * An ABI determines such details as how functions are called and in which binary format information should be passed from one program component to the next, or to the OS eg. system call.
 * Adhering to ABIs (which may or may not be officially standardized) is usually the job of the compiler, OS or library writer, but application programmers may have to deal with ABIs directly when writing programs in a mix of programming languages, using foreign function call interfaces between them.
 * ABIs differ from application programming interfaces (APIs), which similarly define interfaces between program components, but at the source code level.
 
 #### Responsible for:
 * the sizes, layout, and alignment of data types
-* the calling convention, which controls how functions' arguments are passed and return values retrieved; 
-    * eg. whether all parameters are passed on the stack or some are passed in registers, which registers are used for which function parameters 
+* the calling convention, which controls how functions' arguments are passed and return values retrieved;
+    * eg. whether all parameters are passed on the stack or some are passed in registers, which registers are used for which function parameters
     * whether the first function parameter passed on the stack is pushed first or last onto the stack
 * how an application should make system calls to the operating system and, if the ABI specifies direct system calls rather than procedure calls to system call stubs, the system call numbers
 * in the case of a complete operating system ABI, the binary format of object files, program libraries and so on.
@@ -23,7 +59,7 @@
 * Big-End or MSB to low address
 * Assuming byte aligned ie. if it were word aligned - there wouldn't be a change to the example below
 
-```           
+```
 0x11223300 : aabbccdd // byte aligned
 
 address     offset
@@ -34,7 +70,7 @@ address     offset
 #### Little Endian
 * Little-End or LSB to low address
 
-```           
+```
 0x11223300 : aabbccdd // byte aligned
 
 address     offset
@@ -49,7 +85,7 @@ address     offset
     * Specifics the arch, machine, endianness, 32/64 bitness
     * Specifes where the SHT, PHT are located
 2. Program Header Table
-    * The program header table tells the system how to create a process image. 
+    * The program header table tells the system how to create a process image.
     * It is found at file offset *e_phoff*, and consists of *e_phnum* entries, each with size *e_phentsize*
 3. All the sections - .text, .data, .bss etc.
     * The ELF binary contains all the necessary data to execute
