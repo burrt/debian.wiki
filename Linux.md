@@ -22,6 +22,13 @@
     * These functions are called via `__main`.
     * `use_collect2` needs to be defined in the target in `config.gcc`
 
+### ctors dtors
+
+   Both crt0/crt1 do the same thing, basically do what is needed before calling main() (like initializing stack, setting irqs, etc.). You should link with one or the other but not both. They are not really libraries but really inline assembly code.
+
+* `crt1.o` is used on system that support constructors and destructors (functions called before and after main and exit). In this case main is treated like a normal function call.
+* `crt0.o` is used on systems that does not support constructors/destructors.
+
 ## GOT: Global Offset Table
 
 
