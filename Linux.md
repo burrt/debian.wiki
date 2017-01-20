@@ -1,21 +1,21 @@
 
 
-## Initialisation functions - .ctors, .dtors, .init
+## Initialisation functions - .ctors, .dtors, .init/.init_array
 
 * Constructors - initialisation routines - functions to initialise data in the program when the program is started ie. before main()
     * called in reverse order
 * Destructors - termination routines - that are called when the program terminates
     * called in forward order
-* The linker must generate a list of these constructors/descructors __CTOR_LIST__ and the exec file format traverses these lists at startup/exit.
+* The linker must generate a list of these constructors/descructors `__CTOR_LIST__` and the exec file format traverses these lists at startup/exit.
 * Sections .ctors and .dtors and usually set aside for these lists
 * On systems that support .init, parts of crtstuff.c are compiled into that section. The program is linked by the gcc driver by:
    `ld -o output_file crti.o crtegin.o ... -lgcc crtend.o crtn.o`
-* The prologue of a function `__init` appears in the .init section of crti.o
-* The epilogue `__fini` appears in crtn.o
+* The *prologue* of a function `__init` appears in the .init section of crti.o
+* The *epilogue* `__fini` appears in crtn.o
 * The objects crtbegin.o and crtend.o are (for most targets) compiled from crtstuff.c.
-  They contain, among other things, code fragments within the .init and .fini sections that branch to routines in the .text section.
-  The linker will pull all parts of a section together, which results in a complete __init function that invokes the routines we need at startup.
-* If **no** .init section is available, gcc compiles any function called main, it inserts a procedure call to __main as the first executable code after the function prologue. The __main fcuntion is degined in libhcc2.c and runs the global constructors.
+  They contain, among other things, code fragments within the .init and .fini sections that branch to routines in the `.text` section.
+  The linker will pull all parts of a section together, which results in a complete `__init` function that invokes the routines we need at startup.
+* If **no** `.init` section is available, gcc compiles any function called main, it inserts a procedure call to __main as the first executable code after the function prologue. The __main function is designed in libhcc2.c and runs the global constructors.
 * The last method *doesn't* use arbitrary sections nor the GNU linker. This is useful for dynamic linking and when using file formats the linker doesn't support eg. ECOFF.
     * The initialisation and termination functions are recognised by their names.
     * An extra program called `collect2` which pretends to be the linker (as the GNU linked is not called) ie. it does the same as the original linker but also arranges to include the vectors of initialisation and terminations functions.
@@ -28,6 +28,43 @@
 
 * `crt1.o` is used on system that support constructors and destructors (functions called before and after main and exit). In this case main is treated like a normal function call.
 * `crt0.o` is used on systems that does not support constructors/destructors.
+
+
+### .init_array
+
+* Why did .init_array turn up?
+
+    We added .init_array/.fini_array in order to blend the SVR4 version of .init, which contained actual code, with the HP-UX version, which contained function pointers and used a DT_INIT_SZ entry in the dynamic array rather than prologue and epilogue pieces contributed from crt*.o files. The HP-UX version was seen as an improvement, but it wasn't compatible, so we renamed the sections and the dynamic table entries so that the two versions could live side-by-side and implementations could transition slowly from one to the other.
+    
+    On HP-UX, we used .init/.init_array for static constructors, and they registered the corresponding static destructors on a special atexit list, rather than adding destructors to .fini_array, so that we could handle destructors on dlclose() events properly (subject to your interpretation of "properly" in that context)
+The order of execution differs between .ctors and .init_array
+
+* Backwarding order of .ctors section
+
+    Some programs may implicitly rely on the fact that global constructors in archives linked later are run before constructors in the object linked against those archives. That is, given
+`g++ foo.o -lbar`
+where bar is a static archive, not a shared library, then currently the global constructors in objects pulled in from libbar.c will be executed before the global constructors in foo.o. That was an intentional choice because it is more likely to be correct than the reverse. However, the C++ standard does not guarantee it, so any programs which relies on this ordering is technically invalid.
+Problem of backwarding order of .ctors
+
+A lot of work was done in both GNU ld and gold to move constructors from .ctors to .init_array, all to improve startup latency for Firefox
+
+Using `.init_array/.fini_array` instead of `.ctors/.dtors` removes the need for:
+* the associated (relative) relocations
+* avoids the backwards disk seeks on startup (since while .ctors are processed backwards, .init_array is processed forward).
+
+#### Transition from .ctors to .init_array
+
+The mainline versions of both GNU `ld` and `gold` now put `.ctors` sections into `.init_array` sections, and put `.dtors` sections into `.fini_array` sections.
+
+#### ARM
+
+ARM EABI has been using `.init_array` from day one.
+Comment: Nevertheless the default linker script contains a .ctors output section.
+
+#### GCC configuration
+
+One option you have is to configure gcc with `--disable-initfini-array`.
+
 
 ## GOT: Global Offset Table
 
