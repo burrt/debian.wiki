@@ -36,8 +36,8 @@
 
     We added .init_array/.fini_array in order to blend the SVR4 version of .init, which contained actual code, with the HP-UX version, which contained function pointers and used a DT_INIT_SZ entry in the dynamic array rather than prologue and epilogue pieces contributed from crt*.o files. The HP-UX version was seen as an improvement, but it wasn't compatible, so we renamed the sections and the dynamic table entries so that the two versions could live side-by-side and implementations could transition slowly from one to the other.
     
-    On HP-UX, we used .init/.init_array for static constructors, and they registered the corresponding static destructors on a special atexit list, rather than adding destructors to .fini_array, so that we could handle destructors on dlclose() events properly (subject to your interpretation of "properly" in that context)
-The order of execution differs between .ctors and .init_array
+    On HP-UX, we used .init/.init_array for static constructors, and they registered the corresponding static destructors on a special atexit list, rather than adding destructors to `.fini_array`, so that we could handle destructors on dlclose() events properly (subject to your interpretation of "properly" in that context)
+The order of execution differs between `.ctors` and `.init_array`
 
 * Backwarding order of .ctors section
 
@@ -95,32 +95,6 @@ One option you have is to configure gcc with `--disable-initfini-array`.
     * whether the first function parameter passed on the stack is pushed first or last onto the stack
 * how an application should make system calls to the operating system and, if the ABI specifies direct system calls rather than procedure calls to system call stubs, the system call numbers
 * in the case of a complete operating system ABI, the binary format of object files, program libraries and so on.
-
-
-## Endianness
-
-#### Big Endian
-* Big-End or MSB to low address
-* Assuming byte aligned ie. if it were word aligned - there wouldn't be a change to the example below
-
-```
-0x11223300 : aabbccdd // byte aligned
-
-address     offset
-            00 01 02 03
-0x11223300: aa bb cc dd
-```
-
-#### Little Endian
-* Little-End or LSB to low address
-
-```
-0x11223300 : aabbccdd // byte aligned
-
-address     offset
-            00 01 02 03
-0x11223300: dd cc bb aa
-```
 
 ## ELF
 
