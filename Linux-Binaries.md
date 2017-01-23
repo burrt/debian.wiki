@@ -98,16 +98,19 @@ One option you have is to configure gcc with `--disable-initfini-array`.
 
 ## ELF
 
-#### Consists of these main sections:
+### Consists of these main sections:
 1. ELF Header
     * Specifics the arch, machine, endianness, 32/64 bitness
-    * Specifes where the SHT, PHT are located
+    * Specifies where the SHT, PHT are located
 2. Program Header Table
     * The program header table tells the system how to create a process image.
     * It is found at file offset *e_phoff*, and consists of *e_phnum* entries, each with size *e_phentsize*
-3. All the sections - .text, .data, .bss etc.
+3. All the sections - `.text`, `.data`, `.bss`, `.ctors` etc.
     * The ELF binary contains all the necessary data to execute
     * Libraries can be compiled within the ELF with the `-static` flag
+    * `.bss` is not actually included in the ELF
+        * It only specifies the size and assumes the space at the address is initialised to zero
+        * If you check the flags, there is no `ALLOC`
 4. Section Header Table
     * This lists all the different sections and where they are found
     * Also lists the virtual addresses they are mapped to, type of section eg. ALLOC
