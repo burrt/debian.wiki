@@ -11,7 +11,7 @@ int main(int argc, char** argv)
     unsigned int bmp_image_size = 262144;
 
     if(alloc_pixels(&input_image, bmp_image_size) == NO_ERROR)
-        printf("\nPoint2: Memory allocated: %d bytes",_msize(input_image));
+        printf("Point2: Memory allocated: %d bytes",_msize(input_image));
 }
 
 signed char alloc_pixels(unsigned char **ptr, unsigned int size) 
@@ -20,9 +20,9 @@ signed char alloc_pixels(unsigned char **ptr, unsigned int size)
     *ptr = NULL; 
     *ptr = (unsigned char*)malloc(size); 
     if(*ptr== NULL) {
-        printf("\nERROR: Memory allocation did not complete successfully!"); 
+        printf("ERROR: Memory allocation did not complete successfully!"); 
     } 
-    printf("\nPoint1: Memory allocated: %d bytes",_msize(*ptr));
+    printf("Point1: Memory allocated: %d bytes",_msize(*ptr));
 } 
 ```
 
