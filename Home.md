@@ -1,9 +1,9 @@
 ## Random stuff
 
-#### Exiting VIM - holy ****
+### Exiting VIM - holy ****
 `$ :wq` or `$ :x`
 
-#### Making scripts 
+### Making scripts 
 
 * Create your `~/bin` directory
 * In your `.bashrc`, add it to your `PATH=$PATH:~/bin`
@@ -11,13 +11,21 @@
 * Give it exec permissions: `chmod +x script`
 
 
-#### Clear the Terminal's search history
-```
-    history -c      # or 
-    reset
-```
+### Clear the Terminal's search history
 
-#### STDIN etc.
+`history -c` or `reset`
+
+### Time command: real, user, sys
+
+* User
+    * for loop etc. no syscalls
+* Sys 
+    * Time spend in syscalls: read/write/fork etc.
+* Read
+    * User + Sys
+    * Sometimes not exact; `fork()`, the program might not be "executing" at all
+
+### STDIN etc.
 
 |Integer value 	      | Name 	        | <unistd.h> symbolic constant | <stdio.h> file stream |
 | ------------------  | ----------------|------------------------------|-----------------------|
