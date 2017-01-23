@@ -8,14 +8,16 @@
 - DO NOT write to same signal in 2 different processes!
 - DO NOT have a 'reset' signal in Combinational logic!
 - DO NOT write to **registers** in Combinational processes! Creates latches and are **unsynthesisable**!
-- **Variables** update immediately, **Signals** update on its last assignment
+- **Variables** update immediately
+- **Signals** update on its last assignment
 - Sequential logic **only** needs (clk, reset)
 - Natural vs integer : unsigned vs either 
 
 ```vhdl
     -- Cominbation Logic rule:
-	-- Must have a sensitivity list containing all the signals which it reads (inputs), and 
+	-- Must have a sensitivity list containing all the signals which it reads (inputs)
 	-- Must always update the signals which it assigns (outputs):
+        -- Only for simulation to work correctly
 
     process (A, B, SEL)
     begin
@@ -30,7 +32,7 @@
 
 ```vhdl
     variable s : line;
-    write(s, string'("ASSERT loadstoreaddr = 0x"));
+    write(s, string'("Writing to console"));
     hwrite(s, loadstore_addr);
     writeline(output, s);
  ```
