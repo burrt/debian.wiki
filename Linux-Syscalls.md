@@ -1,11 +1,13 @@
 ## malloc()
 
-Alloc memory to heap. If the heap is not big enough, brk() syscall to alloc more. Since the stack is limited (~8MB) and the variable needs to survive 
-- migth have to memset() later?
+* Alloc memory to heap (grows towards high addresses). If the heap is not big enough, `malloc` will internally call `set_brk()` syscall to alloc more. 
+* Since the stack is limited and the variable needs to survive after invocation.
+* Also for obfuscation eg. a function implements the allocation of a ptr that isn't exposed to the caller.
 
 ## calloc()
 
-It initialises the buffer/memory. Now if you zero intialise, this large chunk of data won't necessary be mapped to physical memory but rather only 1 block will be mapped. The PT will allocate the pages required but mark it as READ-ONLY so it will essentially map to physical memory when required. And therefore this prevents large blocks of data being mapped to physical memory at one time. 
+* It initialises the buffer/memory. Now if you **zero** intialise, this large chunk of data won't necessary be mapped to physical memory but rather only **1** block will be mapped. 
+* The PT will allocate the pages required but mark it as READ-ONLY so it will essentially map to physical memory when required. And therefore this prevents large blocks of data being mapped to physical memory at one time. 
 
 ## Get number of bytes allocated
 
@@ -30,7 +32,7 @@ fork() creates a new process by duplicating the calling process. The new process
 
 - The child has its own unique process ID, and this PID does not match the ID of any existing process group (setpgid(2)). 
 - The child's parent process ID is the same as the parent's process ID. 
-- The child does not inherit its parent's memory locks (mlock(2), mlockall(2)). 
+- The child does not inherit its parent's memory locks (`mlock(2)`, `mlockall(2)`). 
 - Process resource utilizations (getrusage(2)) and CPU time counters (times(2)) are reset to zero in the child. 
 - The child's set of pending signals is initially empty (sigpending(2)). 
 - The child does not inherit semaphore adjustments from its parent (semop(2)). 
