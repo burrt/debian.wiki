@@ -1,3 +1,28 @@
+## Endianness
+
+#### Big Endian
+* Big-End or MSB to low address
+* Assuming byte aligned ie. if it were word aligned - there wouldn't be a change to the example below
+
+```
+0x11223300 : aabbccdd // byte aligned
+
+address     offset
+            00 01 02 03
+0x11223300: aa bb cc dd
+```
+
+#### Little Endian
+* Little-End or LSB to low address
+
+```
+0x11223300 : aabbccdd // byte aligned
+
+address     offset
+            00 01 02 03
+0x11223300: dd cc bb aa
+```
+
 ## Byte/word addressing
 
 * Byte addressable: 
