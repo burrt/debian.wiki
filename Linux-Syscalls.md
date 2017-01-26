@@ -3,6 +3,15 @@
 * Alloc memory to heap (grows towards high addresses). If the heap is not big enough, `malloc` will internally call `set_brk()` syscall to alloc more. 
 * Since the stack is limited and the variable needs to survive after invocation.
 * Also for obfuscation eg. a function implements the allocation of a ptr that isn't exposed to the caller.
+* Internally it might call:
+    * `sbrk()` for glibc - this usualyl does it in the following sequence
+        ```
+            heap_ptr = sbrk(0)
+            heap_ptr = sbrk(100)
+        ```
+    * `sbrk()` is used for incrementing the heap ptr
+    * If `brk(addr)` is called, this **sets** the heap pointer to addr
+    * Both `sbrk()` and `brk()` call `syscall_brk()` which should return a valid address in the heap
 
 ## calloc()
 
