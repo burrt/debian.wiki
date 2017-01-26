@@ -1,3 +1,11 @@
+
+## UART - Universal Asynchronous Receiver/Transmitter
+
+- translates between parallel and serial forms (eg. serial port, store in shift register)
+- so data from a serial port can be stored in a buffer (before OS interrupts and attempts to read/flush this buffer)
+- can be two/one way: simplex (one way), full duplex (both devices can transfer), half duplex (devices take turn in transfer)
+
+
 ## Endianness
 
 #### Big Endian
