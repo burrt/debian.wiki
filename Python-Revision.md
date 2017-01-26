@@ -7,9 +7,9 @@
 
 ## Numbers:
 
-- usual `>>>python 3*3.1 + 2`
+- usual `>>>3*3.1 + 2`
 - space `_` uses last printed expression eg.
-  ```
+  ```python
   >>> tax = 12.5 / 100
   >>> price = 100.50
   >>> price * tax
@@ -23,33 +23,33 @@
 
 ## Strings: *not* mutable!
 
-- you can use double qutoes "" instead of single if you have "isn't"
+- you can use double quotes "" instead of single if you have "isn't"
 - some example:
-  ```
-  >>> s = 'First line.\nSecond line.'          # \n means newline
-  >>> s                                        # without print, \n is included in the output
+```python
+   >>> s = 'First line.\nSecond line.'          # \n means newline
+   >>> s                                        # without print, \n is included in the output
   'First line.\nSecond line.'
-  >>> print s  # with print, \n produces a new line
+  >>> print s                                   # with print, \n produces a new line
   First line.
   Second line.
-  ```
+```
 - ignore auto "\n" conversion:
-  ```
+```python
   >>> print r'C:\some\name'                    # note the r before the quote
   C:\some\name
-  ```
+```
 - multiple prints:
-  ```
+```python
   >>> 3 * 'un' + 'ium'                         # 3 times 'un', followed by 'ium'
   'unununium'
-  ```
+```
 - concat variables and strings
-  ```
+```python
   >>> prefix + 'thon'
   'Python'
-  ```
+```
 - indexing strings:
-  ```
+```python
   >>> word = 'Python'
   >>> word[5]                                   # character in position 5
   'n'
@@ -60,20 +60,20 @@
   >>> word[0] = 'J'                             # ERROR: python strings are immutable!
   >>> 'J' + word[1:]                            # need to append or create a new variable for 'J'
   'Jython'
-  ```
+```
 - some functions on strings:
   - len()
-  - u'somestring'                               # convert to unicode? ur'string' with raw mode
-    ```
-    >>> s = 'supercalifragilisticexpialidocious'
-    >>> len(s)
-    34
-    ```
+  - `u'somestring'`                             # convert to unicode? ur'string' with raw mode
+```python
+      >>> s = 'supercalifragilisticexpialidocious'
+      >>> len(s)
+      34
+```
 
 ## Lists: mutable!
 
 - can be sliced + indexed + concatenated
-  ```
+```python
   >> squares = [1, 4, 9, 16, 25]
   >>> squares
   [1, 4, 9, 16, 25]
@@ -84,9 +84,9 @@
   >>> cubes.append(7 ** 3)                       # and the cube of 7
   >>> cubes
   [1, 8, 27, 64, 125, 343]
-  ```
+```
 - can be sliced and cleared entirely
-  ```
+```python
   >>> letters[2:5] = ['C', 'D', 'E']
   >>> letters[:] = []
   >>> letters
@@ -100,14 +100,14 @@
   ['a', 'b', 'c']
   >>> x[0][1]
   'b'
-  ```
+```
 
 ### Bit manipulation
 
 ```python
->>> "cd".encode("hex")
-    '6364'
->>> hex(10)
-    0xa
+  >>> "cd".encode("hex")
+  '6364'
+   >>> hex(10)
+   0xa
 ```
 
