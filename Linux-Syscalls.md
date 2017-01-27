@@ -5,10 +5,10 @@
 * Also for obfuscation eg. a function implements the allocation of a ptr that isn't exposed to the caller.
 * Internally it might call:
     * `sbrk()` for glibc - this usually does it in the following sequence
-        ```
+    ```c
             heap_ptr = sbrk(0)
             heap_ptr = sbrk(100)
-        ```
+    ```
     * `sbrk()` is used for incrementing the heap ptr
     * Both `sbrk()` and `brk()` call `_syscall_brk()` which should return a valid address in the heap
 ```c
