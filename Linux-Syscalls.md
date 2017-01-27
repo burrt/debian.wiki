@@ -4,19 +4,44 @@
 * Since the stack is limited and the variable needs to survive after invocation.
 * Also for obfuscation eg. a function implements the allocation of a ptr that isn't exposed to the caller.
 * Internally it might call:
-    * `sbrk()` for glibc - this usualyl does it in the following sequence
+    * `sbrk()` for glibc - this usually does it in the following sequence
         ```
             heap_ptr = sbrk(0)
             heap_ptr = sbrk(100)
         ```
     * `sbrk()` is used for incrementing the heap ptr
-    * If `brk(addr)` is called, this **sets** the heap pointer to addr
-    * Both `sbrk()` and `brk()` call `syscall_brk()` which should return a valid address in the heap
+    * Both `sbrk()` and `brk()` call `_syscall_brk()` which should return a valid address in the heap
+```c
+  // brk.c
+  
+  #include <errno.h>
+  #include <unistd.h>
+  #include <sys/syscall.h>
+  #define __NR___syscall_brk __NR_brk
+  static __always_inline _syscall1(void *, __syscall_brk, void *, end)
+  
+  /* This must be initialized data because commons can't have aliases.  */
+  void * __curbrk attribute_hidden = 0;
+  
+  int brk(void *addr)
+  {
+	void *newbrk = __syscall_brk(addr);
+	__curbrk = newbrk;
+	if (newbrk < addr) {
+		__set_errno (ENOMEM);
+		return -1;
+	}
+	return 0;
+  }
+  libc_hidden_def(brk)
+```
+
 
 ## calloc()
 
 * It initialises the buffer/memory. Now if you **zero** intialise, this large chunk of data won't necessary be mapped to physical memory but rather only **1** block will be mapped. 
-* The PT will allocate the pages required but mark it as READ-ONLY so it will essentially map to physical memory when required. And therefore this prevents large blocks of data being mapped to physical memory at one time. 
+* The PT will allocate the pages required but mark it as **READ-ONLY** so it will essentially map to physical memory when required (on-demand). 
+* And therefore this prevents large blocks of data being mapped to physical memory at one time. 
 
 ## Get number of bytes allocated
 
@@ -26,15 +51,15 @@
 ```
 ## Difference between fork() and exec()
 - quick explaination:
-    - fork() creates new child process. If ret = 0, in child process else in parent process.
-        - common to call exec() in child process to run a new program
-    - exec() overwrites the current process with the new program ie. address space etc.
+    - `fork()` creates new child process. If **ret = 0**, in child process else in **parent** process.
+        - common to call `exec()` in child process to run a new program
+    - `exec()` overwrites the current process with the new program ie. address space etc.
 
 ## fork()
 
 ```c
-#include <unistd.h>
-pid_t fork(void);
+  #include <unistd.h>
+  pid_t fork(void);
 ```
 
 fork() creates a new process by duplicating the calling process. The new process, referred to as the child, is an exact duplicate of the calling process, referred to as the parent, except for the following points:
