@@ -1,4 +1,4 @@
-## Installing Arch Linux on the ASUS
+# Installing Arch Linux on the ASUS 303
 
 ### Partitioning
 
@@ -13,7 +13,7 @@
 ### Getting Hotkeys to work
 
 - Install `acpilight` from AUR
-
+- Not all the steps, it you're using `i3` as a WM, use its `bindsym` features to adjust `sys/proc`
 
 ### Autologin
 
@@ -28,8 +28,8 @@ ExecStart=-/sbin/agetty --autologin gcho300 --noclear -s %I 115200,38400,9600 $T
 systemctl daemon-reload
 systemctl start getty@tty1.service
 ```
-- Auto startx for tty1 in `~/.bash_profile`
-```
+- Auto `startx` for tty1 in `~/.bash_profile`
+```bash
 if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty1 ]]; then
  exec startx
 fi
@@ -56,5 +56,15 @@ WPAConfigSection=(
 	'identity="z1234567"'
 	'password="pass"'
 	)
-
 ```
+
+## Dotfiles
+
+### .bash_profile
+
+* Bash is invoked as a **login shell**, it reads `/etc/profile` first, then others like `.bash_profile`, `.bash_login`
+* Now `.bash_profile` is useful for:
+    * If you want specific programs to run at the login shell and **not** every time you run `bash`
+    * Transient settings and aliases/functions which are **no**t inherited are put in 1.bashrc1 so that they can be re-read by every new interactive shell.
+    * Place `env` variables here, they will be inherited by child processes of fork() from the initial `BASH`
+    
