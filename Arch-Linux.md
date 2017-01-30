@@ -60,6 +60,9 @@ WPAConfigSection=(
 
 ## Dotfiles
 
+- `/etc/bash.bashrc` initializes variables for interactive shells only. It also runs scripts but (as its name implies) is Bash specific.
+- `/etc/environment` is used by the `PAM-env` module and is **agnostic** to login/non-login, interactive/non-interactive and also Bash/non-Bash, so scripting or glob expansion cannot be used. The file only accepts variable=value pairs.
+
 ### .bash_profile
 
 * Bash is invoked as a **login shell**, it reads `/etc/profile` first, then others like `.bash_profile`, `.bash_login`
