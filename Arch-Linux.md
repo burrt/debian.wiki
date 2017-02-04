@@ -1,4 +1,4 @@
-# Installing Arch Linux on the ASUS 303
+# Installing Arch Linux on the ASUS Zenbook UX303LB-C4028H 
 
 ### Partitioning
 
