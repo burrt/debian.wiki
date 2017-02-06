@@ -14,3 +14,12 @@
     * `+` -- 1 or more occurrences of the pattern to its left, e.g. 'i+' = one or more i's
     * `*` -- 0 or more occurrences of the pattern to its left
     * `?` -- match 0 or 1 occurrences of the pattern to its left
+
+* Email shit:
+
+```python
+  str = 'purple alice-b@google.com monkey dishwasher'
+  match = re.search(r'\w+@\w+', str)
+  if match:
+    print match.group()  ## 'b@google'
+```
