@@ -1,6 +1,6 @@
-# Installing Arch Linux on the ASUS Zenbook UX303LB-C4028H 
+* Installing helper guide for Arch Linux on the ASUS Zenbook UX303LB-C4028H 
 
-### Partitioning
+# Partitioning
 
 - When partitioning with `fdisk -l`
   - `fdisk /dev/sda/`
@@ -10,10 +10,11 @@
   
 
 
-### Getting Hotkeys to work
+# Getting Hotkeys to work
 
 - Install `acpilight` from AUR
 - Not all the steps, it you're using `i3` as a WM, use its `bindsym` features to adjust `sys/proc`
+- using `i3`, you can use their bindsym 
 
 ### Autologin
 
@@ -28,6 +29,7 @@ ExecStart=-/sbin/agetty --autologin gcho300 --noclear -s %I 115200,38400,9600 $T
 systemctl daemon-reload
 systemctl start getty@tty1.service
 ```
+- Somewhere an argument isn't happy
 - Auto `startx` for tty1 in `~/.bash_profile`
 ```bash
 if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty1 ]]; then
