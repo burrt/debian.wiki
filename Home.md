@@ -1,34 +1,42 @@
-## Random stuff
+# Random stuff
 
-### Exiting VIM - holy ****
+## Exiting VIM - holy ****
 `$ :wq` or `$ :x`
 
-### Making scripts 
+## Making scripts 
 
 * Create your `~/bin` directory
 * In your `.bashrc`, add it to your `PATH=$PATH:~/bin`
 * Add a shebang `!#/bin/bash` to your script 
 * Give it exec permissions: `chmod +x script`
 
-
-### Clear the Terminal's search history
+## Clear the Terminal's search history
 
 `history -c` or `reset`
 
-### Time command: real, user, sys
+## Time command: real, user, sys
 
-* User
-    * for loop etc. no syscalls
-* Sys 
-    * Time spend in syscalls: read/write/fork etc.
-* Read
-    * User + Sys
+* **User** = for loop etc. no syscalls
+* **System** = time spend in syscalls: read/write/fork etc.
+* **Real** = User + System
     * Sometimes not exact; `fork()`, the program might not be "executing" at all
 
-### STDIN etc.
+## STDIN etc.
 
-|Integer value 	      | Name 	        | <unistd.h> symbolic constant | <stdio.h> file stream |
-| ------------------  | ----------------|------------------------------|-----------------------|
-|0 	                  | Standard input  |	STDIN_FILENO               | stdin                 |
-|1 	                  | Standard output |	STDOUT_FILENO              | stdout                |
-|2 	                  | Standard error  |	STDERR_FILENO              | stderr                |
+|Integer value    | Name 	    | <unistd.h> symbolic constant | <stdio.h> file stream |
+| --------------  | ----------------|------------------------------|-----------------------|
+|0 	          | Standard input  |	STDIN_FILENO               | stdin                 |
+|1 	          | Standard output |	STDOUT_FILENO              | stdout                |
+|2 	          | Standard error  |	STDERR_FILENO              | stderr                |
+
+## Bitwise operations
+
+| Operator | Description | 
+| -------  | ------      | 
+| &        | AND         |
+| |        | OR          |
+| ^        | XOR         |
+| ~        | 1's Comp    |
+| <<       | L shift     |
+| >>       | R shift     |
+
