@@ -1,7 +1,7 @@
 
 * Basic:
-    * `a, X, 9`, < -- ordinary characters just match themselves exactly. The meta-characters which do not match themselves because they have special meanings are: . ^ $ * + ? { [ ] \ | ( ) (details below)
-    * `. (a period)` -- matches any single character except newline '\n'
+    * `a, X, 9`, < -- ordinary characters just match themselves exactly. The meta-characters which do not match themselves because they have special meanings are: . ^ $ * + ? { [ ] \ | ( ) 
+    * `. (a period)` -- matches **any single character except** newline '\n'
     * `\w` -- (lowercase w) matches a "word" character: a letter or digit or underbar [a-zA-Z0-9_]. Note that although "word" is the mnemonic for this, it only matches a single word char, not a whole word. \W (upper case W) matches any non-word character.
     * `\b` -- boundary between word and non-word
     * `\s` -- (lowercase s) matches a single whitespace character -- space, newline, return, tab, form [ \n\r\t\f]. \S (upper case S) matches any non-whitespace character.
@@ -69,3 +69,18 @@
     print tuple[0]  ## username
     print tuple[1]  ## host
 ```
+
+* Options
+
+    * `IGNORECASE` -- ignore upper/lowercase differences for matching, so 'a' matches both 'a' and 'A'.
+    * `DOTALL` -- allow dot (.) to match newline -- normally it matches anything **but** newline. This can trip you up -- you think .* matches everything, but by default it does not go past the end of a line. Note that `\s` (whitespace) includes newlines, so if you want to **match a run of whitespace that may include a newline**, you can just use `\s*`
+    * `MULTILINE` -- Within a string made of many lines, allow ^ and $ to match the start and end of each line. Normally `^/$` would just match the start and end of the whole string.
+
+```python
+// For `search()` or `findall()` etc. 
+`re.search(pattern, str, re.IGNORECASE)
+```
+
+
+
+
