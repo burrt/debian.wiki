@@ -1,6 +1,6 @@
 # Revision 
 
-#### Big-O
+## Big-O
 
 - We express complexity using big-O notation
 - Represents the asymptotic **worst case** (unless stated otherwise) time complexity
@@ -29,7 +29,7 @@
 
 --
 
-#### Binary trees
+## Binary trees
 
 - k=2; each node has 2 children (left, right)
 - n node Binary tree has:
@@ -78,4 +78,18 @@ static int var2;  // has file scope and static allocation
   char buffer[500];         // Create 500 bytes on the stack
   ptr= new char[500];       // Create 500 bytes on the heap - calls malloc
   delete pBuffer;           // void free(void *ptr);
+```
+
+## Prefix and Postfix operands
+
+* **Prefix** version (expression ++i), the value of i is incremented, and the value of the **expression** is the **new value of i**.
+* **Postfix** version (i++), the **expression** takes on the **original value of i**, and then i is incremented.
+
+```c
+int i = 10;
+int j = ++i;
+int k = i++;
+// j == 11
+// k == 11
+// i == 12.
 ```
