@@ -33,10 +33,10 @@
 
 | Operator | Description | 
 | -------  | ------      | 
-| &        | AND         |
-| |        | OR          |
-| ^        | XOR         |
-| ~        | 1's Comp    |
-| <<       | L shift     |
-| >>       | R shift     |
+| `&`      | AND         |
+| `|`      | OR          |
+| `^`      | XOR         |
+| `~`      | 1's Comp    |
+| `<<`     | L shift     |
+| `>>`     | R shift     |
 
