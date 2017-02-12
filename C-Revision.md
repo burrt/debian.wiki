@@ -1,6 +1,4 @@
-# Revision 
-
-## Big-O
+# Big-O
 
 - We express complexity using big-O notation
 - Represents the asymptotic **worst case** (unless stated otherwise) time complexity
@@ -29,7 +27,7 @@
 
 --
 
-## Binary trees
+# Binary trees
 
 - k=2; each node has 2 children (left, right)
 - n node Binary tree has:
@@ -39,7 +37,7 @@
 - Breadth/Depth traversals
 - 
 
-## Static variables
+# Static variables
 
 - A static variable **inside** a function keeps its value between invocations.
 - A static **global** variable or a function is "seen" only in the file it's declared in
@@ -70,7 +68,7 @@ int var1;         // has global scope and static allocation
 static int var2;  // has file scope and static allocation
 ```
 
-## Stack and Heap
+# Stack and Heap
 
 ```c
   char *ptr;                // Nothing allocated except sizeof(ptr)
@@ -80,7 +78,7 @@ static int var2;  // has file scope and static allocation
   delete pBuffer;           // void free(void *ptr);
 ```
 
-## Prefix and Postfix operands
+# Prefix and Postfix operands
 
 * **Prefix** version (expression ++i), the value of i is incremented, and the value of the **expression** is the **new value of i**.
 * **Postfix** version (i++), the **expression** takes on the **original value of i**, and then i is incremented.
