@@ -26,17 +26,17 @@
 - “COMBINATIONAL” design rule that all signals that can affect the output are listed in the sensitivity list
 - OUTPUT Q only changes/checked when the clk either goes 1 or 0
 - implied memory
-  - if circuit needs to remmeber the value AeqB when either A or B change or A /= B
-  - eg.
+  - if circuit needs to remember the value AeqB when either A or B change or A /= B
+
 ```vhdl
-    PROCESS ( A, B )  -- can add clk, or only ONE input
-    BEGIN
-    IF A = B THEN
-      AeqB <= '1' ;
-    END IF ;
-    END PROCESS ;
-    -- this implies COMBINATIONAL design rule by adding inputs to the SENSITIVITY list!
+process ( A, B )  -- can add clk, or only ONE input
+begin
+    if A = B then
+        AeqB <= '1' ;
+    end if;
+end process;
 ```
+
 ##### SR NOR latch
 
 While the R and S inputs are both low, feedback maintains the Q and Q outputs in a constant state, with Q the complement of Q. 
@@ -54,42 +54,33 @@ The R = S = 1 combination is called a restricted combination
 
 Holds value and has no restricted combination
 
-|E/C | D | Q   | Q   |Comment|
-|--- |---|---  |---  |---    |
-| 0	 | X |Qprev|Qprev|No change|
-| 1	 | 0 |  0  |	1	 |Reset   |
-| 1	 | 1 |	1	 |  0	 |Set     |
+|E/C | D | Q   | Q   |Comment  |
+|--- |---|---  |---  |-------  |
+| 0  | X |Qprev|Qprev|No change|
+| 1  | 0 | 0   |1    |Reset    |
+| 1  | 1 | 1   | 0   |Set      |
 
 ---
 
 #### D Flip Flop
 
 - These are all Synchronous logic so when written in a PROCESS, must be clocked on an EDGE.
-- Synchronous PROCESSes only list the CLK signal in the sensitivity list
-```
-  PROCESS (clk)
-  IF CLK'EVENT AND CLK = '1' THEN  
-
-  OR THIS
-  
-  PROCESS                             -- note no sensitivity list
-  WAIT UNTIL CLK'EVENT AND CLK = '1'; -- implies all signals assigned values must be implemented as a flip-flop
-                                      -- must be the FIRST statement after BEGIN
-```
+- Synchronous processes only list the `CLK` signal in the sensitivity list
+- You can also have an async reset
 
 Values changes only on rising edges and holds value otherwise.
 
 | Clock     |	D	|Qnext |
-|-----------|---|------|
-|Rising edge|	0	|0     |
-|Rising edge|	1	|1     |
-|Non-Rising	| X	|Q     |
+|-----------|---------- |------|
+|Rising edge| 0	        |0     |
+|Rising edge| 1         |1     |
+|Non-Rising | X	        |Q     |
 
 You can also have postive and -ve edge-triggered D flip flops which essentially only changes value on edge and otherwise Qprev.
 
 #### T Flip flop
 
-Q changes when clk'event = 1 (clk is strobed) and when T = 1
+`Q` changes when `rising_edge(clk)` and when T = 1
 
 | T | Q(t+1) |
 |---|------- |
@@ -101,8 +92,8 @@ Q changes when clk'event = 1 (clk is strobed) and when T = 1
 ### Delays
 
 (Latch)
-- t(su) ⇒ a change in D has to have had time to be seen at the outputs before the negative Clk edge
-- t(h) ⇒ the change in the OUTPUT must have time to feedback through the output gates before the negative-going Clk edge
+- T(su) ⇒ a change in D has to have had time to be seen at the outputs before the negative Clk edge
+- T(h) ⇒ the change in the OUTPUT must have time to feedback through the output gates before the negative-going Clk edge
   toggles the other gate input so as to reinforce the newly established output values
 
 OR:
