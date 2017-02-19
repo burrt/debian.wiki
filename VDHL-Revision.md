@@ -20,51 +20,75 @@
 
 # Latches
 
-- These should be written as Combination logic inside a PROCESS
-- “COMBINATIONAL” design rule that all signals that can affect the output are listed in the sensitivity list
-- OUTPUT Q only changes/checked when the clk either goes 1 or 0
-- implied memory
-  - if circuit needs to remember the value AeqB when either A or B change or A /= B
+* Okay, there are 2 huge differences here:
+    1. Normal (SR) latch
+    2. Gated latches
+    3. Both are asynchronous circuits
+* **Normal latches**
+    * These are fucked, you **don't** want to ever write these!
+    * It holds a bit value **BUT** its final state of the output depends on **oscillatory behaviour** that depends on the speed of the gates and wires!
+* **Gated latches**
+    * The have a `clk` input that has a condition `if = '1'` then, output assignment. These aren't edge triggered!
+    * Like flip flops, they have implied memory.
+    * **SR latch** has an **illegal** condition since in its truth table, it has has outputs (Q, Q') that **aren't** complements of one another!
+        * S = set, R = reset; so yes, it is a 3 input LUT
+    * **D latch** has no reset so it's like a D flip flip but while `clk=1`, output state **can** change. 
 
 ```vhdl
-process ( A, B )  -- can add clk, or only ONE input
+-- Example of implied memory, latch
+-- equal is assigned at based on speed of gates + wires, so oscillatory behaviour may have 'glitches'
+process (A,B)
 begin
     if A = B then
-        AeqB <= '1' ;
+        equal <= '1';
     end if;
 end process;
 ```
 
-#### SR NOR latch
+#### Gated SR latch
 
-While the R and S inputs are both low, feedback maintains the Q and Q outputs in a constant state, with Q the complement of Q. 
-If S (Set) is pulsed high while R (Reset) is held low, then the Q output is forced high, and stays high when S returns to low; 
-similarly, if R is pulsed high while S is held low, then the Q output is forced low, and stays low when R returns to low.
+* Can be made with OR gates or NAND gates; the latter uses less transistors and has the same characteristic table.
+* These are fucked since it has an undefined output when `S = R = 1` - see last row since Q, q' aren't complements
 
-
-#### SR NAND latch
-
-Set and reset now become active low signals. Same outputs as above.
-The R = S = 1 combination is called a restricted combination
+| clk | S | R | Q(t+1)   |
+| --- |---|---| -------  |
+| 0   | x | x | no change|
+| 1   | 0 | 0 | no change|
+| 1   | 0 | 1 | 0        |
+| 1   | 1 | 0 | 1        |
+| 1   | 1 | 1 | x        |
 
 
 #### Gated D Latch
 
-Holds value and has no restricted combination
+* Holds value and has no restricted combination
 
-|E/C | D | Q   | Q   |Comment  |
-|--- |---|---  |---  |-------  |
-| 0  | X |Qprev|Qprev|No change|
-| 1  | 0 | 0   |1    |Reset    |
-| 1  | 1 | 1   | 0   |Set      |
+|clk | D | Q       |
+|--- |---|---      |
+| 0  | X |no change|
+| 1  | 0 | 0       |
+| 1  | 1 | 1       |
 
+```vhdl
+-- Example of Gated D latch
+-- NOTE that it's not edge triggered!
+-- Sensitivity list is VERY important, if you miss the input D, synthesis tools will fuck up your latch
+process (clk, D)
+begin
+    if clk = '1' then
+        Q <= D;
+    end if;
+end process;
+```
 
 # Flip flops
 
+* Like latches, its outputs change when `clk=1` but are edge sensitive!
+* Positive edge triggered D flip flops saves some gates and an inverter.
+
 ## D Flip Flop
 
-- These are all Synchronous logic so when written in a PROCESS, must be clocked on an EDGE.
-- Synchronous processes only list the `CLK` signal in the sensitivity list
+- Synchronous circuits.
 - You can also have an async reset
 
 Values changes only on rising edges and holds value otherwise.
@@ -75,7 +99,15 @@ Values changes only on rising edges and holds value otherwise.
 |Rising edge| 1         |1     |
 |Non-Rising | X	        |Q     |
 
-You can also have postive and -ve edge-triggered D flip flops which essentially only changes value on edge and otherwise Qprev.
+```vhdl
+-- Example of D flip flop
+process (clk)
+begin
+    if rising_edge(clk) then
+        Q <= D;
+    end if;
+end process;
+```
 
 ## T Flip flop
 
@@ -83,10 +115,10 @@ You can also have postive and -ve edge-triggered D flip flops which essentially 
 
 | T | Q(t+1) |
 |---|------- |
-|0  | Q(t)   |
-|1  |NOT Q(t)|
+| 0 | Q(t)   |
+| 1 | Q'(t)  |
 
----
+
 
 # Delays
 
