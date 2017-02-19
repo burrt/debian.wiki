@@ -1,7 +1,7 @@
 - Combinational logic, in which the output signals depend only on the current input signals
 - Sequential logic, in which the output depends both on current input and the past history of inputs. In other words,      sequential logic is combinational logic with memory.
 
-## FPGA
+# FPGA
 
 - The Virtex II FPGA:
   - A **logic cell** consists of a **lookup table**, a **flip flop**, and connection to adjacent cells. 
@@ -18,9 +18,7 @@
 
 [Explanation of LUTs](http://electronics.stackexchange.com/questions/169532/what-is-an-lut-in-fpga)
 
-## Flip Flops
-
-### Latches
+# Latches
 
 - These should be written as Combination logic inside a PROCESS
 - “COMBINATIONAL” design rule that all signals that can affect the output are listed in the sensitivity list
@@ -37,20 +35,20 @@ begin
 end process;
 ```
 
-##### SR NOR latch
+#### SR NOR latch
 
 While the R and S inputs are both low, feedback maintains the Q and Q outputs in a constant state, with Q the complement of Q. 
 If S (Set) is pulsed high while R (Reset) is held low, then the Q output is forced high, and stays high when S returns to low; 
 similarly, if R is pulsed high while S is held low, then the Q output is forced low, and stays low when R returns to low.
 
 
-##### SR NAND latch
+#### SR NAND latch
 
 Set and reset now become active low signals. Same outputs as above.
 The R = S = 1 combination is called a restricted combination
 
 
-##### Gated D Latch
+#### Gated D Latch
 
 Holds value and has no restricted combination
 
@@ -60,9 +58,10 @@ Holds value and has no restricted combination
 | 1  | 0 | 0   |1    |Reset    |
 | 1  | 1 | 1   | 0   |Set      |
 
----
 
-#### D Flip Flop
+# Flip flops
+
+## D Flip Flop
 
 - These are all Synchronous logic so when written in a PROCESS, must be clocked on an EDGE.
 - Synchronous processes only list the `CLK` signal in the sensitivity list
@@ -78,7 +77,7 @@ Values changes only on rising edges and holds value otherwise.
 
 You can also have postive and -ve edge-triggered D flip flops which essentially only changes value on edge and otherwise Qprev.
 
-#### T Flip flop
+## T Flip flop
 
 `Q` changes when `rising_edge(clk)` and when T = 1
 
@@ -89,7 +88,7 @@ You can also have postive and -ve edge-triggered D flip flops which essentially 
 
 ---
 
-### Delays
+# Delays
 
 (Latch)
 - T(su) ⇒ a change in D has to have had time to be seen at the outputs before the negative Clk edge
@@ -101,24 +100,24 @@ OR:
 - Hold time: is the minimum amount of time a synchronous data input should be held STEADY AFTER the clock event so that the data input   is reliably sampled by the clock event.
 
 
-#### Metastability
+## Metastability
 
 When two inputs, such as data and clock or clock and reset, are changing at about the same time. Solution is to reduce either t(h) or t(su) but can't reduce both sumultaneiously.
 
 - solution: chain two flip-flops together so either the t(su) or t(h) increases therefore reducing the probability of metastability
 
-#### Propagation delay
+## Propagation delay
 
 Also known as clock-output delay which is the time a flip-flop takes to change its OUTPUT after the clock edge. The time for a
 high-to-low transition (tPHL) is sometimes different from the time for a low-to-high transition (tPLH). 
 - denoted as t(cQ) or t(p)
 
-#### Minimum Clock period
+## Minimum Clock period
 
 So by summing up the t(su), t(h) and t(cQ); there will be a MINUMUM clock period that must be required and a MAXIMUM Frequency for
 a particular circuit design
 
-#### Clock skew
+## Clock skew
 
 This is essentially the clock arriving a little slower in a counter-flip flop for example. This allows 'extra' time when calculating the critcal path for a certain flip-flop.
 
@@ -138,21 +137,21 @@ eg. on a 4 bit counter
 
 ---
 
-### Shift registers
+# Shift registers
 
-#### Serial-in and serial-out (SISO)
+## Serial-in and serial-out (SISO)
 
 Essentially if you had a 4 bit reg. with 0000
 Shift in D = 1, 0, 1, 1
 After 4 clk cycles, reg. with 1011
 - useful for buffering data serially
 
-#### Serial-in, parallel-out (SIPO)
+## Serial-in, parallel-out (SIPO)
 
 You get the output of the reg. in 'real-time'
 - useful converting serial input to parallel data
 
-#### Parallel-in, Parallel-out (PIPO)
+## Parallel-in, Parallel-out (PIPO)
 
 - usually what we see:
 ```
@@ -166,9 +165,10 @@ WAIT UNTIL Clock’EVENT AND Clock = ‘1’ ;
     Q(3) <= w ;
   END IF ;
 ```
-## FSM
 
-#### Moore
+# FSM
+
+## Moore
 
 - OUTPUT is purely a function of the present state. NOT dependent upon inputs.
 - eg. counting number of D = 1 (input) on a clock edge, updated AFTER current clock cycle, doesn't care about current INPUT
@@ -176,14 +176,14 @@ WAIT UNTIL Clock’EVENT AND Clock = ‘1’ ;
   - STATE names are also combined with OUTPUT
 - VHDL: combinational and synchronous code are separated!
 
-#### Mealy
+## Mealy
 
 - OUPUT is also a function of its current INPUTS.
 - eg. counting number of D = 1 (input) on a clock edge, updated in 'real-time'
 - DIAGRAM: in contrast, the OUTPUTS listed on the state TRANSITION corresponding to a particular INPUT 
   - and state nodes are just labeled by the name.
 
-## Tri State Buffers
+# Tri State Buffers
 
 ![alt text](https://www.cs.umd.edu/class/sum2003/cmsc311/Notes/CompOrg/Figs/tristate.png "Active high")
 
@@ -195,7 +195,6 @@ tristate : for i in 0 to N generate
 begin
     Y(i) <= A(i) when EN(i) = '1' else 'Z';
 end generate tristate;
-
 ```
 
 - useful for replacing a MUX - eg. you have mulitple data and selecting which to go on bus, you can disable ALL, and not just one.
@@ -205,9 +204,9 @@ end generate tristate;
 
 
 
-#### Binary operations
+# Binary operations
 
-##### Subtraction
+## Subtraction
 
 ```
 110 - 101 = 001
@@ -245,7 +244,7 @@ final answer = 001
 10  0   0   1   (17)
 ```
 
-##### Mutliplication
+## Mutliplication
 
 ```
 // just like normal multiplication
@@ -284,12 +283,9 @@ final answer = 001
   011 // multiplier
   ---
   xxx // product
-  
-  
-  
 ```
 
-##### Division
+## Division
 
 [good example](http://academic.evergreen.edu/projects/biophysics/technotes/misc/bin_math.htm)
 
