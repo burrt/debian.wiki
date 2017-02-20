@@ -17,6 +17,90 @@
 ## LUTs
 
 [Explanation of LUTs](http://electronics.stackexchange.com/questions/169532/what-is-an-lut-in-fpga)
+* Basically though, just a truth table (X inputs, X outputs) that can generate a function you want
+    * Think Karnaugh maps, binary rules etc.
+
+# Reset
+
+Two types:
+  1. Synchronous
+  2. Asynchronous
+
+What is used depends on your design.
+* Reset will be buffered from a reset buffer tree, it is wise to limit the amount of logic the reset must traverse
+once it reaches the local logic. 
+ 
+
+### Synchronous
+
+* Usually recommended since your design can be a completely synchronous circuit
+* +Filters out the small glitches that can occur 
+* -May need a pulse stretcher on the reset to make it edge triggered, consider multi-clock designs
+* -If the reset input isn't asserted on a clk edge, then the reset may be missed
+    * If the design disables the clk to save power (eg. a processor), likewise the reset will be as well.
+
+### Asynchronous
+
+* Due to varying network skews this can lead to different FFs coming out of reset on different clock cycles giving an indeterminate behaviour.
+    * For a large reset network with a huge fan-out we can assume the network skew to be considerable - which further worsens the situation and increases the likelihood of problems.
+* -They are asynchronous, both at the assertion and at the de-assertion of the reset. The assertion is a non issue, the **de-assertion** is the issue. If the asynchronous reset is released at or near the active clock edge of a flip-flop, the
+output of the flip-flop could go **metastable** and thus the reset state of the ASIC could be lost.
+* -Asynchronous reset can have, depending on its source, is spurious resets due to noise or glitches on the board or system reset. A different but similar problem exists for synchronous resets if these spurious reset pulses occur near a clock edge, the flip-flops can still go metastable (but this is true of any data input that violates setup requirements).
+
+# Delays
+
+* **Setup time:** `T(su)` is the minimum amount of time a synchronous data input should be held **STEADY BEFORE** the clock'event so that the data input is **reliably** sampled by the clock event.
+* **Hold time:** `T(h)` is the minimum amount of time a synchronous data input should be held **STEADY AFTER** the clock event so that the data input   is **reliably** sampled by the clock event.
+    * Hold time is usually zero or **negative**; if neg, that means the data input can change **before** the clk edge and still have a stable output. 
+* **Propagation delays:** `T(p)` is the delay for 0 -> 1 or 1 -> 0 for example, and these delays may not be symmetrical!
+
+As usual, a diagram does wonders:
+
+![](http://i.imgur.com/CGbLahG.jpg?1)
+
+(Latch)
+- T(su) ⇒ a change in D has to have had time to be seen at the outputs before the negative Clk edge
+- T(h) ⇒ the change in the OUTPUT must have time to feedback through the output gates before the negative-going Clk edge
+  toggles the other gate input so as to reinforce the newly established output values
+
+OR:
+
+
+
+## Metastability
+
+When two inputs, such as data and clock or clock and reset, are changing at about the same time. Solution is to reduce either t(h) or t(su) but can't reduce both sumultaneiously.
+
+- solution: chain two flip-flops together so either the t(su) or t(h) increases therefore reducing the probability of metastability
+
+## Propagation delay
+
+Also known as clock-output delay which is the time a flip-flop takes to change its OUTPUT after the clock edge. The time for a
+high-to-low transition (tPHL) is sometimes different from the time for a low-to-high transition (tPLH). 
+- denoted as t(cQ) or t(p)
+
+## Minimum Clock period
+
+So by summing up the t(su), t(h) and t(cQ); there will be a MINUMUM clock period that must be required and a MAXIMUM Frequency for
+a particular circuit design
+
+## Clock skew
+
+This is essentially the clock arriving a little slower in a counter-flip flop for example. This allows 'extra' time when calculating the critcal path for a certain flip-flop.
+
+eg. on a 4 bit counter
+- previous example, IGNORE slew rate:
+- T min = t(cQ)(Q0) + 3*t(AND) + t(XOR) + t(su)(Q3) = 1.0 + 3(1.2) + 1.2 + 0.6 = 6.4 ns
+- F max = 1/6.4 = 156 MHz
+
+- Assume t(skew) = 1.5ns delay on clock pulses arriving at Q3 (parallel flip-flops)
+- Delay on path from Q0 to Q3 is then given by: 
+- t(cQ) + 3*t(AND) + t(XOR) + t(su) – t(skew) = 6.4 – 1.5 = 4.9ns 
+- as the skew provides additional time before data is loaded into Q3
+
+- However, critical path is NOW from Q0 to Q2, i.e.
+- T min = t(cQ) + 2*t(AND) + t(XOR) + t(su) = 1.0 + 2(1.2) + 1.2 + 0.6 = 5.2 ns
+- F max = 192 MHz
 
 # Latches
 
@@ -33,6 +117,10 @@
     * **SR latch** has an **illegal** condition since in its truth table, it has has outputs (Q, Q') that **aren't** complements of one another!
         * S = set, R = reset; so yes, it is a 3 input LUT
     * **D latch** has no reset so it's like a D flip flip but while `clk=1`, output state **can** change. 
+
+Below is the timing differences:
+
+![D latch and D flip flop](http://i.imgur.com/DusJCJe.png?1)
 
 ```vhdl
 -- Example of implied memory, latch
@@ -118,56 +206,6 @@ end process;
 | 0 | Q(t)   |
 | 1 | Q'(t)  |
 
-
-
-# Delays
-
-(Latch)
-- T(su) ⇒ a change in D has to have had time to be seen at the outputs before the negative Clk edge
-- T(h) ⇒ the change in the OUTPUT must have time to feedback through the output gates before the negative-going Clk edge
-  toggles the other gate input so as to reinforce the newly established output values
-
-OR:
-- Setup time: is the minimum amount of time a synchronous data input should be held STEADY BEFORE the clock'event so that the data      input is reliably sampled by the clock event.
-- Hold time: is the minimum amount of time a synchronous data input should be held STEADY AFTER the clock event so that the data input   is reliably sampled by the clock event.
-
-
-## Metastability
-
-When two inputs, such as data and clock or clock and reset, are changing at about the same time. Solution is to reduce either t(h) or t(su) but can't reduce both sumultaneiously.
-
-- solution: chain two flip-flops together so either the t(su) or t(h) increases therefore reducing the probability of metastability
-
-## Propagation delay
-
-Also known as clock-output delay which is the time a flip-flop takes to change its OUTPUT after the clock edge. The time for a
-high-to-low transition (tPHL) is sometimes different from the time for a low-to-high transition (tPLH). 
-- denoted as t(cQ) or t(p)
-
-## Minimum Clock period
-
-So by summing up the t(su), t(h) and t(cQ); there will be a MINUMUM clock period that must be required and a MAXIMUM Frequency for
-a particular circuit design
-
-## Clock skew
-
-This is essentially the clock arriving a little slower in a counter-flip flop for example. This allows 'extra' time when calculating the critcal path for a certain flip-flop.
-
-eg. on a 4 bit counter
-- previous example, IGNORE slew rate:
-- T min = t(cQ)(Q0) + 3*t(AND) + t(XOR) + t(su)(Q3) = 1.0 + 3(1.2) + 1.2 + 0.6 = 6.4 ns
-- F max = 1/6.4 = 156 MHz
-
-- Assume t(skew) = 1.5ns delay on clock pulses arriving at Q3 (parallel flip-flops)
-- Delay on path from Q0 to Q3 is then given by: 
-- t(cQ) + 3*t(AND) + t(XOR) + t(su) – t(skew) = 6.4 – 1.5 = 4.9ns 
-- as the skew provides additional time before data is loaded into Q3
-
-- However, critical path is NOW from Q0 to Q2, i.e.
-- T min = t(cQ) + 2*t(AND) + t(XOR) + t(su) = 1.0 + 2(1.2) + 1.2 + 0.6 = 5.2 ns
-- F max = 192 MHz
-
----
 
 # Shift registers
 
