@@ -58,37 +58,29 @@ As usual, a diagram does wonders:
 
 ![](http://i.imgur.com/CGbLahG.jpg?1)
 
-(Latch)
-- T(su) ⇒ a change in D has to have had time to be seen at the outputs before the negative Clk edge
-- T(h) ⇒ the change in the OUTPUT must have time to feedback through the output gates before the negative-going Clk edge
-  toggles the other gate input so as to reinforce the newly established output values
 
-OR:
+### Metastability
+
+When two inputs, such as data and clock or clock and reset, are **changing at about the same time**. 
+
+* The solution is to reduce either `T(h)` or `T(su)` but can't reduce **both** simultaneously.
+    * Can be achieved by chaining two flip-flops together so either the `T(su)` or `T(h)` increases therefore reducing the probability of metastability
 
 
-
-## Metastability
-
-When two inputs, such as data and clock or clock and reset, are changing at about the same time. Solution is to reduce either t(h) or t(su) but can't reduce both sumultaneiously.
-
-- solution: chain two flip-flops together so either the t(su) or t(h) increases therefore reducing the probability of metastability
-
-## Propagation delay
-
-Also known as clock-output delay which is the time a flip-flop takes to change its OUTPUT after the clock edge. The time for a
-high-to-low transition (tPHL) is sometimes different from the time for a low-to-high transition (tPLH). 
-- denoted as t(cQ) or t(p)
-
-## Minimum Clock period
+### Minimum Clock period
 
 So by summing up the t(su), t(h) and t(cQ); there will be a MINUMUM clock period that must be required and a MAXIMUM Frequency for
 a particular circuit design
 
-## Clock skew
+### Clock skew
 
-This is essentially the clock arriving a little slower in a counter-flip flop for example. This allows 'extra' time when calculating the critcal path for a certain flip-flop.
+* Can have a +ve or -ve value
+* **+ve:** 
+* **-ve:** 
+* This is essentially the clock arriving a little slower in a counter-flip flop for example. This allows 'extra' time when calculating the critcal path for a certain flip-flop.
 
-eg. on a 4 bit counter
+##### Example: 4 bit counter
+
 - previous example, IGNORE slew rate:
 - T min = t(cQ)(Q0) + 3*t(AND) + t(XOR) + t(su)(Q3) = 1.0 + 3(1.2) + 1.2 + 0.6 = 6.4 ns
 - F max = 1/6.4 = 156 MHz
@@ -101,6 +93,7 @@ eg. on a 4 bit counter
 - However, critical path is NOW from Q0 to Q2, i.e.
 - T min = t(cQ) + 2*t(AND) + t(XOR) + t(su) = 1.0 + 2(1.2) + 1.2 + 0.6 = 5.2 ns
 - F max = 192 MHz
+
 
 # Latches
 
@@ -240,18 +233,14 @@ WAIT UNTIL Clock’EVENT AND Clock = ‘1’ ;
 
 ## Moore
 
-- OUTPUT is purely a function of the present state. NOT dependent upon inputs.
-- eg. counting number of D = 1 (input) on a clock edge, updated AFTER current clock cycle, doesn't care about current INPUT
-- DIAGRAM: state changes only occur on ONE input (or muliple inputs in AND condition)
-  - STATE names are also combined with OUTPUT
-- VHDL: combinational and synchronous code are separated!
+* Output is purely a function of the **present state**. **Not** dependent upon inputs.
+* eg. counting number of D = 1 (input) on a clock edge, updated AFTER current clock cycle, doesn't care about current INPUT
 
 ## Mealy
 
-- OUPUT is also a function of its current INPUTS.
-- eg. counting number of D = 1 (input) on a clock edge, updated in 'real-time'
-- DIAGRAM: in contrast, the OUTPUTS listed on the state TRANSITION corresponding to a particular INPUT 
-  - and state nodes are just labeled by the name.
+* Output is also a function of its **current inputs**.
+* eg. counting number of D = 1 (input) on a clock edge, updated in 'real-time'
+
 
 # Tri State Buffers
 
@@ -267,7 +256,7 @@ begin
 end generate tristate;
 ```
 
-- useful for replacing a MUX - eg. you have mulitple data and selecting which to go on bus, you can disable ALL, and not just one.
+- useful for replacing a MUX - eg. you have multiple data and selecting which to go on bus, you can disable ALL, and not just one.
 - Z = high impedance: influence on the rest of the circuit is removed, and the circuit node will be "floating" if no other circuit element determines its state
 - also keeps the same current into parallel (split into 4 eg)
 
@@ -276,45 +265,7 @@ end generate tristate;
 
 # Binary operations
 
-## Subtraction
-
-```
-110 - 101 = 001
-(6) - (5) = (1)
-
-now: right to left <<
-  0 - 1 = need to borrow 1 from 2nd column:
-  10(10) - 101
-
-3rd column again:
-  10 - 1 = 1
-2nd column:
-  0 - 0 = 0
-1st column:
-  1 - 1 = 0
-  
-final answer = 001
-
-----------------------------------------------------------
-11000     (24)
-00111 -   (7)
---------
-
-10(10)00        // borrow one from 2nd column
-00  1 11 -
---------
-
-10(01)(10)0     // borrow one from 3rd column so (10) = (01)
-00  1   1 1 -
------------
-
-10(01)(01)(10)
-00  1   1   1 - 
---------------
-10  0   0   1   (17)
-```
-
-## Mutliplication
+## Multiplication
 
 ```
 // just like normal multiplication
@@ -349,7 +300,7 @@ final answer = 001
   
   // In HW
   
-  100 // muliplcand
+  100 // multiplicand
   011 // multiplier
   ---
   xxx // product
