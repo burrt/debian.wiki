@@ -40,23 +40,54 @@ Since `static` methods also do **not** belong to a specific instance, they can't
 -: private
 
 Object:
-+-----------+
-| ClassName |
-+-----------+
-| +members  |
-| -member2  |
-+-----------+
-| +getMem() |
-+-----------+
++------------------+
+| ClassName        |
++------------------+
+| +rad:double=1.0  |
+| -area:float=0.0  |
++------------------+
+| +getArea():float |
++------------------+
 
 Instance:
-+-----------+
-| c1        |
-+-----------+
-| +members  |
-| -member2  |
-+-----------+
-| +getMem() |
-+-----------+
++------------------+
+| c1               |
++------------------+
+| +rad:double=3.3  |
+| -area:float=0.0  |
++------------------+
+| +getArea():float |
++------------------+
 
 ```
+
+# Overloading
+
+* If two methods have the same name but different arguments, they can be 'overwridden'
+* You can also do this with `constructors`
+
+```java
+public class TestMethodOverloading {
+   public static int average(int n1, int n2) {          // version A
+      System.out.println("Run version A");
+      return (n1+n2)/2;
+   }
+   public static double average(double n1, double n2) { // version B
+      System.out.println("Run version B");
+      return (n1+n2)/2;
+   }
+
+   public static void main(String[] args) {
+      System.out.println(average(1, 2));     // Use A
+      System.out.println(average(1.0, 2.0)); // Use B
+      System.out.println(average(1.0, 2));   // Use B - int 2 implicitly casted to double 2.0
+      // average(1, 2, 3, 4); // Compilation Error - No matching method
+   }
+}
+```
+
+# This
+
+* `this.varName` refers to `varName` of this instance; `this.methodName()` invokes `methodName()` of this instance.
+* In a **constructor**, we can use `this()` to call **another** constructor of this class.
+* Inside a **method**, we can use the statement "return this" to return this instance to the caller.
