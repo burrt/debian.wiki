@@ -1,12 +1,4 @@
 
-
-# Constructors
-
-
-```java
-  
-```
-
 # Encapsulation
 
 ### Members
@@ -86,8 +78,16 @@ public class TestMethodOverloading {
 }
 ```
 
-# This
+# this
 
 * `this.varName` refers to `varName` of this instance; `this.methodName()` invokes `methodName()` of this instance.
 * In a **constructor**, we can use `this()` to call **another** constructor of this class.
 * Inside a **method**, we can use the statement "return this" to return this instance to the caller.
+
+# final
+
+* A final primitive variable cannot be re-assigned a new value.
+* A final instance cannot be re-assigned a new object.
+* A final class cannot be sub-classed (or extended).
+* A final method cannot be overridden.
+
