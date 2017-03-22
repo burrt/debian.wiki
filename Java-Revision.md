@@ -110,9 +110,57 @@ public class Book {
    ...
 ```
 
-UML
+**UML:**
 ```
 +-------+       +-------+
 | Book  |<>----1| Author|
 +-------+       +-------+
+```
+
+## Inheritance
+
+* In OOP, we often organize classes in hierarchy to avoid duplication and reduce redundancy. 
+* The classes in the **lower hierarchy inherit** all the variables (`static` attributes) and methods (dynamic behaviors) from the higher hierarchies. 
+* A class in the lower hierarchy is called a subclass (or **derived**, child, extended class). A class in the upper hierarchy is called a superclass (or base, parent class). 
+* By pulling out all the **common** variables and methods into the superclasses, and leave the **specialized** variables and methods in the subclasses, redundancy can be greatly reduced or eliminated as these common variables and methods do not need to be repeated in all the subclasses. For example:
+
+```
+                          +--------------+
+                          | SoccerPlayer |
+                          +--------------+
+                                 /_\
+                                  |
+           +----------------------+--------------------+
+           |                                           |
+  +----------------+                         +------------------+
+  | Forward        |                         | Reserve          |
+  +----------------+                         +------------------+
+```
+
+```java
+class Goalkeeper extends SoccerPlayer {......}
+...
+
+public class Cylinder extends Circle {
+   // private instance variable
+   private double height;
+   
+   // Constructors
+   public Cylinder() {
+      super();  // invoke superclass' constructor Circle()
+      this.height = 1.0;
+   }
+   public Cylinder(double height) {
+      super();  // invoke superclass' constructor Circle()
+      this.height = height;
+   }
+   public Cylinder(double height, double radius) {
+      super(radius);  // invoke superclass' constructor Circle(radius)
+      this.height = height;
+   }
+   public Cylinder(double height, double radius, String color) {
+      super(radius, color);  // invoke superclass' constructor Circle(radius, color)
+      this.height = height;
+   }
+   ...
 ```
