@@ -91,3 +91,28 @@ public class TestMethodOverloading {
 * A final class cannot be sub-classed (or extended).
 * A final method cannot be overridden.
 
+# Designs
+
+* Composition
+* Inheritance
+* Polymorphism
+* Abstract
+
+## Composition
+
+Pretty standard, you're using existing objects inside the `Class`
+
+```java
+public class Book {
+
+   private String name;
+   private Author author; // Contains only one Author
+   ...
+```
+
+UML
+```
++-------+       +-------+
+| Book  |<>----1| Author|
++-------+       +-------+
+```
