@@ -32,6 +32,10 @@ lib2.o: lib2.c lib2.h
 
 clean:
     rm -f *.o *.a $(TARGET)
+
+# Or this works:
+ar -cvq libctest.a ctest1.o ctest2.o
+ar -t libctest.a                          # list files
 ```
 
 # Compiling
