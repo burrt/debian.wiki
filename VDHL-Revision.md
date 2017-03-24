@@ -69,8 +69,32 @@ When two inputs, such as data and clock or clock and reset, are **changing at ab
 
 ### Minimum Clock period
 
-So by summing up the t(su), t(h) and t(cQ); there will be a MINUMUM clock period that must be required and a MAXIMUM Frequency for
-a particular circuit design
+So by summing up the `T(su)`, `T(h)` and `T(p)`; there will be a **minimum clock period** `T(min)` and therefore a **maximum frequency** `F(max)` for a particular circuit design.
+
+Example:
+```
+T(su) = 0.6 ns
+T(h)  = 0.4 ns
+0.8 ns >= T(p) <= 1.0 ns
+
+T(delay) of k-input gate = 1 + 0.1k ns
+
+T(min) = 1/F(max) : critical path
+
+-- Look at max frequency
+T(min) = MAX{T(p)} + T(NOT GATE) + T(su)
+       = 1.0       + 1.1         + 0.6
+       = 2.7 ns
+F(max) = 370 MHz
+
+-- Check for hold time violations; if T(min) < T(h), then we can't achieve the 
+-- required T(h) for stable signals
+T(min delay) = MIN{T(p)} + T(NOT GATE)
+             = 0.8       + 1.1
+             = 1.9 ns > T(h) = 0.4 ns
+No violation!
+
+```
 
 ### Clock skew
 
