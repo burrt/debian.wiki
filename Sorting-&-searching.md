@@ -11,15 +11,10 @@
 
 * Represents the asymptotic **worst case** (unless stated otherwise) time complexity
 * Big-O expressions do not have constants or low-order terms as when **n** gets larger these do not matter
+  * ie. 1.5n<sup>2</sup> + 3n + 10 is in Big-O: O(n<sup>2</sup>)
 * **All** logarithmic function are in the same class **O(log(n))**
-
-Examples:
-
-* T(worst) = 1.5n<sup>2</sup> + 3n + 10 
-* F(N) = O(n<sup>2</sup>)
-
-O(log<sub>2</sub>(n)) = O(log<sub>3</sub>(n))= .... 
-* since log<sub>b</sub>(a) * log<sub>a</sub>(n) = log<sub>b</sub>(n)
+  * ie. O(log<sub>2</sub>(n)) = O(log<sub>3</sub>(n))= equivalent below
+  * log<sub>b</sub>(a) * log<sub>a</sub>(n) = log<sub>b</sub>(n)
 
 ##### Most algorithms call into one of the following:
 
