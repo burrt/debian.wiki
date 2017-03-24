@@ -31,7 +31,6 @@ What is used depends on your design.
 * Reset will be buffered from a reset buffer tree, it is wise to limit the amount of logic the reset must traverse
 once it reaches the local logic. 
  
-
 ### Synchronous
 
 * Usually recommended since your design can be a completely synchronous circuit
@@ -47,6 +46,34 @@ once it reaches the local logic.
 * -They are asynchronous, both at the assertion and at the de-assertion of the reset. The assertion is a non issue, the **de-assertion** is the issue. If the asynchronous reset is released at or near the active clock edge of a flip-flop, the
 output of the flip-flop could go **metastable** and thus the reset state of the ASIC could be lost.
 * -Asynchronous reset can have, depending on its source, is spurious resets due to noise or glitches on the board or system reset. A different but similar problem exists for synchronous resets if these spurious reset pulses occur near a clock edge, the flip-flops can still go metastable (but this is true of any data input that violates setup requirements).
+
+## Reset times
+
+* **Recovery time**: minimum time that an asynchronous control input pin must be stable **before** the next active clock edge transition. Like `T(su)`
+* **Removal time**: minimum time that an asynchronous control input pin must be stable **before** being deasserted and after the prvious active clock transition. Like `T(h)`
+
+```
+reset ________________
+           | Recovery |______
+
+clk                    _______
+      ________________|
+```
+
+#### Removal Timing Check:
+
+  A removal timing check ensures that there is adequate time between an active clock edge and the release of an asynchronous control signal. The check ensures that the active clock edge has no effect because the asynchronous
+control signal remains active until removal time after the active clock edge. 
+
+  In other words, the asynchronous control signal is released (becomes inactive) well after the active clock edge so that the clock edge can have no
+effect
+
+#### Recovery Timing Check:
+
+  A recovery timing check ensures that there is a minimum amount of time between the asynchronous signal becoming inactive and the next active clock edge. In other words, this check ensures that after the asynchronous signal becomes inactive, there is adequate time to recover so that the next active clock edge can be effective. 
+
+  For example, consider the time between an asynchronous reset becoming inactive and the clock active edge of a flip-flop. If the active clock edge occurs too soon after the release of reset, the state of the flip-flop may be unknown.
+
 
 # Delays
 
@@ -167,7 +194,8 @@ end process;
 ```vhdl
 -- Example of Gated D latch
 -- NOTE that it's not edge triggered!
--- Sensitivity list is VERY important, if you miss the input D, synthesis tools will fuck up your latch
+-- Sensitivity list is VERY important, if you miss the input D
+-- synthesis tools will fuck up your latch
 process (clk, D)
 begin
     if clk = '1' then
@@ -230,17 +258,16 @@ You get the output of the reg. in 'real-time'
 
 ## Parallel-in, Parallel-out (PIPO)
 
-- usually what we see:
-```
-WAIT UNTIL Clock’EVENT AND Clock = ‘1’ ;
-  IF L = ‘1’ THEN
-    Q <= R ;        -- load in data parallel
-  ELSE
-    Q(0) <= Q(1) ;  -- shift data to right
-    Q(1) <= Q(2) ;
-    Q(2) <= Q(3) ;
-    Q(3) <= w ;
-  END IF ;
+```vhdl
+if rising_edge(clk) then
+    if L = '1' then
+        Q <= R ;        -- load in data parallel
+    else
+        Q(0) <= Q(1) ;  -- shift data to right
+        Q(1) <= Q(2) ;
+        Q(2) <= Q(3) ;
+        Q(3) <= w ;
+    end if;
 ```
 
 # FSM
