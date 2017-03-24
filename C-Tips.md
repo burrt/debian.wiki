@@ -8,20 +8,14 @@
 int main(int argc, char** argv)
 {
     unsigned char *input_image;
-    unsigned int bmp_image_size = 262144;
 
-    if(alloc_pixels(&input_image, bmp_image_size) == NO_ERROR)
+    if (alloc_pixels(&input_image, image_size) == NO_ERROR)
         printf("Point2: Memory allocated: %d bytes",_msize(input_image));
 }
 
 signed char alloc_pixels(unsigned char **ptr, unsigned int size) 
 { 
-    signed char status = NO_ERROR; 
-    *ptr = NULL; 
     *ptr = (unsigned char*)malloc(size); 
-    if(*ptr== NULL) {
-        printf("ERROR: Memory allocation did not complete successfully!"); 
-    } 
     printf("Point1: Memory allocated: %d bytes",_msize(*ptr));
 } 
 ```
@@ -78,17 +72,11 @@ myFuncDef functionFactory(int n)     // notice only the parameter and func name 
     matrix_ptr[0][1] = ...;
 ```
 
-#### Using diff
-
-```
-    diff -y fileA.txt fileB.txt | colordiff
-```
-
 #### Hexdump and xxd and objdump
 ```
     xxd -i file                  # will print output of file as a hex array in C!!
     hexdump -C file | less       # show ascii value on the right
-    objdump -Dr hello.elf | less # dump dissassembled ELF with relative
+    objdump -rD hello.elf | less # dump dissassembled ELF with relative
     readelf -a hello.elf         # show section header/tables etc.
 ```
 
@@ -96,18 +84,15 @@ myFuncDef functionFactory(int n)     // notice only the parameter and func name 
 ```c
 void foo ()
 {
-    // Built-in MACROS
     // __FILE___ and ___line___ are existing macros
     printf("Debug print: inside %s; at line %d\n", __FILE__, ___line___);   
 }
 ```
 
 ```c
-#include <stdio.h>
 #include <string.h>
 #include <errno.h>
 
-int ret = execv("..");
 printf("ERROR: %s\n", strerror(errno));
 ```
 
@@ -117,13 +102,13 @@ printf("ERROR: %s\n", strerror(errno));
 ```c
    /* do loop execution */
    do {
-      if( a == 15) {
+      if (a == 15) {
          a = a + 1;
          continue;       /* skip the iteration */
       }
       printf("value of a: %d\n", a);
       a++;
-   } while( a < 20 );
+   } while (a < 20 );
 ```
 
 ###### C variables
@@ -143,8 +128,8 @@ printf("ERROR: %s\n", strerror(errno));
     45UL            // is an unsigned long int
     
     // Floats
-    float 	        4 byte 	        1.2E-38 to 3.4E+38 	    6 decimal places
-    double 	        8 byte 	        2.3E-308 to 1.7E+308 	15 decimal places
-    long double 	10 byte 	    3.4E-4932 to 1.1E+4932 	19 decimal places
+    float 	        4 byte 	        1.2E-38   to 3.4E+38 	6 decimal places
+    double 	        8 byte 	        2.3E-308  to 1.7E+308 	15 decimal places
+    long double 	10 byte         3.4E-4932 to 1.1E+4932 	19 decimal places
 
 ```
