@@ -1,5 +1,3 @@
-# Random stuff
-
 ## Exiting VIM - holy ****
 `$ :wq` or `$ :x`
 
@@ -10,13 +8,13 @@
 * Add a shebang `!#/bin/bash` to your script 
 * Give it exec permissions: `chmod +x script`
 
-## Clear the Terminal's search history
+## Clear the terminal's search history
 
 `history -c` or `reset`
 
 ## Time command: real, user, sys
 
-* **User** = for loop etc. no syscalls
+* **User** = for loops etc. no syscalls
 * **System** = time spend in syscalls: read/write/fork etc.
 * **Real** = User + System
     * Sometimes not exact; `fork()`, the program might not be "executing" at all
