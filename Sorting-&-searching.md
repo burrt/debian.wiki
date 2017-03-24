@@ -16,7 +16,7 @@
   * ie. O(log<sub>2</sub>(n)) = O(log<sub>3</sub>(n))= equivalent below
   * log<sub>b</sub>(a) * log<sub>a</sub>(n) = log<sub>b</sub>(n)
 
-##### Most algorithms call into one of the following:
+## Most algorithms call into one of the following:
 
 * O(1): 
   * **constant** - instructions in the program are executed a fixed number of times, **independent** of the `n`
@@ -35,13 +35,33 @@
 * O(2<sup>N</sup>):
   * **exponential** - of almost no practical use
 
-
 |n  |log(n)| n*log(n) | n<sup>2</sup> | 2<sup>n</sup>  |
 |---|:-----|:---------|:--------------|:---------      |
 |10 |   4  | 40       | 100           |1024            |
 |100|   7  | 700      |10000          |1.3E+30         |
 
---
+## Sorts
+
+| Sort       | Complexity          | Features |
+| ---------- | ----------          | -------- |
+|bubble      | O(n<sup>2</sup>)    | Comparison <br> Adaptive <br> Stable <br> In-place |
+|insertion   | O(n<sup>2</sup>)    | Adaptive <br> Stable <br> In-place |
+|selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends <br> In-place|
+|merge       | O(nlog(n))          | Non-adaptive <br> Non-stable <br> In-place |
+|heap        | O(nlog(n))          | Non-adaptive <br> Non-stable <br> In-place |
+|quick       | O(nlog(n))          | Adaptive <br> Stability depends |
+
+### Bubble
+
+### Insertion
+
+### Selection
+
+### Merge
+
+### Heap
+
+### Quick
 
 # Binary trees
 
