@@ -1,5 +1,6 @@
-- Combinational logic, in which the output signals depend only on the current input signals
-- Sequential logic, in which the output depends both on current input and the past history of inputs. In other words,      sequential logic is combinational logic with memory.
+
+- **Combinational** logic, in which the output signals depend only on the current input signals
+- **Sequential logic**, in which the output depends both on current input and the past history of inputs. In other words,      sequential logic is combinational logic with memory.
 
 # FPGA
 
@@ -96,28 +97,17 @@ No violation!
 
 ```
 
-### Clock skew
+# Clock skew
 
-* Can have a +ve or -ve value
-* **+ve:** 
-* **-ve:** 
-* This is essentially the clock arriving a little slower in a counter-flip flop for example. This allows 'extra' time when calculating the critcal path for a certain flip-flop.
+![Clock Skew](http://i.imgur.com/V7apDH9.png)
 
-##### Example: 4 bit counter
+* **Positive clock skew** means that the clock arriving a little slower in a counter-flip flop for example. This allows 'extra' time when calculating the critical path for a certain flip-flop.
+* A **negative clock skew**, i.e. clock arriving earlier at `Q3` than at `Q0` – `Q2` would have the opposite effect of lengthening the clock period & *reducing* clock frequency
 
-- previous example, IGNORE slew rate:
-- T min = t(cQ)(Q0) + 3*t(AND) + t(XOR) + t(su)(Q3) = 1.0 + 3(1.2) + 1.2 + 0.6 = 6.4 ns
-- F max = 1/6.4 = 156 MHz
 
-- Assume t(skew) = 1.5ns delay on clock pulses arriving at Q3 (parallel flip-flops)
-- Delay on path from Q0 to Q3 is then given by: 
-- t(cQ) + 3*t(AND) + t(XOR) + t(su) – t(skew) = 6.4 – 1.5 = 4.9ns 
-- as the skew provides additional time before data is loaded into Q3
+# Example: 4 bit counter
 
-- However, critical path is NOW from Q0 to Q2, i.e.
-- T min = t(cQ) + 2*t(AND) + t(XOR) + t(su) = 1.0 + 2(1.2) + 1.2 + 0.6 = 5.2 ns
-- F max = 192 MHz
-
+![4 bit counter](http://i.imgur.com/MUPyyWc.png?1)
 
 # Latches
 
