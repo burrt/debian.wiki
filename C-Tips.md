@@ -95,7 +95,17 @@ void foo ()
 #include <string.h>
 #include <errno.h>
 
-printf("ERROR: %s\n", strerror(errno));
+fprintf(stderr, "ERROR: %s\n", strerror(errno));
+```
+
+```c
+#define assert(expr) \
+            if(!(expr)) \
+            { \
+                printf("Assertion failure: " #expr); \
+                printf(" in %s at line: %d\r\n", __FILE__, __LINE__); \
+                __sys_term(); \
+}
 ```
 
 #### Common variables
