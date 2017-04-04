@@ -23,6 +23,30 @@ Since `static` methods also do **not** belong to a specific instance, they can't
 
 ### Method
 
+* `public` and `private` methods are straight forward.
+
+**static**
+
+Is a bit more interesting. 
+* A `static` method belongs to the class rather than object of a class.
+* A `static` method can be invoked without the need for creating an instance of a class.
+* A `static` method can access static data member and **can change** the value of it.
+
+An example:
+
+```java
+public static void main(String args[]){  
+    Student9.change();  
+  
+    Student9 s1 = new Student9 (111,"Karan");  
+    Student9 s2 = new Student9 (222,"Aryan");  
+  
+    s1.display();  
+    s2.display();  
+}  
+//Output:111 Karan BBDIT
+//       222 Aryan BBDIT
+```
 
 
 # UML
@@ -55,7 +79,7 @@ Instance:
 
 # Overloading
 
-* If two methods have the same name but different arguments, they can be 'overwridden'
+* If two methods have the same name but different arguments, they can be 'overridden'
 * You can also do this with `constructors`
 
 ```java
@@ -73,25 +97,27 @@ public class TestMethodOverloading {
       System.out.println(average(1, 2));     // Use A
       System.out.println(average(1.0, 2.0)); // Use B
       System.out.println(average(1.0, 2));   // Use B - int 2 implicitly casted to double 2.0
-      // average(1, 2, 3, 4); // Compilation Error - No matching method
+      // average(1, 2, 3, 4);                // Compilation Error - No matching method
    }
 }
 ```
 
-# this
+# Other Types
+
+### this
 
 * `this.varName` refers to `varName` of this instance; `this.methodName()` invokes `methodName()` of this instance.
 * In a **constructor**, we can use `this()` to call **another** constructor of this class.
 * Inside a **method**, we can use the statement "return this" to return this instance to the caller.
 
-# final
+### final
 
 * A final primitive variable cannot be re-assigned a new value.
 * A final instance cannot be re-assigned a new object.
 * A final class cannot be sub-classed (or extended).
 * A final method cannot be overridden.
 
-# Designs
+# OO Designs
 
 * Composition
 * Inheritance
@@ -100,7 +126,8 @@ public class TestMethodOverloading {
 
 ## Composition
 
-Pretty standard, you're using existing objects inside the `Class`
+Pretty standard, you're using existing objects inside the `Class`.
+With composition (aka aggregation), you define a new class, which is composed of existing classes.
 
 ```java
 public class Book {
@@ -111,6 +138,7 @@ public class Book {
 ```
 
 **UML:**
+
 ```
 +-------+       +-------+
 | Book  |<>----1| Author|
@@ -142,22 +170,26 @@ class Goalkeeper extends SoccerPlayer {......}
 ...
 
 public class Cylinder extends Circle {
-   // private instance variable
-   private double height;
+
+   private double height;    // private instance
    
    // Constructors
    public Cylinder() {
-      super();  // invoke superclass' constructor Circle()
+      super();               // invoke superclass' constructor Circle()
       this.height = 1.0;
    }
+
    public Cylinder(double height) {
-      super();  // invoke superclass' constructor Circle()
+      super();               // invoke superclass' constructor Circle()
       this.height = height;
    }
+
    public Cylinder(double height, double radius) {
-      super(radius);  // invoke superclass' constructor Circle(radius)
+      super(radius);         // invoke superclass' constructor Circle(radius)
       this.height = height;
    }
+
+   // invoke superclass' constructor Circle(radius, color)
    public Cylinder(double height, double radius, String color) {
       super(radius, color);  // invoke superclass' constructor Circle(radius, color)
       this.height = height;
