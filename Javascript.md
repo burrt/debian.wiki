@@ -98,3 +98,11 @@ var args = [0, 1, 2];
 f(...args);
 ```
 
+## Regex
+
+```js
+var re = /ab+c/;
+// or
+var re = new RegExp('ab+c');
+```
+
