@@ -1,4 +1,3 @@
-
 # Encapsulation
 
 ## Members
@@ -282,6 +281,7 @@ An example:
 Via substitutability, we can create Cylinder, and assign it to a Circle (its superclass):
 
 // Substitute a subclass instance to a superclass reference - NOTE Circle reference!
+// Compiler checks to ensure that R-value is a subclass of L-value. Known as up-casting
 Circle c1 = new Cylinder(1.1, 2.2);
 
 // You can invoke all the methods defined in the Circle class for the reference c1
@@ -314,5 +314,70 @@ c1.getArea();   // Run the overridden version!
 * A subclass instance can be assigned (substituted) to a superclass' reference.
 * Once substituted, we can invoke methods defined in the superclass; we **cannot** invoke methods defined in the subclass.
 * However, if the **subclass overrides** inherited methods from the superclass, the subclass **(overridden) versions** will be invoked.
+
+### Up-casting and down-casting
+
+* Substituting a subclass instance for its superclass is called "upcasting". 
+* This is because, in a UML class diagram, subclass is often drawn below its superclass. 
+* Upcasting is always safe because a subclass instance possesses all the properties of its superclass and can do whatever its superclass can do. 
+* The compiler checks for valid upcasting and issues error "incompatible types" otherwise. If RHS is a subclass of LHS.
+
+**Downcasting**:
+
+* You can revert a substituted instance back to a subclass reference. This is called "downcasting". 
+
+For example:
+
+```java
+Circle c1 = new Cylinder(1.1, 2.2);  // upcast is safe
+Cylinder cy1 = (Cylinder) c1;        // downcast needs the casting operator
+
+// The above is usually checked at compile time - if at runtime:
+Circle c1 = new Circle(5);
+Point p1 = new Point();
+ 
+c1 = p1;          // compilation error: incompatible types (Point is not a subclass of Circle)
+c1 = (Circle)p1;  // runtime error: java.lang.ClassCastException: Point cannot be casted to Circle
+```
+
+* Downcasting requires explicit type casting operator in the form of prefix operator (new-type). 
+* Downcasting is not always safe, and throws a runtime `ClassCastException` if the instance to be downcasted **does not** belong to the correct subclass. 
+* A subclass object can be substituted for its superclass, but the **reverse is not true**.
+* Pretty confusing - easy to get wrong.
+
+### isinstanceof 
+
+Returns `true` if an object is an instance of a particular class.
+
+```java
+anObject instanceof aClass
+...
+
+// An instance of subclass is also an instance of its superclass. For example:
+
+Circle c1 = new Circle(1.1);
+Cylinder cy1 = new Cylinder(2.2, 3.3);
+
+System.out.println(c1 instanceof Circle);    // true
+System.out.println(c1 instanceof Cylinder);  // false
+System.out.println(cy1 instanceof Cylinder); // true
+System.out.println(cy1 instanceof Circle);   // true
+ 
+Circle c2 = new Cylinder(4.4, 5.5);
+System.out.println(c2 instanceof Circle);    // true
+System.out.println(c2 instanceof Cylinder);  // true
+```
+
+### Polymorphism summary
+
+* A subclass instance processes all the attributes operations of its superclass. When a superclass instance is expected, it can be substituted by a subclass instance. In other words, a reference to a class may hold an instance of that class or an instance of one of its subclasses - it is called **substitutability**.
+* If a subclass instance is assign to a superclass reference, you can invoke the methods defined in the superclass only. You **cannot** invoke methods defined in the subclass.
+* However, the substituted instance retains its own identity in terms of overridden methods and hiding variables. If the subclass overrides methods in the superclass, the subclass's version will be executed, **instead** of the superclass's version.
+
+
+## Abstract classes & Interfaces
+
+### abstract
+
 
 
