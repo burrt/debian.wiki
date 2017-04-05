@@ -85,4 +85,16 @@ var three = foo[2];
 var [one, two, three] = foo;
 ```
 
+### Spread
+
+```js
+var parts = ['shoulder', 'knees'];
+var lyrics = ['head', ...parts, 'and', 'toes'];
+
+// Similarly, the spread operator works with function calls:
+
+function f(x, y, z) { }
+var args = [0, 1, 2];
+f(...args);
+```
 
