@@ -32,9 +32,24 @@ Is a bit more interesting.
 * A `static` method can be invoked without the need for creating an instance of a class.
 * A `static` method can access static data member and **can change** the value of it.
 
+You can also have a **static block**:
+
+* Is used to initialize the static data member.
+* It is executed before main method at the time of classloading.
+
+
 An example:
 
 ```java
+class Example {
+
+private String name;
+
+static 
+{
+    this.name = "Static block example - intialised before main!";
+}
+
 public static void main(String args[]){  
     Student9.change();  
   
