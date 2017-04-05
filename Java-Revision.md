@@ -108,7 +108,7 @@ public class TestMethodOverloading {
 
 * `this.varName` refers to `varName` of this instance; `this.methodName()` invokes `methodName()` of this instance.
 * In a **constructor**, we can use `this()` to call **another** constructor of this class.
-* Inside a **method**, we can use the statement "return this" to return this instance to the caller.
+* Inside a **method**, we can use the statement "return this" to return **this** instance to the caller.
 
 ### final
 
@@ -155,7 +155,7 @@ public class Book {
 ```
                           +--------------+
                           | SoccerPlayer |
-                          +--------------+
+                          +-------.------+
                                  /_\
                                   |
            +----------------------+--------------------+
@@ -173,7 +173,7 @@ public class Cylinder extends Circle {
 
    private double height;    // private instance
    
-   // Constructors
+   // Constructors - overloading!
    public Cylinder() {
       super();               // invoke superclass' constructor Circle()
       this.height = 1.0;
@@ -196,3 +196,60 @@ public class Cylinder extends Circle {
    }
    ...
 ```
+
+### Method overriding and hiding
+
+* Using the `@Override` annotation, this is actually optional. But it is explicit and prevents mistypes.
+
+```java
+public class Cylinder extends Circle {
+...
+
+   // Override the getArea() method inherited from superclass Circle
+   @Override
+   public double getArea() {
+      return 2*Math.PI*getRadius()*height + 2*super.getArea();
+   }
+
+   // And so on, for a cylinder, you should override volume, etc.
+   // Remember about private members - hence the use of public methods
+}
+```
+
+### super
+
+* `super` refers to the superclass, which could be the immediate **parent** or its **ancestor**.
+* It allows the subclass to access superclass' methods and variables within the subclass' definition. 
+
+For example:
+
+* `super()` and `super(argumentList)` can be used invoke the superclass’ constructor. 
+* If the subclass overrides a method inherited from its superclass, says `getArea()`, you can use `super.getArea()` to invoke the **superclass' version** within the subclass definition. 
+* Similarly, if your subclass **hides** one of the superclass' variable, you can use `super.varName` to refer to the hidden variable within the subclass definition.
+
+### Constructors
+
+  Recall that the subclass inherits **all** the variables and methods from its superclasses. Nonetheless, the subclass **does not inherit the constructors** of its superclasses. Each class in Java defines its own constructors.
+
+  In the body of a constructor, you can use `super(args)` to invoke a constructor of its immediate superclass. Note that super(args), if it is used, must be the **first statement in the subclass' constructor**. 
+  
+  If it is **not** used in the constructor, Java compiler automatically insert a `super()` statement to invoke the no-arg constructor of its immediate superclass. This follows the fact that the *parent must be born before the child* can be born. You need to properly construct the superclasses before you can construct the subclass.
+
+
+### Default no-arg constructors
+
+If **no** constructor is defined in a class, Java compiler automatically create a no-argument (no-arg) constructor, that simply issues a `super()` call, as follows:
+
+```java
+// If no constructor is defined in a class, compiler inserts this no-arg constructor 
+public ClassName () 
+{  
+   super();   // call the superclass' no-arg constructor
+}
+```
+
+  The default no-arg constructor will **not** be automatically generated, if **one (or more) constructor was defined**. In other words, you need to define no-arg constructor explicitly if other constructors were defined.
+
+  If the immediate superclass does not have the default constructor (it defines some constructors but does not define a no-arg constructor), you will get a compilation error in doing a super() call. Note that Java compiler inserts a super() as the first statement in a constructor if there is no super(args).
+
+
