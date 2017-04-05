@@ -54,3 +54,15 @@ result = fn_inside(5);   // returns 8
 
 result1 = outside(3)(5); // returns 8
 ``` 
+
+### Default parameters
+
+```js
+function multiply(a, b = 1) {
+  return a * b;
+}
+
+multiply(5); // 5
+```
+
+
