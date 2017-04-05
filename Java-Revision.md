@@ -1,7 +1,7 @@
 
 # Encapsulation
 
-### Members
+## Members
 
 **`public`**
 
@@ -21,7 +21,7 @@ It means that only **one** instance of a static field exists even if you create 
 
 Since `static` methods also do **not** belong to a specific instance, they can't refer to instance members (how would you know which instance Hello class you want to refer to?). static members can only refer to static members. Instance members can, of course access static members.
 
-### Method
+## Method
 
 * `public` and `private` methods are straight forward.
 
@@ -266,5 +266,53 @@ public ClassName ()
   The default no-arg constructor will **not** be automatically generated, if **one (or more) constructor was defined**. In other words, you need to define no-arg constructor explicitly if other constructors were defined.
 
   If the immediate superclass does not have the default constructor (it defines some constructors but does not define a no-arg constructor), you will get a compilation error in doing a super() call. Note that Java compiler inserts a super() as the first statement in a constructor if there is no super(args).
+
+
+## Polymorphism
+
+### Substitution
+
+  A subclass possesses all the attributes and operations of its superclass (because a subclass inherited all attributes and operations from its superclass). 
+
+  This means that a subclass object can do whatever its superclass can do. As a result, we can substitute a subclass instance when a superclass instance is expected, and everything shall work fine. This is called substitutability.
+
+An example:
+
+```java
+Via substitutability, we can create Cylinder, and assign it to a Circle (its superclass):
+
+// Substitute a subclass instance to a superclass reference - NOTE Circle reference!
+Circle c1 = new Cylinder(1.1, 2.2);
+
+// You can invoke all the methods defined in the Circle class for the reference c1
+// (which is actually holding a Cylinder object), e.g.
+
+// Invoke superclass Circle's methods
+c1.getRadius();
+
+// This is because a subclass instance possesses all the properties of its superclass.
+// However, you CANNOT invoke methods defined in the Cylinder class for the reference c1, e.g.
+
+// CANNOT invoke method in Cylinder as it is a Circle reference!
+c1.getVolume();  // compilation error
+```
+
+** Notes**:
+
+* The error is because `c1` is a **reference** to the Circle class, which does **not** know about methods defined in the subclass Cylinder.
+* `c1` is a reference to the Circle class, but holds an **object of its subclass Cylinder**. 
+* `c1` retains its internal identity. In our example, the subclass Cylinder overrides methods `getArea()` and `toString()`. 
+* `c1.getArea()` or `c1.toString()` invokes the **overridden** version defined in the subclass Cylinder, instead of the version defined in Circle. **This is because c1 is in fact holding a Cylinder object internally.**
+
+```java
+c1.toString();  // Run the overridden version!
+c1.getArea();   // Run the overridden version!
+```
+
+**Summary**:
+
+* A subclass instance can be assigned (substituted) to a superclass' reference.
+* Once substituted, we can invoke methods defined in the superclass; we **cannot** invoke methods defined in the subclass.
+* However, if the **subclass overrides** inherited methods from the superclass, the subclass **(overridden) versions** will be invoked.
 
 
