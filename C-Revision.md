@@ -44,6 +44,10 @@ static int var2;  // has file scope and static allocation
 * **Prefix** version (expression ++i), the value of i is incremented, and the value of the **expression** is the **new value of i**.
 * **Postfix** version (i++), the **expression** takes on the **original value of i**, and then i is incremented.
 
+A better explanation:
+
+* Prefix operator `(++x)`, returns the value of its operand **after** adding one
+* Postfix operator `(x++)`, returns the value of its operand **before** adding one.
 ```c
 int i = 10;
 int j = ++i;
