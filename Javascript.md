@@ -1,5 +1,11 @@
 # Javascript
 
+## Operators
+
+| Operator               | Meaning       | Examples - returns true |
+|------------------------|---------------|-------------------------|
+|Strict equal (===)      |Returns true if the operands are equal and of the same type. <br> See also Object.is and sameness in JS.	                         | 3 === var1 |
+|Strict not equal (!==)	 |Returns true if the operands are of the same type but not equal, or are of different type. | var1 !== "3" | 3 !== '3'|
 ## Functions
 
 ```js
@@ -63,6 +69,20 @@ function multiply(a, b = 1) {
 }
 
 multiply(5); // 5
+```
+
+### Destructuring - some hacky shit
+
+```js
+var foo = ['one', 'two', 'three'];
+
+// without destructuring
+var one   = foo[0];
+var two   = foo[1];
+var three = foo[2];
+
+// with destructuring
+var [one, two, three] = foo;
 ```
 
 
