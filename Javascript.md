@@ -106,3 +106,80 @@ var re = /ab+c/;
 var re = new RegExp('ab+c');
 ```
 
+## Maps
+
+#### When to use Maps
+
+* Use maps **over** objects when keys are unknown until run time, and when all **keys **are the same type and all **values **are the same type.
+* Use maps in case if there is a need to store primitive values as keys because **object treats each key as a string whether it's a number value**, `boolean` value or any other primitive value.
+* Use objects when there is logic that operates on individual elements.
+
+#### Advantages over Objects
+
+* The keys of an `Object` are `Strings`, where they can be of any value for a `Map`.
+* You can get the size of a Map easily while you have to manually keep track of size for an Object.
+* The iteration of maps is in insertion order of the elements.
+* An `Object` has a prototype, so there are default keys in the map. 
+  * this can be bypassed using `map = Object.create(null)`.
+
+Example:
+
+```js
+var sayings = new Map();
+
+sayings.set('dog', 'woof');
+sayings.set('cat', 'meow');
+sayings.set('elephant', 'toot');
+sayings.size;                            // 3
+sayings.get('fox');                      // undefined
+sayings.has('bird');                     // false
+sayings.delete('dog');
+sayings.has('dog');                      // false
+
+for (var [key, value] of sayings) {
+  console.log(key + ' goes ' + value);
+}
+// "cat goes meow"
+// "elephant goes toot"
+
+sayings.clear();
+sayings.size;                            // 0
+```
+
+## Objects
+
+```js
+// four variables are created and assigned in a single go, 
+// separated by commas
+var myObj = new Object(),
+    str = 'myString',
+    rand = Math.random(),
+    obj = new Object();
+
+myObj.type              = 'Dot syntax';
+myObj['date created']   = 'String with space';
+myObj[str]              = 'String value';
+myObj[rand]             = 'Random Number';
+myObj[obj]              = 'Object';               // Since Object keys are strings, obj.toString()
+myObj['']               = 'Even an empty string'; 
+
+console.log(myObj);
+console.log(Object.keys(myObj));
+console.log(Object.getOwnPropertyNames(myObj));
+```
+
+
+## Arrays & Set
+
+* Normal Arrays behave normally, with duplicates etc.
+* `Sets` are basically associative arrays; they can only contain **distinct** values.
+
+Converting Arrays to Sets:
+```js
+myArr = [1, 1, 2, 2, 3];         // Has duplicates
+mySet = [1, 1, 2, 2, 3];         // [1, 2, 3]
+myArr = Array.from(mySet);       // Convert to array
+
+mySet2 = new Set([1, 2, 3, 4]);
+mySet2 = new Set(myArr);         // Removes duplicates
+```
