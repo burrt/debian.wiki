@@ -168,6 +168,60 @@ console.log(Object.keys(myObj));
 console.log(Object.getOwnPropertyNames(myObj));
 ```
 
+#### Other useful things with Objects
+
+```js
+// You can conditionally create variables, or for this case, an Object
+// myHonda contains a property engine which also has its own properties
+if (cond) var myHonda = {color: 'red', wheels: 4, engine: {cylinders: 4, size: 2.2, list: [1, 2, 3]}};
+```
+
+Also Objects can also contain other objects:
+
+```js
+// We can instantiate a function to be used as a Constructor!
+function Person(name) {
+  this.name = name;
+}
+var geoff = new Person('Geoff');
+
+function Car(make, model, person) {
+  this.make = make;
+  this.model = model;
+  this.person = person
+}
+var myFord = new Car('Ford', 1995, geoff);
+console.log(myFord);
+console.log(myFord.person.name);            // And we can access the Object's properties
+geoff.name = 'Namechange';                  // myFord will also get the updated change
+```
+
+#### Briefly on Inheritance
+
+* All objects in JavaScript inherit from **at least one** other object. The object **being inherited** from is known as the `prototype`, and the inherited properties can be found in the prototype object of the constructor. 
+
+Example:
+```js
+// Animal properties and method encapsulation
+var Animal = {
+  type: 'Invertebrates',     // Default value of properties
+  displayType: function() {  // Method which will display type of Animal
+    console.log(this.type);
+  }
+};
+
+// Create new animal type called animal1 
+var animal1 = Object.create(Animal);
+animal1.displayType();       // Output: Invertebrates
+
+// Create new animal type called Fishes
+var fish = Object.create(Animal);
+fish.type = 'Fishes';
+
+// You can also add new methods to existing Objects
+fish.newFuncName = existingFunction;
+fish.newFunctName();
+```
 
 ## Arrays & Set
 
@@ -183,3 +237,5 @@ myArr = Array.from(mySet);       // Convert to array
 mySet2 = new Set([1, 2, 3, 4]);
 mySet2 = new Set(myArr);         // Removes duplicates
 ```
+
+
