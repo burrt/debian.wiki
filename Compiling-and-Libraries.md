@@ -12,6 +12,8 @@ A **dynamic link library** on Windows `(.dll)` is like a **shared** library`(.so
 
 An SO library on Linux doesn't need special export statement to indicate exportable symbols, since all symbols are available to an interrogating process.
 
+### Example of compiling static libraries:
+
 ```
 TARGET = prog
 
@@ -38,6 +40,8 @@ ar -cvq libctest.a ctest1.o ctest2.o
 ar -t libctest.a                          # list files
 ```
 
+
+
 # Compiling
 
 ## Misc. GCC flags
@@ -46,6 +50,26 @@ ar -t libctest.a                          # list files
 
 #### Misc. linker flags
 `-msoft-float`: target processor doesn't have dedicated FPU ie. floating point hardware
-`-s`: strip symbols from ELF
+`-s`: strip symbols from ELF, greatly reduces binary size.
 
-## Cross Compiling
+## Cross toolchains
+
+* Use `crosstool-ng`
+
+
+# Other terms:
+
+### Asymmetric Multiprocessor Programming (AMP)
+
+* Where tasks are delegated to processors at design time.
+* All CPUs have the whole program instruction memory (rescheduling possible).
+* They don't have to be balanced - one CPU might only run OS code, other might run I/O code etc.
+
+### Symmetric Multiprocessor Programming (SMP)
+
+* A **single OS** manages all CPUs and a separate processor runs per CPU. 
+* This allows parallel execution of programs.
+* All CPUs access a shared memory - this may be using shared memory buses and crossbar switches - limited scalability.
+* Other memory bus alternatives are on-chip mesh networks - this has significant complexities of communication as well.
+* Shared memory access is serialised, you have cache coherency challenges as well.
+
