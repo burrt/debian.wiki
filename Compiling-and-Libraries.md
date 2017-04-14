@@ -11,7 +11,7 @@ A **special** `.la` file are static libraries used by the GNU "libtools" package
 * The user always uses the version of the library that you've tested with your application, so there shouldn't be any surprising compatibility problems.
 * If a problem is fixed in a library, you need to redistribute your application to take advantage of it. However, unless it's a library that users are likely to update on their own, you'd might need to do this anyway.
 
-### dynamic:
+### Dynamic:
 
 A **shared library**`.so` is a library that is **linked but not embedded** in the final executable, so will be loaded when the executable is launched and **need** to be present in the system where the executable is deployed.
 
