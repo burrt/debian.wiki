@@ -1,8 +1,3 @@
-
-## VHDL Tips
-
---
-
 ### Rules
 
 - DO NOT write to same signal in 2 different processes!
@@ -29,11 +24,12 @@ end process;
 ```
 
 #### Logging
+
 ```vhdl
-    variable s : line;
-    write(s, string'("Writing to console"));
-    hwrite(s, loadstore_addr);
-    writeline(output, s);
+variable s : line;
+write(s, string'("Writing to console"));
+hwrite(s, loadstore_addr);
+writeline(output, s);
  ```
 
 #### Asserts
@@ -49,42 +45,41 @@ assert (x_sig = y_sig) report "x_sig != y_sig" severity failure;
 
 #### Initialising 1D array
 ```vhdl
-  	type bram is array (0 to 1023) of std_logic_vector(31 downto 0);
-  	signal fifo : bram := (others => (others => '0'));
+type bram is array (0 to 1023) of std_logic_vector(31 downto 0);
+signal fifo : bram := (others => (others => '0'));
 ```
 
 #### Initialising 2D array
 ```vhdl
-    type ram is array (63 downto 0) of std_logic_vector (63 downto 0);	
-    signal TLB : ram :=
-	(X"1000000010000300",
-         0 => X"000bffffaaaaffff",  -- specify index!
-         others => INIT_TLB) ;      -- do normal 'others'
+type ram is array (63 downto 0) of std_logic_vector (63 downto 0);	
+signal TLB : ram := (X"1000000010000300",
+                     0 => X"000bffffaaaaffff",  -- specify index!
+                     others => INIT_TLB) ;      -- do normal 'others'
 ```
 
 #### Converting std_logic_vector -> Integer 
 ```vhdl
-  int <= to_integer(signed(std_logic_v));
-  u_int <= to_integer(unsigned(std_logic_v));
+int <= to_integer(signed(std_logic_v));
+u_int <= to_integer(unsigned(std_logic_v)); -- unsigned or natural
 ```
 
 #### Converting Integer -> std_logic_vector
 ```vhdl
-    my_slv <= std_logic_vector(to_unsigned(my_int, my_slv'length));
+my_slv <= std_logic_vector(to_unsigned(my_int, my_slv'length));
 ```
 
 #### Adding std_logic_vectors
 ```vhdl
-    pr_out <= std_logic_vector(unsigned(pr_in1) + unsigned(pr_in2));
+pr_out <= std_logic_vector(unsigned(pr_in1) + unsigned(pr_in2));
 ```
 
 #### Fucking component declarations
 ```vhdl
-  label: entity work.counter_mod port map (..)
+label: entity work.counter_mod port map (..)
 ```
 
 #### Increment a counter
 ```vhdl
-    use ieee.numeric_std.all
-    nextvalue <= std_logic_vector(unsigned(nextvalue) + 1);
+use ieee.numeric_std.all
+nextvalue <= std_logic_vector(unsigned(nextvalue) + 1);
 ```
