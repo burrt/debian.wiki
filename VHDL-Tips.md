@@ -3,7 +3,7 @@
 
 --
 
-### RULES:
+### Rules
 
 - DO NOT write to same signal in 2 different processes!
 - DO NOT have a 'reset' signal in Combinational logic!
@@ -28,15 +28,19 @@
     end process;
 ```
 
-#### Assert  + writing to Modelsim terminal
-
+#### Logging
 ```vhdl
     variable s : line;
     write(s, string'("Writing to console"));
     hwrite(s, loadstore_addr);
     writeline(output, s);
  ```
- `assert (translated_addr = loadstore_addr) report "translated_addr != loadstore_addr" severity failure;`
+
+#### Asserts
+
+```vhdl
+assert (translated_addr = loadstore_addr) report "translated_addr != loadstore_addr" severity failure;
+```
  * Can have other levels of severity
  * If **FALSE**, break and print report - failure causes a STOP (or break in Modelsim?)
 
