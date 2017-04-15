@@ -6,26 +6,26 @@
 ### Rules
 
 - DO NOT write to same signal in 2 different processes!
-- DO NOT have a 'reset' signal in Combinational logic!
-- DO NOT write to **registers** in Combinational processes! Creates latches and are **unsynthesisable**!
+- DO NOT have a 'reset' signal in combinational logic!
+- DO NOT write to **registers** in combinational processes! Creates latches and are **unsynthesisable**!
 - **Variables** update immediately
-- **Signals** update on its last assignment
-- Sequential logic **only** needs (clk, reset)
-- Natural vs integer : unsigned vs either 
+- **Signals** update on its **last** assignment
+- Sequential logic **only** needs `(clk, reset)`
+- natural vs integer : unsigned vs either 
 
 ```vhdl
-    -- Cominbation Logic rule:
-	-- Must have a sensitivity list containing all the signals which it reads (inputs)
-	-- Must always update the signals which it assigns (outputs):
-        -- Only for simulation to work correctly
+-- Combination Logic rule:
+-- Must have a sensitivity list containing all the signals which it reads (inputs)
+-- Must always update the signals which it assigns (outputs):
+-- Only for simulation to work correctly
 
-    process (A, B, SEL)
-    begin
-        Z <= B;				-- set default signal, good idea
-        if SEL='1' then
-            Z <= A;
-        end if;
-    end process;
+process (A, B, SEL)  
+begin
+    Z <= B;	          -- set default signal, good idea
+    if SEL = '1' then
+        Z <= A;
+    end if;
+end process;
 ```
 
 #### Logging
@@ -39,7 +39,9 @@
 #### Asserts
 
 ```vhdl
-assert (translated_addr = loadstore_addr) report "translated_addr != loadstore_addr" severity failure;
+x_sig <= '1';
+y_sig <= '1';
+assert (x_sig = y_sig) report "x_sig != y_sig" severity failure;
 ```
  * Can have other levels of severity
  * If **FALSE**, break and print report - failure causes a STOP (or break in Modelsim?)
@@ -78,11 +80,11 @@ assert (translated_addr = loadstore_addr) report "translated_addr != loadstore_a
 
 #### Fucking component declarations
 ```vhdl
-  label: entity work.counter_mod port map ( ..)
+  label: entity work.counter_mod port map (..)
 ```
 
 #### Increment a counter
 ```vhdl
     use ieee.numeric_std.all
-    nextvalue <= std_logic_vector( unsigned(nextvalue) + 1 );
+    nextvalue <= std_logic_vector(unsigned(nextvalue) + 1);
 ```
