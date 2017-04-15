@@ -1,5 +1,3 @@
-# Javascript
-
 ## Operators
 
 | Operator               | Meaning       | Examples - returns true |
