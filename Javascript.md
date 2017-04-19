@@ -237,3 +237,18 @@ mySet2 = new Set(myArr);         // Removes duplicates
 ```
 
 
+### map()
+
+```js
+var numbers = [1, 5, 10, 15];
+var roots = numbers.map(function(x) {
+   return x * 2;
+});
+// roots is now [2, 10, 20, 30]
+
+var numbers = [1, 4, 9];
+var roots = numbers.map(Math.sqrt);
+// roots is now [1, 2, 3]
+```
+
+
