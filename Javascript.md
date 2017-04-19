@@ -241,14 +241,31 @@ mySet2 = new Set(myArr);         // Removes duplicates
 
 ```js
 var numbers = [1, 5, 10, 15];
-var roots = numbers.map(function(x) {
+var roots = numbers.map(function(x) { // roots = [2, 10, 20, 30]
    return x * 2;
 });
-// roots is now [2, 10, 20, 30]
 
 var numbers = [1, 4, 9];
-var roots = numbers.map(Math.sqrt);
-// roots is now [1, 2, 3]
+var roots = numbers.map(Math.sqrt); // roots is now [1, 2, 3]
+```
+
+```js
+var kvArray = [{key: 1, value: 10}, 
+               {key: 2, value: 20}, 
+               {key: 3, value: 30}];
+
+var reformattedArray = kvArray.map(function(obj) { 
+   var rObj = {};
+   rObj[obj.key] = obj.value;
+   return rObj;
+});
+
+console.log(kvArray);
+console.log(kvArray[1].value);              // 20
+
+console.log(reformattedArray);              // [ { '1': 10 }, { '2': 20 }, { '3': 30 } ]
+console.log(Object.keys(reformattedArray)); // [ '0', '1', '2' ]
+console.log(reformattedArray[2]['3']);      // 30
 ```
 
 
