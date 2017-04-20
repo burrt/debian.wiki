@@ -158,7 +158,7 @@ myObj.type              = 'Dot syntax';
 myObj['date created']   = 'String with space';
 myObj[str]              = 'String value';
 myObj[rand]             = 'Random Number';
-myObj[obj]              = 'Object';               // Since Object keys are strings, obj.toString()
+myObj[obj]              = 'Object';  // Since Object keys are strings, obj.toString()
 myObj['']               = 'Even an empty string'; 
 
 console.log(myObj);
@@ -171,7 +171,9 @@ console.log(Object.getOwnPropertyNames(myObj));
 ```js
 // You can conditionally create variables, or for this case, an Object
 // myHonda contains a property engine which also has its own properties
-if (cond) var myHonda = {color: 'red', wheels: 4, engine: {cylinders: 4, size: 2.2, list: [1, 2, 3]}};
+if (cond) var myHonda = {color: 'red', 
+                         wheels: 4, 
+                         engine: {cylinders: 4, size: 2.2, list: [1, 2, 3]}};
 ```
 
 Also Objects can also contain other objects:
@@ -199,7 +201,7 @@ You can use a default constructor like normal:
 ```js
 // Animal properties and method encapsulation
 var Animal = {
-  type: 'Invertebrates', // Default value of properties
+  type: 'Invertebrates',     // Default value of properties
   displayType: function() {  // Method which will display type of Animal
     console.log(this.type);
   }
@@ -212,7 +214,7 @@ animal1.displayType(); // Output:Invertebrates
 // Create new animal type called Fishes
 var fish = Object.create(Animal);
 fish.type = 'Fishes';
-fish.displayType(); // Output:Fishes
+fish.displayType();    // Output:Fishes
 ```
 
 #### Briefly on Inheritance
