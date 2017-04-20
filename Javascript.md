@@ -44,8 +44,8 @@ function addSquares(a, b) {
 a = addSquares(2, 3); // returns 13
 c = addSquares(4, 5); // returns 41
 
-// Since the inner function forms a closure, you can call the outer function and specify arguments for 
-// both the outer and inner function:
+// Since the inner function forms a closure, you can call the outer function  
+// and specify arguments for both the outer and inner function:
 
 function outside(x) {
   function inside(y) {
@@ -53,8 +53,8 @@ function outside(x) {
   }
   return inside;
 }
-fn_inside = outside(3);  // Think of it like: give me a function that adds 3 to whatever you give it
-result = fn_inside(5);   // returns 8
+fn_inside = outside(3);  // Think of it like: give me a function that adds 3 
+result = fn_inside(5);   // to whatever you give it and returns 8
 
 result1 = outside(3)(5); // returns 8
 ``` 
@@ -186,12 +186,33 @@ var geoff = new Person('Geoff');
 function Car(make, model, person) {
   this.make = make;
   this.model = model;
-  this.person = person
+  this.person = person // Person
 }
 var myFord = new Car('Ford', 1995, geoff);
 console.log(myFord);
 console.log(myFord.person.name);            // And we can access the Object's properties
 geoff.name = 'Namechange';                  // myFord will also get the updated change
+```
+
+You can use a default constructor like normal:
+
+```js
+// Animal properties and method encapsulation
+var Animal = {
+  type: 'Invertebrates', // Default value of properties
+  displayType: function() {  // Method which will display type of Animal
+    console.log(this.type);
+  }
+};
+
+// Create new animal type called animal1 
+var animal1 = Object.create(Animal);
+animal1.displayType(); // Output:Invertebrates
+
+// Create new animal type called Fishes
+var fish = Object.create(Animal);
+fish.type = 'Fishes';
+fish.displayType(); // Output:Fishes
 ```
 
 #### Briefly on Inheritance
