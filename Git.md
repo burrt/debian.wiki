@@ -1,3 +1,5 @@
+## Cloning a public repository and making your changes
+
 ```
 You could even do it the other way around:
 - make your bitbucket repo
@@ -22,4 +24,12 @@ or even
 git remote rm origin
 git remote add origin ...
 git push origin
+```
+
+## Annoying line-ending differences
+
+Set `git config` to automatically resolve line-ending differences for different OS e.g. Unix (LF) and Windows (CRLF).
+If you **don't** do this, you will get all `^M` on the end of the lines - as if you've modified all your files.
+```
+git config core.autocrlf true
 ```
