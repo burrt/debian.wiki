@@ -1,5 +1,10 @@
 ## Exiting VIM - holy ****
-`$ :wq` or `$ :x`
+`:wq` or `:x`
+
+## Export PATH in .bashrc
+
+`export PATH=$PATH:~/opt/bin:~/opt/node/bin`
+
 
 ## Making scripts 
 
@@ -14,12 +19,12 @@
 
 ## Time command: real, user, sys
 
-* **User** = for loops etc. no syscalls
-* **System** = time spend in syscalls: read/write/fork etc.
-* **Real** = User + System
+* **User**: for loops etc. no syscalls
+* **System**: time spend in syscalls: read/write/fork etc.
+* **Real**: User + System
     * Sometimes not exact; `fork()`, the program might not be "executing" at all
 
-## STDIN etc.
+## File handlers
 
 |Integer value    | Name 	    | <unistd.h> symbolic constant | <stdio.h> file stream |
 | --------------  | ----------------|------------------------------|-----------------------|
