@@ -89,7 +89,7 @@ Two different types:
 Time and space complexity are measured in terms of:
 * `b` – maximum branching factor of the search tree
 * `d` – depth of the least-cost solution
-* `m` – maximum depth of the state space (may be infitnite)
+* `m` – maximum depth of the state space (may be infinite)
 
 ## Breadth First Search
 
@@ -107,11 +107,45 @@ Time and space complexity are measured in terms of:
 
 | Attribute  | Explanation                                                                     |
 |------------|---------------------------------------------------------------------------------|
-|Complete    | Yes, if b is finite and step cost  for some 
-|Time        | O(b<sup>⌈C∗/e⌉</sup>) where C<sup>∗<sup> = cost of optimal solution, and assume every action costs at least ε |
-|Space       |O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) <br> b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**
+|Complete    | Yes, if `b` is finite and step cost  for some |
+|Time        | O(b<sup>⌈C∗/e⌉</sup>) where C<sup>∗</sup> = cost of optimal solution, and assume every action costs at least ε |
+|Space       |O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) where b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**
 |Optimal     |  Yes, it will always find the shortest-distance path.|
 
+
+## Depth First Search
+
+| Attribute  | Explanation                                                                     |
+|------------|---------------------------------------------------------------------------------|
+|Complete    |No! fails in infinite-depth spaces, spaces with loops; modify to avoid repeated <br>states along path ⇒ complete in finite spaces                                                                      |
+|Time        |**O(b<sup>m</sup>)** - terrible if `m` is much larger than `d` but if solutions are **dense**, may be much faster than breadth-first                                               |
+|Space       |**O(bm)**, i.e. linear space!
+|Optimal     |No, can find sub-optimal solutions first                  |
+
+
+## Depth First Search (limited)
+
+* Expands nodes like Depth First Search but imposes a cutoff on the maximum depth of path.
+* How to pick a good limit?
+
+| Attribute  | Explanation                                         |
+|------------|-----------------------------------------------------|
+|Complete    |Yes - no infinite loops anymore                      |
+|Time        |**O(b<sup>k</sup>)** where `k` is the depth limit    |
+|Space       |**O(bk)** i.e. linear space similar to DFS           |
+|Optimal     | No, can find sub optimal solutions first            |
+
+## Iterative Deepening Search
+
+| Attribute  | Explanation                                         |
+|------------|-----------------------------------------------------|
+|Complete    |Yes                     |
+|Time        |**O(b<sup>d</sup>)**   |
+|Space       |**O(bd)**      |
+|Optimal     | Yes, if step costs are identical        |
+
+
+---
 
 # Binary trees
 
