@@ -1,11 +1,19 @@
 ## Definitions
 
+Sorting:
+
 * **'In place'**: `O(1)`, they do not need extra resources beyond the items that are given ie. no new data structures.
 * **Recursive**: can be both eg. merge
 * **Stability**: if duplicate values are kept in the *same* order after being sorted.
 * **Adaptability**: if the input is partially sorted, it *affects* the running time.
 * **Comparison**: it if only examines the data only by using a direct comparison symbol.
 
+Searching:
+
+* **Completeness**: does it always find a solution if one exists?
+* **Time complexity**: number of nodes generated/expanded.
+* **Space complexity**: maximum number of nodes in memory.
+* **Optimality**: does it always find a least-cost solution?
 
 # Big-O
 
@@ -40,7 +48,9 @@
 |10 |   4  | 40       | 100           |1024            |
 |100|   7  | 700      |10000          |1.3E+30         |
 
-## Sorts
+---
+
+# Sorts
 
 | Sort       | Complexity          | Features |
 | ---------- | ----------          | -------- |
@@ -62,6 +72,46 @@
 ### Heap
 
 ### Quick
+
+---
+
+# Searching
+
+Two different types:
+* **Uninformed** search can only distinguish goal states from non-goal states.
+  * Breadth First Search
+  * Uniform Cost Search
+  * Depth First Search
+  * Depth Limited Search
+  * Iterative Deepening Search
+* **Informed** search strategies use heuristics to try to get 'closer' to the goal.
+
+Time and space complexity are measured in terms of:
+* `b` – maximum branching factor of the search tree
+* `d` – depth of the least-cost solution
+* `m` – maximum depth of the state space (may be infitnite)
+
+## Breadth First Search
+
+| Attribute  | Explanation                                                                     |
+|------------|---------------------------------------------------------------------------------|
+| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).|
+| Time       |  1 + b + b<sup>2</sup> + b<sup>3</sup> + ... + b<sup>d</sup> = (b<sup>d+1</sup> − 1)/(b − 1) = **O(b<sup>d</sup>)**|
+| Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`|
+| Optimal    | Yes, but **only** if all actions have the same cost |
+|Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
+
+* Expand **all** nodes on the level **before* looking at the next level.
+
+## Uniform Cost Search
+
+| Attribute  | Explanation                                                                     |
+|------------|---------------------------------------------------------------------------------|
+|Complete    | Yes, if b is finite and step cost  for some 
+|Time        | O(b<sup>⌈C∗/e⌉</sup>) where C<sup>∗<sup> = cost of optimal solution, and assume every action costs at least ε |
+|Space       |O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) <br> b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**
+|Optimal     |  Yes, it will always find the shortest-distance path.|
+
 
 # Binary trees
 
