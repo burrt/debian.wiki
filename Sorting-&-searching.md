@@ -171,7 +171,7 @@ Time and space complexity are measured in terms of:
   * Start with `k=1` - we get the root node, it is not the goal
   * Restart search with `k=2` i.e. maximum depth, so assume `b=2`, 3 nodes expanded.
   * Restart search with `k=3` and so on until we reach the goal node.
-  * The idea is that you **will **repeat already expanded nodes e.g. the root node - assuming it's not the goal.
+  * The idea is that you **will** repeat already expanded nodes e.g. the root node - assuming it's not the goal.
   * This incurs a little overhead but you eliminate the non-completeness. It also combines some of the benefits of BFS and DFS.
 
 
