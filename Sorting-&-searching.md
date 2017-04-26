@@ -85,7 +85,9 @@ Two different types:
   * Depth First Search
   * Depth Limited Search
   * Iterative Deepening Search
+
 * **Informed** search strategies use heuristics to try to get 'closer' to the goal.
+  * A* search
 
 Time and space complexity are measured in terms of:
 * `b` – maximum branching factor of the search tree
@@ -105,7 +107,7 @@ Time and space complexity are measured in terms of:
 | Optimal    | Yes, but **only** if all actions have the same cost |
 |Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
 
-| Attribute  | Data structure|
+| Type       | Data structure                                      |
 |------------|-----------------------------------------------------|
 | Frontier   | FIFO |
 | Queue      | d|
@@ -124,7 +126,7 @@ Time and space complexity are measured in terms of:
 |Space       |O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) where b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**
 |Optimal     |  Yes, it will always find the shortest-distance path.|
 
-| Attribute  | Explanation                                         |
+| Type       | Data structure                                      |
 |------------|-----------------------------------------------------|
 |Frontier    | d|
 
@@ -143,7 +145,7 @@ Time and space complexity are measured in terms of:
 |Optimal     |No, can find sub-optimal solutions first                  |
 
 
-| Attribute  | Explanation                                         |
+| Type       | Data structure                                      |
 |------------|-----------------------------------------------------|
 | Frontier   | Stack based - LIFO |
 
@@ -159,7 +161,7 @@ Time and space complexity are measured in terms of:
 |Space       |**O(bk)** i.e. linear space similar to DFS           |
 |Optimal     | No, can find sub optimal solutions first            |
 
-| Attribute  | Explanation                                         |
+| Type       | Data structure                                      |
 |------------|-----------------------------------------------------|
 
 ## Iterative Deepening Search
@@ -174,8 +176,50 @@ Time and space complexity are measured in terms of:
 |Space       |**O(bd)**      |
 |Optimal     | Yes, if step costs are identical        |
 
+| Type       | Data structure                                      |
+|------------|-----------------------------------------------------|
+
+
+## Greedy Search
+
+* Computes the path based **only** on the heuristic e.g. the straight line distance.
+
 | Attribute  | Explanation                                         |
 |------------|-----------------------------------------------------|
+|Complete    |Yes - no infinite loops anymore                      |
+|Time        |**O(b<sup>k</sup>)** where `k` is the depth limit    |
+|Space       |**O(bk)** i.e. linear space similar to DFS           |
+|Optimal     | No, can find sub optimal solutions first            |
+
+| Type       | Data structure                                      |
+|------------|-----------------------------------------------------|
+
+## A* Search
+
+* It is optimal.
+* It uses the following: `f(n) = g(n) + h(n)` where:
+  * `g(n)` is the distance
+  * `h(n) is the heuristic e.g. the straight line distance from the node `n` to the **goal**
+* Space or memory can be an issue 
+
+| Attribute  | Explanation                                                           |
+|------------|-----------------------------------------------------------------------|
+|Complete    |Yes – unless there are infinitely many nodes with f(n) ≤ C<sup>*</sup> |
+|Time        |Number of nodes for which f(n) ≤ C<sup>*</sup> (exponential)           |
+|Space       |Exponential - keeps all nodes is memory                                |
+|Optimal     |Yes - assuming `h(n)` is admissible                                       |
+
+| Type       | Data structure                                         |
+|------------|-----------------------------------------------------|
+
+## Iterative Deepening A* Search
+
+* A low memory variant of A* - nodes are still expanded with `f(n) = g(n) + h(n)`
+* This function will be limited to a certain **cut-off/threshold**
+  * This threshold - like IDS, increases iteratively
+* IDA* is asymptotically as efficient as A* for domains where the number of states grows exponentially.
+
+
 
 ---
 
