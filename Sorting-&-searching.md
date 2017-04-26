@@ -167,6 +167,12 @@ Time and space complexity are measured in terms of:
 ## Iterative Deepening Search
 
 * Problem with Limited DFS: what if **solution** is deeper than `k`? - increase `k` iteratively.
+* Summary:
+  * Start with `k=1` - we get the root node, it is not the goal
+  * Restart search with `k=2` i.e. maximum depth, so assume `b=2`, 3 nodes expanded.
+  * Restart search with `k=3` and so on until we reach the goal node.
+  * The idea is that you **will **repeat already expanded nodes e.g. the root node - assuming it's not the goal.
+  * This incurs a little overhead but you eliminate the non-completeness. It also combines some of the benefits of BFS and DFS.
 
 
 | Attribute  | Explanation                                         |
@@ -183,6 +189,7 @@ Time and space complexity are measured in terms of:
 ## Greedy Search
 
 * Computes the path based **only** on the heuristic e.g. the straight line distance.
+* It is an informed search but is greedy!
 
 | Attribute  | Explanation                                         |
 |------------|-----------------------------------------------------|
@@ -199,15 +206,15 @@ Time and space complexity are measured in terms of:
 * It is optimal.
 * It uses the following: `f(n) = g(n) + h(n)` where:
   * `g(n)` is the distance
-  * `h(n) is the heuristic e.g. the straight line distance from the node `n` to the **goal**
+  * `h(n)` is the heuristic e.g. the straight line distance from the node `n` to the **goal**
 * Space or memory can be an issue 
 
-| Attribute  | Explanation                                                           |
-|------------|-----------------------------------------------------------------------|
-|Complete    |Yes – unless there are infinitely many nodes with f(n) ≤ C<sup>*</sup> |
-|Time        |Number of nodes for which f(n) ≤ C<sup>*</sup> (exponential)           |
-|Space       |Exponential - keeps all nodes is memory                                |
-|Optimal     |Yes - assuming `h(n)` is admissible                                       |
+| Attribute  | Explanation                                                               |
+|------------|---------------------------------------------------------------------------|
+|Complete    |Yes – unless there are infinitely many nodes with **f(n) ≤ C<sup>*</sup>** |
+|Time        |Number of nodes for which **f(n) ≤ C<sup>*</sup>** (exponential)           |
+|Space       |Exponential - keeps all nodes is memory                                    |
+|Optimal     |Yes - assuming `h(n)` is admissible                                        |
 
 | Type       | Data structure                                         |
 |------------|-----------------------------------------------------|
@@ -219,7 +226,15 @@ Time and space complexity are measured in terms of:
   * This threshold - like IDS, increases iteratively
 * IDA* is asymptotically as efficient as A* for domains where the number of states grows exponentially.
 
+| Attribute  | Explanation                                                           |
+|------------|-----------------------------------------------------------------------|
+|Complete    |Yes – unless there are infinitely many nodes with f(n) ≤ C<sup>*</sup> |
+|Time        |Number of nodes for which f(n) ≤ C<sup>*</sup> (exponential)           |
+|Space       |Exponential - keeps all nodes is memory                                |
+|Optimal     |Yes - assuming `h(n)` is admissible                                    |
 
+| Type       | Data structure                                         |
+|------------|-----------------------------------------------------|
 
 ---
 
