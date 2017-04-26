@@ -14,6 +14,7 @@ Searching:
 * **Time complexity**: number of nodes generated/expanded.
 * **Space complexity**: maximum number of nodes in memory.
 * **Optimality**: does it always find a least-cost solution?
+* **Frontier**:  nodes in queue to be explored.
 
 # Big-O
 
@@ -52,14 +53,14 @@ Searching:
 
 # Sorts
 
-| Sort       | Complexity          | Features |
-| ---------- | ----------          | -------- |
-|bubble      | O(n<sup>2</sup>)    | Comparison <br> Adaptive <br> Stable <br> In-place |
-|insertion   | O(n<sup>2</sup>)    | Adaptive <br> Stable <br> In-place |
-|selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends <br> In-place|
-|merge       | O(nlog(n))          | Non-adaptive <br> Non-stable <br> In-place |
-|heap        | O(nlog(n))          | Non-adaptive <br> Non-stable <br> In-place |
-|quick       | O(nlog(n))          | Adaptive <br> Stability depends |
+| Sort       | Complexity          | Features                                             |
+| ---------- | ----------          | --------------------------------------------------   |
+|bubble      | O(n<sup>2</sup>)    | Comparison   <br> Adaptive <br> Stable <br> In-place |
+|insertion   | O(n<sup>2</sup>)    | Adaptive     <br> Stable   <br> In-place             |
+|selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |
+|merge       | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         |
+|heap        | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         |
+|quick       | O(nlog(n))          | Adaptive     <br> Stability depends                  |
 
 ### Bubble
 
@@ -88,10 +89,13 @@ Two different types:
 
 Time and space complexity are measured in terms of:
 * `b` – maximum branching factor of the search tree
-* `d` – depth of the least-cost solution
+* `d` – depth of the least-cost/optimal/shallowest solution
 * `m` – maximum depth of the state space (may be infinite)
 
 ## Breadth First Search
+
+* Expand **all** nodes on the level **before* looking at the next level.
+* It doesn't take into account of distances - it follows the shallowest node!
 
 | Attribute  | Explanation                                                                     |
 |------------|---------------------------------------------------------------------------------|
@@ -101,9 +105,17 @@ Time and space complexity are measured in terms of:
 | Optimal    | Yes, but **only** if all actions have the same cost |
 |Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
 
-* Expand **all** nodes on the level **before* looking at the next level.
+| Attribute  | Data structure|
+|------------|-----------------------------------------------------|
+| Frontier   | FIFO |
+| Queue      | d|
+
 
 ## Uniform Cost Search
+
+* Takes into account of distances.
+* Maintains a list of the minimum distance before the goal is reached.
+* Once the queue of **un-discovered** nodes have been popped, 
 
 | Attribute  | Explanation                                                                     |
 |------------|---------------------------------------------------------------------------------|
@@ -112,8 +124,16 @@ Time and space complexity are measured in terms of:
 |Space       |O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) where b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**
 |Optimal     |  Yes, it will always find the shortest-distance path.|
 
+| Attribute  | Explanation                                         |
+|------------|-----------------------------------------------------|
+|Frontier    | d|
 
 ## Depth First Search
+
+* It doesn't care about the optimal path - it traverses the tree to the deepest levels - this `m` could be infinite.
+* It it reaches a **dead end** or a node it has already visited - it will **mark** that path as invalid.
+* This saves space since it doesn't need to keep track of global state. 
+* Stack based implementation.
 
 | Attribute  | Explanation                                                                     |
 |------------|---------------------------------------------------------------------------------|
@@ -123,9 +143,13 @@ Time and space complexity are measured in terms of:
 |Optimal     |No, can find sub-optimal solutions first                  |
 
 
+| Attribute  | Explanation                                         |
+|------------|-----------------------------------------------------|
+| Frontier   | Stack based - LIFO |
+
 ## Depth First Search (limited)
 
-* Expands nodes like Depth First Search but imposes a cutoff on the maximum depth of path.
+* Expands nodes like Depth First Search but imposes a cutoff on the maximum depth of path - `k`.
 * How to pick a good limit?
 
 | Attribute  | Explanation                                         |
@@ -135,7 +159,13 @@ Time and space complexity are measured in terms of:
 |Space       |**O(bk)** i.e. linear space similar to DFS           |
 |Optimal     | No, can find sub optimal solutions first            |
 
+| Attribute  | Explanation                                         |
+|------------|-----------------------------------------------------|
+
 ## Iterative Deepening Search
+
+* Problem with Limited DFS: what if **solution** is deeper than `k`? - increase `k` iteratively.
+
 
 | Attribute  | Explanation                                         |
 |------------|-----------------------------------------------------|
@@ -144,6 +174,8 @@ Time and space complexity are measured in terms of:
 |Space       |**O(bd)**      |
 |Optimal     | Yes, if step costs are identical        |
 
+| Attribute  | Explanation                                         |
+|------------|-----------------------------------------------------|
 
 ---
 
