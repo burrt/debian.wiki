@@ -1,5 +1,3 @@
-## C Coding tips
-
 #### Mallocing by reference
 
 ```c
