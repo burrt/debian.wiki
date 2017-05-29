@@ -1,6 +1,6 @@
 * Installing helper guide for Arch Linux on the ASUS Zenbook UX303LB-C4028H 
 
-# Partitioning
+### Partitioning
 
 - When partitioning with `fdisk -l`
   - `fdisk /dev/sda/`
@@ -10,11 +10,12 @@
   
 
 
-# Getting Hotkeys to work
+### Getting Hotkeys to work
 
 - Install `acpilight` from AUR
 - Not all the steps, it you're using `i3` as a WM, use its `bindsym` features to adjust `sys/proc`
-- using `i3`, you can use their bindsym 
+  - Using `i3`, you can use their `bindsym`
+- Actually the latest updates seems to have fixed the brightness keys!!
 
 ### Autologin
 
@@ -60,7 +61,7 @@ WPAConfigSection=(
 	)
 ```
 
-## Dotfiles
+### Dotfiles
 
 - `/etc/bash.bashrc` initializes variables for interactive shells only. It also runs scripts but (as its name implies) is Bash specific.
 - `/etc/environment` is used by the `PAM-env` module and is **agnostic** to login/non-login, interactive/non-interactive and also Bash/non-Bash, so scripting or glob expansion cannot be used. The file only accepts variable=value pairs.
