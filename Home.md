@@ -13,14 +13,13 @@ int x = (1 == 1) ? 1 : 2;
 ```c
 int x = 2, y = 3, z = 1;
 
-result = y++ + z-- + x++;
-          3     1      2  = 6
+int result = y++ + z-- + x++;
+              3     1      2  = 6
 
 //if you perform this again
 
-result2 = y++ + z-- + x++;
-          4     0      3  = 7
-reason
+int result2 = y++ + z-- + x++;
+               4     0      3  = 7
 
 // Operator++ returns the original value, before incrementing the variable.
 // ++operator returns the incremented value
