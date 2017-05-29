@@ -1,5 +1,3 @@
-# Handy bash/sh tips
-
 ### Portable way
 
 ```bash
