@@ -1,4 +1,4 @@
-## Cloning a public repository and making your changes
+### Cloning a public repository and making your changes
 
 ```
 You could even do it the other way around:
@@ -24,6 +24,14 @@ or even
 git remote rm origin
 git remote add origin ...
 git push origin
+```
+
+### Tags
+
+```
+git tag                  # lists tags
+git push origin tag_name
+
 ```
 
 ## Annoying line-ending differences
