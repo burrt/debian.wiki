@@ -10,9 +10,9 @@ Sorting:
 
 Searching:
 
-* **Completeness**: does it always find a solution if one exists?
+* **Completeness**: does it always find a solution if one *exists?*
 * **Time complexity**: number of nodes generated/expanded.
-* **Space complexity**: maximum number of nodes in memory.
+* **Space complexity**: *maximum* number of nodes in memory.
 * **Optimality**: does it always find a least-cost solution?
 * **Frontier**:  nodes in queue to be explored.
 
@@ -35,13 +35,13 @@ Searching:
   * **linear** - every element of the input has to be processed, usually in a straight forward way.
 * O(nlog(n)):
   * divide & conquer algorithms where splitting/combining operation is proportional to the input.
-  * merge, heapm quick
+  * merge, heap, quick
 * O(n<sup>2</sup>):
   * **quadratic** - algorithms which have to compare each input value with every other input value. 
   * bubble, insertion, selection
 * O(n<sup>3</sup>):
   * **cubic** - only feasible for very small problem sizes
-* O(2<sup>N</sup>):
+* O(2<sup>n</sup>):
   * **exponential** - of almost no practical use
 
 |n  |log(n)| n*log(n) | n<sup>2</sup> | 2<sup>n</sup>  |
@@ -94,6 +94,13 @@ Time and space complexity are measured in terms of:
 * `d` – depth of the least-cost/optimal/shallowest solution
 * `m` – maximum depth of the state space (may be infinite)
 
+
+
+# Uniformed searches
+
+* These searches are governed mostly on `b`, `d` and `m`.
+* They are generally costly and efficiency has significant compromises and is dependent on the priority queue order.
+
 ## Breadth First Search
 
 * Expand **all** nodes on the level **before* looking at the next level.
@@ -101,34 +108,27 @@ Time and space complexity are measured in terms of:
 
 | Attribute  | Explanation                                                                     |
 |------------|---------------------------------------------------------------------------------|
-| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).|
-| Time       |  1 + b + b<sup>2</sup> + b<sup>3</sup> + ... + b<sup>d</sup> = (b<sup>d+1</sup> − 1)/(b − 1) = **O(b<sup>d</sup>)**|
-| Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`|
-| Optimal    | Yes, but **only** if all actions have the same cost |
+| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).                                                                           |
+| Time       | O(b<sup>d</sup>)                                                                              |
+| Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`          |
+| Optimal    | **Yes**, but **only** if all actions have the same cost - so if you had weighted edges.       |
 |Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
-
-| Type       | Data structure                                      |
-|------------|-----------------------------------------------------|
-| Frontier   | FIFO |
-| Queue      | d|
 
 
 ## Uniform Cost Search
 
 * Takes into account of distances.
-* Maintains a list of the minimum distance before the goal is reached.
-* Once the queue of **un-discovered** nodes have been popped, 
+* Maintains a list of the **minimum** distance before the goal is reached.
+* Once the queue of **un-discovered** nodes have been popped.
+* C<sup>∗</sup> = cost of optimal solution.
 
 | Attribute  | Explanation                                                                     |
 |------------|---------------------------------------------------------------------------------|
-|Complete    | Yes, if `b` is finite and step cost  for some |
-|Time        | O(b<sup>⌈C∗/e⌉</sup>) where C<sup>∗</sup> = cost of optimal solution, and assume every action costs at least ε |
-|Space       |O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) where b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**
-|Optimal     |  Yes, it will always find the shortest-distance path.|
+|Complete    | Yes, if `b` is finite and step cost  for some                         |
+|Time        | O(b<sup>⌈C∗/e⌉</sup>) where , and assume every action costs at least ε |
+|Space       | O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) where b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**. <br> Or in other words, this reduces to BFS if paths are equal.             |
+|Optimal     |  **Yes**, it will always find the shortest-distance path.             |
 
-| Type       | Data structure                                      |
-|------------|-----------------------------------------------------|
-|Frontier    | d|
 
 ## Depth First Search
 
@@ -137,32 +137,28 @@ Time and space complexity are measured in terms of:
 * This saves space since it doesn't need to keep track of global state. 
 * Stack based implementation.
 
-| Attribute  | Explanation                                                                     |
-|------------|---------------------------------------------------------------------------------|
-|Complete    |No! fails in infinite-depth spaces, spaces with loops; modify to avoid repeated <br>states along path ⇒ complete in finite spaces                                                                      |
-|Time        |**O(b<sup>m</sup>)** - terrible if `m` is much larger than `d` but if solutions are **dense**, may be much faster than breadth-first                                               |
-|Space       |**O(bm)**, i.e. linear space!
-|Optimal     |No, can find sub-optimal solutions first                  |
+| Attribute  | Explanation                                                  |
+|------------|--------------------------------------------------------------|
+|Complete    | **No!** Fails in infinite depth spaces, spaces with loops; modify to avoid repeated by keeping track of visited states. |
+|Time        | **O(b<sup>m</sup>)** - terrible if `m` is much larger than `d` but if solutions are **dense**, may be much faster than breadth-first                                                   |
+|Space       | **O(bm)**, i.e. linear space!                                 |
+|Optimal     | **No**, can find sub-optimal solutions first                  |
 
 
-| Type       | Data structure                                      |
-|------------|-----------------------------------------------------|
-| Frontier   | Stack based - LIFO |
 
 ## Depth First Search (limited)
 
 * Expands nodes like Depth First Search but imposes a cutoff on the maximum depth of path - `k`.
 * How to pick a good limit?
 
-| Attribute  | Explanation                                         |
-|------------|-----------------------------------------------------|
-|Complete    |Yes - no infinite loops anymore                      |
-|Time        |**O(b<sup>k</sup>)** where `k` is the depth limit    |
-|Space       |**O(bk)** i.e. linear space similar to DFS           |
-|Optimal     | No, can find sub optimal solutions first            |
+| Attribute  | Explanation                                                                    |
+|------------|--------------------------------------------------------------------------------|
+|Complete    | **Yes** - no infinite loops anymore, don't need to keep track of visited nodes |
+|Time        | **O(b<sup>k</sup>)** where `k` is the depth limit                              |
+|Space       | **O(bk)** i.e. linear space similar to DFS                                     |
+|Optimal     | **No**, can find sub optimal solutions first                                   |
 
-| Type       | Data structure                                      |
-|------------|-----------------------------------------------------|
+
 
 ## Iterative Deepening Search
 
@@ -174,67 +170,65 @@ Time and space complexity are measured in terms of:
   * The idea is that you **will** repeat already expanded nodes e.g. the root node - assuming it's not the goal.
   * This incurs a little overhead but you eliminate the non-completeness. It also combines some of the benefits of BFS and DFS.
 
+# Informed searches
 
-| Attribute  | Explanation                                         |
-|------------|-----------------------------------------------------|
-|Complete    |Yes                     |
-|Time        |**O(b<sup>d</sup>)**   |
-|Space       |**O(bd)**      |
-|Optimal     | Yes, if step costs are identical        |
+* Admissible heuristic 
 
-| Type       | Data structure                                      |
-|------------|-----------------------------------------------------|
+
+| Attribute  | Explanation                                          |
+|------------|------------------------------------------------------|
+|Complete    | Yes                                                  |
+|Time        | **O(b<sup>d</sup>)**                                 |
+|Space       | **O(bd)**                                            |
+|Optimal     | **Yes**, if step costs are identical                 |
 
 
 ## Greedy Search
 
 * Computes the path based **only** on the heuristic e.g. the straight line distance.
 * It is an informed search but is greedy!
+* It almost functions like UCS but uses a heuristic instead.
 
-| Attribute  | Explanation                                         |
-|------------|-----------------------------------------------------|
-|Complete    |Yes - no infinite loops anymore                      |
-|Time        |**O(b<sup>k</sup>)** where `k` is the depth limit    |
-|Space       |**O(bk)** i.e. linear space similar to DFS           |
-|Optimal     | No, can find sub optimal solutions first            |
+| Attribute  | Explanation                                            |
+|------------| -------------------------------------------------------|
+|Complete    | **No** - like DFS, need to keep track of visited nodes |
+|Time        | **O(b<sup>m</sup>)**                                   |
+|Space       | **O(b<sup>m</sup>)** i.e. linear space similar to DFS  |
+|Optimal     | **No**, greedy for a reason                            |
 
-| Type       | Data structure                                      |
-|------------|-----------------------------------------------------|
 
 ## A* Search
 
-* It is optimal.
+* It is optimal if heuristic is admissible.
+* This falls back to UCS (Dijkstra's algorithm) if `h(n) = 0`.
 * It uses the following: `f(n) = g(n) + h(n)` where:
   * `g(n)` is the distance
-  * `h(n)` is the heuristic e.g. the straight line distance from the node `n` to the **goal**
-* Space or memory can be an issue 
+  * `h(n)` is the heuristic e.g. the straight line distance from the the **current node** to the **goal**
+* Space or memory can be an issue.
+* There are other `h(n)` to use to make it more optimal e.g. Manhattan, Misplaced, Euclidean.
 
 | Attribute  | Explanation                                                               |
-|------------|---------------------------------------------------------------------------|
-|Complete    |Yes – unless there are infinitely many nodes with **f(n) ≤ C<sup>*</sup>** |
-|Time        |Number of nodes for which **f(n) ≤ C<sup>*</sup>** (exponential)           |
-|Space       |Exponential - keeps all nodes is memory                                    |
-|Optimal     |Yes - assuming `h(n)` is admissible                                        |
+|------------|----------------------------------------------------------------------------|
+|Complete    | Yes – unless there are infinitely many nodes with **f(n) ≤ C<sup>*</sup>** |
+|Time        | Number of nodes for which **f(n) ≤ C<sup>*</sup>** (exponential)           |
+|Space       | O(b<sup>d</sup>)                                                           |
+|Optimal     | Yes - assuming `h(n)` is admissible                                        |
 
-| Type       | Data structure                                         |
-|------------|-----------------------------------------------------|
 
 ## Iterative Deepening A* Search
 
-* A low memory variant of A* - nodes are still expanded with `f(n) = g(n) + h(n)`
+* A *low memory* variant of A* - nodes are still expanded with `f(n) = g(n) + h(n)`
 * This function will be limited to a certain **cut-off/threshold**
-  * This threshold - like IDS, increases iteratively
+  * This threshold - like IDS, increases iteratively.
 * IDA* is asymptotically as efficient as A* for domains where the number of states grows exponentially.
 
-| Attribute  | Explanation                                                           |
-|------------|-----------------------------------------------------------------------|
-|Complete    |Yes – unless there are infinitely many nodes with f(n) ≤ C<sup>*</sup> |
-|Time        |Number of nodes for which f(n) ≤ C<sup>*</sup> (exponential)           |
-|Space       |Exponential - keeps all nodes is memory                                |
-|Optimal     |Yes - assuming `h(n)` is admissible                                    |
+| Attribute  | Explanation                                                                |
+|------------|----------------------------------------------------------------------------|
+|Complete    | **Yes** – unless there are infinitely many nodes with f(n) ≤ C<sup>*</sup> |
+|Time        | Number of nodes for which f(n) ≤ C<sup>*</sup> (exponential)               |
+|Space       | Exponential - keeps all nodes is memory                                    |
+|Optimal     | **Yes** - assuming `h(n)` is admissible                                    |
 
-| Type       | Data structure                                         |
-|------------|-----------------------------------------------------|
 
 ---
 
