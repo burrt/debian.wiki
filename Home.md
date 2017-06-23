@@ -1,7 +1,8 @@
 #### Exiting VIM - holy ****
+
 `:wq` or `:x`
 
-#### Weird way to do if statements
+#### Ternary operator
 
 ```c
 // condition ? first_expression : second_expression;  
