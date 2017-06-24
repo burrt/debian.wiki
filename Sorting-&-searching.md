@@ -229,6 +229,11 @@ Time and space complexity are measured in terms of:
 |Space       | Exponential - keeps all nodes is memory                                    |
 |Optimal     | **Yes** - assuming `h(n)` is admissible                                    |
 
+## Alpha-Beta search
+
+* Is used for game playing e.g. determining the next best move for MINIMAX.
+* Instead of traversing all decisions of a MINIMAX **O(b<sup>d</sup>)**, alpha-beta effectively prunes unnecessary decisions from the search by 'intuition'.
+
 
 ---
 
