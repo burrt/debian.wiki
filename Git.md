@@ -1,3 +1,12 @@
+### Commands easy to forget
+
+```
+git remote -v
+git rebase -i branchname
+git log --stat
+git log --graph
+```
+
 ### Cloning a public repository and making your changes
 
 ```
@@ -29,14 +38,16 @@ git push origin
 ### Tags
 
 ```
-git tag                  # lists tags
+git tag
 git push origin tag_name
 
 ```
 
 ## Annoying line-ending differences
 
-Set `git config` to automatically resolve line-ending differences for different OS e.g. Unix (LF) and Windows (CRLF).
+Set `git config` to automatically resolve line-ending differences for different OS 
+e.g. Unix (LF) and Windows (CRLF).
+
 If you **don't** do this, you will get all `^M` on the end of the lines - as if you've modified all your files.
 ```
 git config core.autocrlf true
