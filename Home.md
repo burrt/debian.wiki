@@ -62,7 +62,7 @@ int result2 = y++ + z-- + x++;
 | Operator | Description | 
 | -------  | ------      | 
 | `&`      | AND         |
-| `|`      | OR          |
+| `\|`      | OR          |
 | `^`      | XOR         |
 | `~`      | 1's Comp    |
 | `<<`     | L shift     |
