@@ -5,6 +5,8 @@ git remote -v
 git rebase -i branchname
 git log --stat
 git log --graph
+git checkout other-branch the/path/to/yourfile
+git diff yourbranch otherbranch -- file
 ```
 
 ### Cloning a public repository and making your changes
