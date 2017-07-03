@@ -231,8 +231,33 @@ Time and space complexity are measured in terms of:
 
 ## Alpha-Beta search
 
-* Is used for game playing e.g. determining the next best move for MINIMAX.
-* Instead of traversing all decisions of a MINIMAX **O(b<sup>d</sup>)**, alpha-beta effectively prunes unnecessary decisions from the search by 'intuition'.
+* Is used for game playing e.g. determining the next best move for Minmax.
+* Note that this isn't a *replacement* for a search algorithm but rather an optimisation for an *existing* one.
+* Instead of traversing all decisions of a Minmax **O(b<sup>d</sup>)**, alpha-beta effectively prunes unnecessary decisions from the search by 'intuition'.
+
+Basic steps:
+* Each level alternate between MIN/MAX.
+* Do a depth first traversal until you hit the leaves.
+* Recursively traverse the tree and return the values up to the upper level.
+* Depending on the previous *alpha* and *beta* values - we can skip a whole subtree.
+
+
+## Heuristics
+
+Some of them include:
+* Manhattan
+* Diagonal 
+* Euclidean 
+* Breaking ties
+
+### Manhattan
+
+### Diagonal
+
+### Euclidean
+
+### Breaking ties
+
 
 
 ---
