@@ -46,11 +46,11 @@ The order of execution differs between `.ctors` and `.init_array`
 where bar is a static archive, not a shared library, then currently the global constructors in objects pulled in from libbar.c will be executed before the global constructors in foo.o. That was an intentional choice because it is more likely to be correct than the reverse. However, the C++ standard does not guarantee it, so any programs which relies on this ordering is technically invalid.
 Problem of backwarding order of .ctors
 
-A lot of work was done in both GNU ld and gold to move constructors from .ctors to .init_array, all to improve startup latency for Firefox
+A lot of work was done in both GNU ld and gold to move constructors from `.ctors` to `.init_array`, all to improve startup latency for Firefox
 
 Using `.init_array/.fini_array` instead of `.ctors/.dtors` removes the need for:
 * the associated (relative) relocations
-* avoids the backwards disk seeks on startup (since while .ctors are processed backwards, .init_array is processed forward).
+* avoids the backwards disk seeks on startup (since while .ctors are processed backwards, `.init_array` is processed forward).
 
 #### Transition from .ctors to .init_array
 
@@ -66,12 +66,31 @@ Comment: Nevertheless the default linker script contains a .ctors output section
 One option you have is to configure gcc with `--disable-initfini-array`.
 
 
-## GOT: Global Offset Table
-
-
+---
 
 ## PIC: Position Independent Code
 
+* Is a body of machine code that, being placed somewhere in the primary memory, executes properly regardless of its absolute address. 
+* PIC is commonly used for shared libraries, so that the same library code can be loaded in a location in each program address space where it will not overlap any other uses of memory (for example, other shared libraries). 
+* PIC was also used on older computer systems lacking an MMU, so that the operating system could keep applications away from each other even within the single address space of an MMU-less system.
+
+* Position-independent code can be executed at any memory address without modification. 
+* This **differs** from relocatable code, in which a link editor or program loader modifies a program before execution so it can be run **only** from a particular memory location. 
+* Generating position-independent code is often the *default* behavior for compilers, but they may place restrictions on the use of some language features, such as disallowing use of absolute addresses (PIC **has** to use relative addressing). 
+* Instructions that refer directly to specific memory addresses sometimes execute faster, and **replacing** them with equivalent relative-addressing instructions may result in slightly slower execution, although modern processors make the difference practically negligible.
+
+### More in-depth
+
+Procedure calls inside a shared library are typically made through small procedure linkage table **stubs**, which then call the **definitive function**. This notably allows a shared library to inherit certain function calls from previously loaded libraries rather than using its own versions.
+
+Data references from position-independent code are usually made indirectly, through **global offset tables (GOTs)**, which store the addresses of all accessed global variables. There is **one** GOT per compilation unit or object module, and it is located at a fixed offset from the code (although this offset is not known until the library is linked). When a linker links modules to create a shared library, it merges the GOTs and sets the final offsets in code. It is **not** necessary to adjust the offsets when loading the shared library later.
+
+Position independent functions accessing global data start by determining the **absolute** address of the GOT given their own **current program counter value**. This often takes the form of a **fake function call** in order to obtain the return value on stack (x86) or in a **special register** (PowerPC, SPARC, MIPS etc.), which can then be stored in a predefined standard register. Some processor architectures, such as the Motorola 68000, ARM and x86-64 allow referencing data by **offset** from the program counter. This is specifically targeted at making position-independent *code smaller, less register demanding and hence more efficient*.
+
+
+## GOT: Global Offset Table
+
+To be populated.
 
 ## Static, shared, dynamic libraries
 
