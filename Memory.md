@@ -1,9 +1,18 @@
+* **Access time**: is the time between when a read is requested and when the desired word arrives
+* **Cycle time**: is the *minimum* time between requests to memory.
+* Cycle > access when the memory needs the address lines to be stable between accesses.
 
-## UART - Universal Asynchronous Receiver/Transmitter
+## Architecture
 
-- translates between parallel and serial forms (eg. serial port, store in shift register)
-- so data from a serial port can be stored in a buffer (before OS interrupts and attempts to read/flush this buffer)
-- can be two/one way: simplex (one way), full duplex (both devices can transfer), half duplex (devices take turn in transfer)
+* Harvard
+* von Neumann
+
+### Harvard
+
+* separate storage and signal pathways for instructions and data.
+
+### von Neumann 
+
 
 
 ## Endianness
@@ -56,3 +65,23 @@ address     offset
 |             0x00              |  // so essentially 4*64K
  -------------------------------
 ```
+
+## Memory types
+
+### DRAM
+
+* Dynamic Random Access Memory - **volatile**
+* Needs to be dynamically refreshed (uses only a single transistor - can be unstable) at a certain interval e.g. 8ms
+* Access time > cycle time
+
+### SRAM
+
+* Static Random Access Memory
+
+* Memory doesn't need to be refreshed since it uses 6 transistors to store a bit.
+* This means that devices can enter a low power mode and SRAM itself needs very little power to retain its memory.
+
+### Flash memory
+
+* Flash doesn't need to be refreshed and is **non-volatile**.
+* Its read-access times is comparable to DRAM however its write times can be 10-100 times slower.
