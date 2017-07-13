@@ -46,6 +46,10 @@ t[Name, Ssn] = <'Bob, 123'>
 Hence, a key satisfies **two** properties:
 1. **Two distinct** tuples in any state of the relation **cannot** have identical values for (all) the attributes in the key. 
    This first property also applies to a superkey.
-2. It is a **minimal** superkey—that is, a superkey from which we **cannot remove** any attributes and **still** have the uniqueness constraint in **condition 1 hold**. 
+2. It is a **minimal** superkey i.e. a superkey from which we **cannot remove** any attributes and **still** have the uniqueness constraint in **condition 1 hold**. 
    This property is **not** required by a superkey.
 
+#### Candidate key
+
+* A relation can have more than one key, these are called candidate keys e.g. If a relation contains 2 unique serials.
+* 
