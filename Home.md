@@ -49,13 +49,15 @@ int result2 = y++ + z-- + x++;
 * **Real**: User + System
     * Sometimes not exact; `fork()`, the program might not be "executing" at all
 
-#### File handlers
+---
 
-|Integer value    | Name 	    | <unistd.h> symbolic constant | <stdio.h> file stream |
-| --------------  | ----------------|------------------------------|-----------------------|
-|0 	          | Standard input  |	STDIN_FILENO               | stdin                 |
-|1 	          | Standard output |	STDOUT_FILENO              | stdout                |
-|2 	          | Standard error  |	STDERR_FILENO              | stderr                |
+### File handlers
+
+|Integer value    | Name 	    | `<unistd.h>` symbolic constant | `<stdio.h>` file stream |
+| --------------  | ----------------|------------------------------  |-----------------------  |
+|0 	          | Standard input  |	STDIN_FILENO                 | stdin                   | 
+|1 	          | Standard output |	STDOUT_FILENO                | stdout                  |
+|2 	          | Standard error  |	STDERR_FILENO                | stderr                  |
 
 ### Operator precedence
 
@@ -81,12 +83,12 @@ int result2 = y++ + z-- + x++;
 |7          |`<<   >>`        |Bitwise left shift and right shift    |
 |8          |`<   <=`         |For relational operators `<` and `≤` respectively|
 |           |`>   >=`         |For relational operators `>` and `≥` respectively|
-|9          |`==   !=`        |For relational operators = and ≠ respectively|
+|9          |`==   !=`        |For relational operators `=` and `≠` respectively|
 |10         |`a&b`            |Bitwise AND                           |
 |11         |`^`              |Bitwise XOR (exclusive or)            |
-|12         |`\|`              |Bitwise OR (inclusive or)             |
+|12         |`\|`             |Bitwise OR (inclusive or)             |
 |13         |`&&`             |Logical AND                           |
-|14         |`\|\|`             |Logical OR                            |
+|14         |`\|\|`           |Logical OR                            |
 |15         |`a ? b : c`      |Ternary conditional[note 2]           |Right-to-left
 |           |`throw`          |throw operator                        |
 |           |`=`              |Direct assignment (provided by default for C++ classes)|
