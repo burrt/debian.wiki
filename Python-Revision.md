@@ -3,72 +3,43 @@
 - https://developers.google.com/edu/python/
 - https://docs.python.org/2/
 
-# Basics:
+## Something about Main
 
-## Numbers:
-
-- usual `>>>3*3.1 + 2`
-- space `_` uses last printed expression eg.
-  ```python
-  >>> tax = 12.5 / 100
-  >>> price = 100.50
-  >>> price * tax
-  12.5625
-  >>> price + _
-  113.0625
-  >>> round(_, 2)                              # notice the '_'
-  113.06
-
-  ```
-
-## Strings: *not* mutable!
-
-- you can use double quotes "" instead of single if you have "isn't"
-- some example:
 ```python
-   >>> s = 'First line.\nSecond line.'          # \n means newline
-   >>> s                                        # without print, \n is included in the output
-  'First line.\nSecond line.'
-  >>> print s                                   # with print, \n produces a new line
-  First line.
-  Second line.
+  print __name__
+  if __name__ == '__main__':
+    print 'XXXX'
 ```
-- ignore auto "\n" conversion:
-```python
-  >>> print r'C:\some\name'                    # note the r before the quote
-  C:\some\name
+A file foo.py can be used in two ways.
+
+1. imported in another file : `import foo`
+
+In this case `__name__` is `foo`, the code section does **not** get executed and does **not** `print XXXX`.
+
+2. executed directly : `python foo.py`
+
+When it is executed directly, `__name__` is same as `__main__` and the code in that section is executed and prints XXXX
+
+One of the use of this functionality to write various kind of unit tests within the same module. 
+
+### Strings
+
 ```
-- multiple prints:
-```python
-  >>> 3 * 'un' + 'ium'                         # 3 times 'un', followed by 'ium'
-  'unununium'
-```
-- concat variables and strings
-```python
-  >>> prefix + 'thon'
-  'Python'
-```
-- indexing strings:
-```python
   >>> word = 'Python'
-  >>> word[5]                                   # character in position 5
+  >>> word[5]                              # character in position 5
   'n'
-  >>> word[-2]                                  # second-last character- indices may also be negative numbers
-  'o'                                           # to start counting from the right:
-  >>> word[2:5]                                 # characters from position 2 (included) to 5 (excluded)
+  >>> word[-2]                             # second-last character- indices may also be negative numbers
+  'o'                                      # to start counting from the right:
+  >>> word[2:5]                            # characters from position 2 (included) to 5 (excluded)
   'tho'
-  >>> word[0] = 'J'                             # ERROR: python strings are immutable!
-  >>> 'J' + word[1:]                            # need to append or create a new variable for 'J'
+  >>> word[0] = 'J'                        # ERROR: python strings are immutable!
+  >>> 'J' + word[1:]                       # need to append or create a new variable for 'J'
   'Jython'
 ```
 - some functions on strings:
   - len()
-  - `u'somestring'`                             # convert to unicode? ur'string' with raw mode
-```python
-      >>> s = 'supercalifragilisticexpialidocious'
-      >>> len(s)
-      34
-```
+  - `u'somestring'`                        # convert to unicode? ur'string' with raw mode
+
 
 ## Lists: mutable!
 
