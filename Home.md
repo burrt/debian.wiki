@@ -73,7 +73,7 @@ int result2 = y++ + z-- + x++;
 |           |`(type)`         |C-style cast                          |
 |           |`*a`             |Indirection (dereference)             |
 |           |`&a`             |Address-of                            |
-|           |`sizeof`         |Size-of<sup>1</sup>                   |
+|           |`sizeof`         |Size-of**<sup>1</sup>**               |
 |           |`new   new[]`    |Dynamic memory allocation             |
 |           |`delete delete[]`|Dynamic memory deallocation           |
 |4          |`.*   ->* `      |Pointer-to-member                     |Left-to-right
@@ -88,7 +88,7 @@ int result2 = y++ + z-- + x++;
 |12         |`\|`             |Bitwise OR (inclusive or)             |
 |13         |`&&`             |Logical AND                           |
 |14         |`\|\|`           |Logical OR                            |
-|15         |`a ? b : c`      |Ternary conditional<sup>2</sup>       |Right-to-left
+|15         |`a ? b : c`      |Ternary conditional**<sup>2</sup>**   |Right-to-left
 |           |`throw`          |throw operator                        |
 |           |`=`              |Direct assignment (provided by default for C++ classes)  |
 |           |`+=   -=`        |Compound assignment by sum and difference                |
@@ -97,5 +97,5 @@ int result2 = y++ + z-- + x++;
 |           |`&=   ^=   \|=`  |Compound assignment by bitwise AND, XOR, and OR          |
 |16         |`,`              |Comma                                  |Left-to-right
 
-* <sup>1</sup>:
-* <sup>2</sup>:
+* **<sup>1</sup>**: The operand of `sizeof` can't be a C-style type cast: the expression `sizeof (int) * p` is unambiguously interpreted as `(sizeof(int)) * p`, but **not** `sizeof((int)*p)`.
+* **<sup>2</sup>**: The expression in the middle of the conditional operator (between ? and :) is parsed as if **parenthesized**: its precedence relative to `?:` is **ignored**.
