@@ -10,38 +10,38 @@
   if __name__ == '__main__':
     print 'XXXX'
 ```
-A file foo.py can be used in two ways.
-
-1. imported in another file : `import foo`
-
-In this case `__name__` is `foo`, the code section does **not** get executed and does **not** `print XXXX`.
-
-2. executed directly : `python foo.py`
-
-When it is executed directly, `__name__` is same as `__main__` and the code in that section is executed and prints XXXX
-
 One of the use of this functionality to write various kind of unit tests within the same module. 
+
+A file foo.py can be used in two ways:
+
+1. Imported in another file : `import foo`
+  * In this case `__name__` is `foo`, the code section does **not** get executed and does **not** `print XXXX`.
+2. Executed directly : `python foo.py`
+  * When it is executed directly, `__name__` is same as `__main__` and the code in that section is executed and prints XXXX.
+
+
+
 
 ### Strings
 
 ```python
   >>> word = 'Python'
-  >>> word[-2]             # second-last character- indices may also be negative numbers
-  'o'                      # to start counting from the right:
-  >>> word[2:5]            # characters from position 2 (included) to 5 (excluded)
+  >>> word[-2]          # second-last character- indices may also be negative numbers
+  'o'                   # to start counting from the right:
+  >>> word[2:5]         # characters from position 2 (included) to 5 (excluded)
   'tho'
-  >>> word[0] = 'J'        # ERROR: python strings are immutable!
-  >>> 'J' + word[1:]       # need to append or create a new variable for 'J'
+  >>> word[0] = 'J'     # ERROR: python strings are immutable!
+  >>> 'J' + word[1:]    # need to append or create a new variable for 'J'
   'Jython'
 ```
-- some functions on strings:
-  - len()
-  - `u'somestring'        # convert to unicode? ur'string' with raw mode`
+* Some functions on strings:
+  * `len()`
+  * `u'somestring'        # convert to unicode? ur'string' with raw mode`
 
 
 ## Lists: mutable!
 
-* can be sliced + indexed + concatenated
+* Can be sliced, indexed and concatenated.
 
 ```python
   >> squares = [1, 4, 9, 16, 25]
