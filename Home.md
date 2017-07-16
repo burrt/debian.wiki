@@ -5,8 +5,7 @@
 #### Ternary operator
 
 ```c
-// condition ? first_expression : second_expression;  
-int x = (1 == 1) ? 1 : 2;
+int x = (true) ? 1 : 2; // boolean_expr ? true : false;  
 ```
 
 #### Post and Pre-increment 
@@ -74,7 +73,7 @@ int result2 = y++ + z-- + x++;
 |           |`(type)`         |C-style cast                          |
 |           |`*a`             |Indirection (dereference)             |
 |           |`&a`             |Address-of                            |
-|           |`sizeof`         |Size-of[note 1]                       |
+|           |`sizeof`         |Size-of<sup>1</sup>                   |
 |           |`new   new[]`    |Dynamic memory allocation             |
 |           |`delete delete[]`|Dynamic memory deallocation           |
 |4          |`.*   ->* `      |Pointer-to-member                     |Left-to-right
@@ -89,12 +88,14 @@ int result2 = y++ + z-- + x++;
 |12         |`\|`             |Bitwise OR (inclusive or)             |
 |13         |`&&`             |Logical AND                           |
 |14         |`\|\|`           |Logical OR                            |
-|15         |`a ? b : c`      |Ternary conditional[note 2]           |Right-to-left
+|15         |`a ? b : c`      |Ternary conditional<sup>2</sup>       |Right-to-left
 |           |`throw`          |throw operator                        |
-|           |`=`              |Direct assignment (provided by default for C++ classes)|
-|           |`+=   -=`        |Compound assignment by sum and difference|
-|           |`*=   /=   %=`   |Compound assignment by product, quotient, and remainder|
+|           |`=`              |Direct assignment (provided by default for C++ classes)  |
+|           |`+=   -=`        |Compound assignment by sum and difference                |
+|           |`*=   /=   %=`   |Compound assignment by product, quotient, and remainder  |
 |           |`<<=   >>=`      |Compound assignment by bitwise left shift and right shift|
-|           |`&=   ^=   \|=`   |Compound assignment by bitwise AND, XOR, and OR|
+|           |`&=   ^=   \|=`  |Compound assignment by bitwise AND, XOR, and OR          |
 |16         |`,`              |Comma                                  |Left-to-right
 
+* <sup>1</sup>:
+* <sup>2</sup>:
