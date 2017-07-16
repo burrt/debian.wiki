@@ -50,6 +50,18 @@ int result2 = y++ + z-- + x++;
 
 ---
 
+### Redirection, `STDOUT`, `STDERR`
+
+`./somescript >/dev/null 2>&1`
+
+To break it up:
+
+* `2` is the handle for standard error or `STDERR`
+* `1` is the handle for standard output or `STDOUT`
+* `2>&1` is asking to direct all the `STDERR` as `STDOUT`, (i.e. to treat all the error messages generated from the script as its standard output). 
+  * Now we already have `>/dev/null` at the end of the script which means **all** `STDOUT` will be written to `/dev/null`. 
+  * Since `STDERR` is now going to `STDOUT` (because of `2>&1`) both `STDERR` **and** `STDOUT` go to `/dev/null`.
+
 ### File handlers
 
 |Integer value    | Name 	    | `<unistd.h>` symbolic constant | `<stdio.h>` file stream |
@@ -73,7 +85,7 @@ int result2 = y++ + z-- + x++;
 |           |`(type)`         |C-style cast                          |
 |           |`*a`             |Indirection (dereference)             |
 |           |`&a`             |Address-of                            |
-|           |`sizeof`         |Size-of**<sup>1</sup>**               |
+|           |`sizeof`         |Size-of<sup>**1**</sup>               |
 |           |`new   new[]`    |Dynamic memory allocation             |
 |           |`delete delete[]`|Dynamic memory deallocation           |
 |4          |`.*   ->* `      |Pointer-to-member                     |Left-to-right
@@ -88,7 +100,7 @@ int result2 = y++ + z-- + x++;
 |12         |`\|`             |Bitwise OR (inclusive or)             |
 |13         |`&&`             |Logical AND                           |
 |14         |`\|\|`           |Logical OR                            |
-|15         |`a ? b : c`      |Ternary conditional**<sup>2</sup>**   |Right-to-left
+|15         |`a ? b : c`      |Ternary conditional<sup>**2**</sup>   |Right-to-left
 |           |`throw`          |throw operator                        |
 |           |`=`              |Direct assignment (provided by default for C++ classes)  |
 |           |`+=   -=`        |Compound assignment by sum and difference                |
