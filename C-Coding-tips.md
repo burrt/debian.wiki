@@ -62,6 +62,18 @@ myFuncDef functionFactory(int n)     // notice only the parameter and func name 
 }
 ```
 
+#### typedef
+
+```c
+typedef struct S { 
+} S;
+
+// equivalent below
+
+struct S { 
+};
+typedef struct S S;
+```
 
 #### Indexing a 2D array with pointers
 
@@ -81,6 +93,7 @@ myFuncDef functionFactory(int n)     // notice only the parameter and func name 
 ```
 
 #### Debugging
+
 ```c
 void foo ()
 {
