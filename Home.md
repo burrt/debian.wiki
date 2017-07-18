@@ -15,9 +15,6 @@ int x = 2, y = 3, z = 1;
 
 int result = y++ + z-- + x++;
               3     1      2  = 6
-
-//if you perform this again
-
 int result2 = y++ + z-- + x++;
                4     0      3  = 7
 
@@ -111,3 +108,15 @@ To break it up:
 
 * **<sup>1</sup>**: The operand of `sizeof` can't be a C-style type cast: the expression `sizeof (int) * p` is unambiguously interpreted as `(sizeof(int)) * p`, but **not** `sizeof((int)*p)`.
 * **<sup>2</sup>**: The expression in the middle of the conditional operator (between ? and :) is parsed as if **parenthesized**: its precedence relative to `?:` is **ignored**.
+
+#### Associativity
+
+Operators that have the same precedence are bound to their arguments in the direction of their associativity.
+
+For example the expressions:
+* `a = b = c` is parsed as `a = (b = c)` and **not** as `(a = b) = c` because of *right-to-left* associativity of assignment. 
+* `a + b - c` is parsed as `(a + b) - c` and **not** as `a + (b - c)` because of *left-to-right* associativity of addition and subtraction.
+
+Associativity specification is redundant for unary operators and is only shown for completeness: unary prefix operators always associate right-to-left `(delete ++*p is delete(++(*p)))` and unary postfix operators always associate left-to-right `(a[1][2]++ is ((a[1])[2])++)`. 
+
+Note that the associativity is meaningful for member access operators, even though they are grouped with unary postfix operators: `a.b++` is parsed `(a.b)++` and **not** `a.(b++)`.
