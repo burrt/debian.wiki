@@ -94,6 +94,7 @@ void foo ()
 #include <errno.h>
 
 fprintf(stderr, "ERROR: %s\n", strerror(errno));
+perror("My error string") // Just use perror(), much easier
 ```
 
 ```c
@@ -103,7 +104,7 @@ fprintf(stderr, "ERROR: %s\n", strerror(errno));
                 printf("Assertion failure: " #expr); \
                 printf(" in %s at line: %d\r\n", __FILE__, __LINE__); \
                 __sys_term(); \
-}
+            }
 ```
 
 #### Common variables
