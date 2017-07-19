@@ -6,6 +6,7 @@
 
 ```c
 int x = (true) ? 1 : 2; // boolean_expr ? true : false;  
+((i < 3) ? i : j) = 7;  // more fucked up example
 ```
 
 #### Post and Pre-increment 
