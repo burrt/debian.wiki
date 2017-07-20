@@ -20,6 +20,57 @@ A file foo.py can be used in two ways:
   * When it is executed directly, `__name__` is same as `__main__` and the code in that section is executed and prints XXXX.
 
 
+### Threading
+
+There are a few ways to do threading that I've tried:
+1. Use `import threading`
+2. Use `from multiprocessing.pool import ThreadPool`
+
+Using `threading`:
+
+```python
+def foo():
+  print "foo"
+
+if __name__ == '__main__':
+  import threading
+
+  # We can create a thread list
+  threadList = []
+
+  # You can pass arguments as well with args=(a1, a2)
+  # Daemon is interesting, useful for keeping TCP connections alive for example
+  t = threading.Thread(target=foo)
+  t.daemon = True
+  t.start()
+
+  # We can then poll if all threads are done
+  for thread in threadList:
+    if thread.isAlive() == False:
+      threadList.remove(thread)
+
+  # Alternatively
+  t.join()
+```
+
+Using `ThreadPool`:
+
+```python
+def foo(input):
+  print input
+
+if __name__ == '__main__':
+  from multiprocessing.pool import ThreadPool
+
+  # We can set the number of worker threads - defaults to number of Cores
+  # Need to find the optimal number of threads, it also automatically adds jobs for idle workers
+  pool = ThreadPool(4)
+
+  # Map function automatically stores the output of foo() into an array 
+  input = ['1', '2', '3']
+  results = pool.map(foo, input)
+
+```
 
 
 ### Strings
