@@ -10,8 +10,8 @@ cut -d '|' -f2 file | sort | uniq   # -d delimiter, -f2 'group', and shit
 
 ### Hexdump etc.
 ```
-    xxd -i file                  # will print output of file as a hex array in C!!
-    hexdump -C file | less       # show ascii value on the right
-    objdump -rD hello.elf | less # dump dissassembled ELF with relative
-    readelf -a hello.elf         # show section header/tables etc.
+    xxd -i file                 # will print output of file as a hex array in C!
+    hexdump -C file | less      # show ascii value on the right
+    objdump -rD hello.elf       # dump dissassembled ELF with relative
+    readelf -a hello.elf        # show section header/tables etc.
 ```
