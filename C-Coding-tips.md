@@ -22,7 +22,8 @@ signed char alloc_pixels(unsigned char **ptr, unsigned int size)
 - Useful for passing functions as parameters to a different function.
 
 ```c
-/* Normal function */
+/* Normal function 
+ */
 int addInt(int n, int m) {
     return n+m;
 }
@@ -50,8 +51,8 @@ int (*functionFactory(int n))(int, int)
     return functionPtr;
 }
 
-/* But it's much nicer to use a typedef: 
- * It's confusing at first but it's how to typedef function pointers */
+/* But it's much nicer to use a typedef function pointer
+ */
 typedef int (*myFuncDef)(int, int);
 
 myFuncDef functionFactory(int n)     // notice only the parameter and func name is retained
