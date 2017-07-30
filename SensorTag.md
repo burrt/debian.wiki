@@ -1,0 +1,9 @@
+## Frequent commands
+
+```
+make TARGET=srf06-cc26xx BOARD=sensortag/cc2650
+make prog
+
+sudo /home/comp6733/uniflash_3.4/eclipse/uniflash
+
+```
