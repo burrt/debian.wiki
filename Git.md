@@ -2,11 +2,12 @@
 
 ```
 git remote -v
-git rebase -i branchname
+git rebase -i branchname or commit hash
 git log --stat
 git log --graph
 git checkout other-branch the/path/to/yourfile
 git diff yourbranch otherbranch -- file
+git merge --reset
 ```
 
 ### Cloning a public repository and making your changes
