@@ -5,16 +5,20 @@
 
 int main(int argc, char** argv)
 {
-    unsigned char *input_image;
+    int *buffer;
 
-    if (alloc_pixels(&input_image, image_size) == NO_ERROR)
-        printf("Memory allocated: %d bytes", _msize(input_image));
+    if (alloc_pixels(&buffer) == NO_ERROR)
+        printf("Memory allocated: %d bytes", _msize(buffer));
 }
 
-int alloc_pixels(unsigned char **ptr, unsigned int size) 
+// Notice we are applying an additional level of indirection
+// We could have simply returned a pointer to the malloc'd
+// memory like normally but we can do this via parameters as well
+int alloc_memory(int **b)
 { 
-    *ptr = (unsigned char *)malloc(size); 
-    assert(*ptr != NULL);
+    *b = (int *)malloc(10); 
+    assert(*b != NULL);
+    return 1;
 } 
 ```
 
@@ -35,7 +39,7 @@ int sum = (*functionPtr)(2, 3);  // sum == 5
 /* Passing the pointer to another function is basically the same. */
 int add2to3( int (*functionPtr)(int, int) ) 
 {
-    return (*functionPtr)(2, 3); // note function pointer is a parameter to add2to3
+    return (*functionPtr)(2, 3); // function pointer is a parameter to add2to3
 }
 
 /* this is a function called functionFactory which receives parameter n
