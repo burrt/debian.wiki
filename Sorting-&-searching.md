@@ -55,33 +55,13 @@ Searching:
 
 | Sort       | Complexity          | Features                                             | Link| Description|
 | ---------- | ----------          | --------------------------------------------------   |-----|------------|
-|bubble      | O(n<sup>2</sup>)    | Comparison   <br> Adaptive     <br> Stable <br> In-place |[Wikipedia](https://en.wikipedia.org/wiki/Bubble_sort)|* Really simple, it just compares adjacent pairs in the array. <br>* Repeat this `n` times.|
-|insertion   | O(n<sup>2</sup>)    | Adaptive     <br> Stable       <br> In-place         |[Wikipedia](https://en.wikipedia.org/wiki/Insertion_sort)|* Compares a value in the list iteratively and places it in order - compares values to its left.<br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.|
-|selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |[Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
-|merge       | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         |||
+|bubble      | O(n<sup>2</sup>)    | Comparison   <br> Adaptive     <br> Stable <br> In-place |[Wikipedia](https://en.wikipedia.org/wiki/Bubble_sort)|* Really simple, it just compares adjacent pairs in the array.<br><br>* Repeat this `n` times.|
+|insertion   | O(n<sup>2</sup>)    | Adaptive     <br> Stable       <br> In-place         |[Wikipedia](https://en.wikipedia.org/wiki/Insertion_sort)|* Compares a value in the list iteratively and places it in order - compares values to its left.<br><br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.|
+|selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |[Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br><br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
+|merge       | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         ||* A divide and conquer method.<br><br>* Splits the array into sub-arrays, performs sorts on these, then eventually merges them.|
 |heap        | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         |||
 |quick       | O(nlog(n))          | Adaptive     <br> Stability depends                  |||
 
-### Bubble
-
-
-
-### Insertion
-
-
-
-### Selection
-
-
-
-### Merge
-* A divide and conquer method.
-* Splits the array into sub-arrays, performs sorts on these, then eventually merges them.
-
-
-### Heap
-
-### Quick
 
 ---
 
