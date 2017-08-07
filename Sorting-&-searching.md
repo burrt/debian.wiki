@@ -64,11 +64,24 @@ Searching:
 
 ### Bubble
 
+* Really simple, it just compares adjacent pairs in the array.
+* Repeat this `n` times.
+
 ### Insertion
+
+* Compares a value in the list iteratively and places it in order - compares values to its left.
+* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.
 
 ### Selection
 
+* Keeps track of the current minimum index/value in the array.
+* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.
+
+
 ### Merge
+* A divide and conquer method.
+* Splits the array into sub-arrays, performs sorts on these, then eventually merges them.
+
 
 ### Heap
 
