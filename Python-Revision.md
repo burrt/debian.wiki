@@ -72,6 +72,26 @@ if __name__ == '__main__':
 
 ```
 
+### Time
+
+```python
+import datetime
+
+# Getting current time with milliseconds
+currTime = datetime.datetime.now()
+
+# Strip the milliseconds from the timestamp
+currTime = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+# Getting the minutes/seconds etc.
+currTime.minute
+
+# Adding minutes/seconds to a timestamp
+randSec = randint(0, 9)
+randOne = randint(0, 1)
+newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds =randSec)
+
+```
 
 ### Strings
 
