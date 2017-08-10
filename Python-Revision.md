@@ -26,7 +26,9 @@ There are a few ways to do threading that I've tried:
 1. Use `import threading`
 2. Use `from multiprocessing.pool import ThreadPool`
 
-Using `threading`:
+Yielding threads:
+* `time.sleep(0)` is sufficient to yield control
+  * It doesn't need to be a positive number. 
 
 ```python
 def foo():
@@ -176,3 +178,20 @@ writeCSV(sys.argv[1])
    0xa
 ```
 
+### Operator Precedence
+
+|Operator  | Description                                                                    |
+|----------|--------------------------------------------------------------------------------|
+|**        |Exponentiation (raise to the power)                                             |
+|~ + -     |Complement, unary plus and minus (method names for the last two are +@ and -@)  |
+|* / % //  |Multiply, divide, modulo and floor division                                     |
+|+ -       |Addition and subtraction                                                        |
+|>> <<     |Right and left bitwise shift                                                    |
+|&         |Bitwise 'AND'td>                                                                |
+|^ |       |Bitwise exclusive `OR' and regular `OR'                                         |
+|<= < > >= |Comparison operators                                                            |
+|<> == !=  |Equality operators                                                              |
+|= %= /= <br>//= -= += *= **= |Assignment operators                                         |
+|is is not  |Identity operators                                                             |
+|in not in  |Membership operators                                                           |
+|not or and |Logical operators                                                              |
