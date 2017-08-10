@@ -56,4 +56,14 @@ Hence, a key satisfies **two** properties:
 #### Candidate key
 
 * A relation can have more than one key, these are called candidate keys e.g. If a relation contains 2 unique serials.
-* 
+
+
+## T-SQL
+
+```sql
+SELECT
+  CASE WHEN <condition 1> THEN <a1> WHEN <condition 2> THEN <a2> ELSE <a3> END,
+  CASE WHEN <condition 1> THEN <b1> WHEN <condition 2> THEN <b2> ELSE <b3> END
+FROM 
+  <table> 
+```
