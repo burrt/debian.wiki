@@ -63,7 +63,8 @@ if __name__ == '__main__':
   from multiprocessing.pool import ThreadPool
 
   # We can set the number of worker threads - defaults to number of Cores
-  # Need to find the optimal number of threads, it also automatically adds jobs for idle workers
+  # Need to find the optimal number of threads - starting with 2*num_cores
+  # It also automatically adds jobs for idle workers
   pool = ThreadPool(4)
 
   # Map function automatically stores the output of foo() into an array 
@@ -93,14 +94,34 @@ newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds =randSec)
 
 ```
 
+### CSV/TSV writer
+
+```python
+    writer = csv.writer(f)
+    writer.writerow(['ageid', 'switchIp', 'deviceName', 'deviceLocation', 'deviceType', 'switchStatus',
+                     'currCpuUtil', 'avgCpuUtil', 'currTempUtil', 'currTempUtil', 'timestamp'])
+    # Get data from db
+    sql = "SELECT * FROM `switch_details` WHERE 1"
+    dbCursor.execute(sql)
+    
+    for row in dbCursor:
+      writer.writerow([ row[0], row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8], row[9], str(row[10]) ])
+
+
+writeCSV(sys.argv[1])
+```
+
+
 ### Strings
 
 ```python
   >>> word = 'Python'
   >>> word[-2]          # second-last character- indices may also be negative numbers
   'o'                   # to start counting from the right:
+
   >>> word[2:5]         # characters from position 2 (included) to 5 (excluded)
   'tho'
+
   >>> word[0] = 'J'     # ERROR: python strings are immutable!
   >>> 'J' + word[1:]    # need to append or create a new variable for 'J'
   'Jython'
@@ -118,8 +139,10 @@ newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds =randSec)
   >> squares = [1, 4, 9, 16, 25]
   >>> squares + [36, 49, 64, 81, 100]
   [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+
   >>> squares[0] = 0                             # can change index of list
   [0, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+
   >>> cubes.append(7 ** 3)                       # and the cube of 7
   >>> cubes
   [1, 8, 27, 64, 125, 343]
@@ -130,13 +153,16 @@ newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds =randSec)
   >>> letters[:] = []
   >>> letters
   []
+
   >>> a = ['a', 'b', 'c']                  # can make nested lists
   >>> n = [1, 2, 3]
   >>> x = [a, n]
   >>> x
   [['a', 'b', 'c'], [1, 2, 3]]             # 2-D list
+
   >>> x[0]
   ['a', 'b', 'c']
+
   >>> x[0][1]
   'b'
 ```
