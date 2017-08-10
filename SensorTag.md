@@ -1,3 +1,7 @@
+## IPv6
+
+`aaaa::212:4b00:a4c:1706`
+
 ## Frequent commands
 
 ```
