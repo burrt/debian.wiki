@@ -71,7 +71,11 @@ if __name__ == '__main__':
 
   # Map function automatically stores the output of foo() into an array 
   input = ['1', '2', '3']
-  results = pool.map(foo, input)
+  results = []
+  try:
+    results = pool.map(foo, input)
+  except Exception as e:
+    print e
 
 ```
 
