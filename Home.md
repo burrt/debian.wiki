@@ -30,6 +30,8 @@ int result2 = y++ + z-- + x++;
 #### Adding user to another group
 
 `usermod -aG additional_groups username`
+* Be sure you don't omit the `-a` flag, otherwise it will also remove the user from groups not in `additional_groups`
+* List of groups in `/etc/groups`
 
 #### Making scripts 
 
