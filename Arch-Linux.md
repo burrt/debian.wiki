@@ -1,3 +1,28 @@
+# Fonts
+
+* Arch Linux gives me so much pain with fonts - especially with your configuration changes due to 'something'.
+* User config is in `~/.config/fontconfig/fonts.conf`
+* System wide is elsewhere and is usually overwritten.
+
+### GTK
+
+* If you're using GTK themes for Chromium/Firefox for example, they have their own default fonts.
+* You may have versions `2.0` and `3.0` installed, edit files:
+  * `/usr/share/gtk-2.0/gtkrc`
+  * `/usr/share/gtk-3.0/settings.ini`
+
+#### Look out for
+
+* So it took me a while why Chromium didn't default to `DejaVu Sans` despite what I had set:
+  * `fontconfig` matched the correct family names.
+    * I later attempted to default to `DejaVu Sans` without font family matching, this caused `monospace` fonts to not render e.g. code blocks were in `Sans` font...
+  * Chromium Settings had `DejaVu Sans` set by default.
+* Make sure to check if you're using a `GTK` or `GNOME` theme and what its font defaults are.
+---
+
+
+# Installation guide
+
 * Installing helper guide for Arch Linux on the ASUS Zenbook UX303LB-C4028H 
 
 ### Partitioning
@@ -74,3 +99,5 @@ WPAConfigSection=(
     * Transient settings and aliases/functions which are **no**t inherited are put in 1.bashrc1 so that they can be re-read by every new interactive shell.
     * Place `env` variables here, they will be inherited by child processes of fork() from the initial `BASH`
     
+
+***
