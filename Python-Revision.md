@@ -51,7 +51,7 @@ if __name__ == '__main__':
     if thread.isAlive() == False:
       threadList.remove(thread)
 
-  # Alternatively
+  # Alternatively - wait until thread has finished
   t.join()
 ```
 
@@ -76,8 +76,13 @@ if __name__ == '__main__':
     results = pool.map(foo, input)
   except Exception as e:
     print e
-
 ```
+
+### For loops
+
+* `range(0, 10)` returns an iterator, list, and will be stored in memory. Use this to generate lists.
+* `xrange(0, 10)` returns a generator, therefore only generates the numbers on demand. Use this for loops.
+
 
 ### Time
 
