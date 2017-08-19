@@ -23,10 +23,13 @@ int result2 = y++ + z-- + x++;
 // ++operator returns the incremented value
 ```
 
-
 #### Export PATH in .bashrc
 
 `export PATH=$PATH:~/opt/bin:~/opt/node/bin`
+
+#### Adding user to another group
+
+`usermod -aG additional_groups username`
 
 #### Making scripts 
 
