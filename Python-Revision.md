@@ -1,23 +1,24 @@
 # Links:
 
-- https://developers.google.com/edu/python/
-- https://docs.python.org/2/
+* https://developers.google.com/edu/python/
+* https://docs.python.org/2/
+* https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do
 
-## Something about Main
+### 
 
 ```python
   print __name__
   if __name__ == '__main__':
-    print 'XXXX'
+    print 'match'
 ```
-One of the use of this functionality to write various kind of unit tests within the same module. 
+One of the use of this functionality to write various kind of unit tests within the same module. For example, you can just import many different modules you have written and call specific functions.
 
 A file foo.py can be used in two ways:
 
 1. Imported in another file : `import foo`
-  * In this case `__name__` is `foo`, the code section does **not** get executed and does **not** `print XXXX`.
+    * In this case `__name__` is `foo`, the code section does **not** get executed and does **not** `print 'match`.
 2. Executed directly : `python foo.py`
-  * When it is executed directly, `__name__` is same as `__main__` and the code in that section is executed and prints XXXX.
+    * When it is executed directly, `__name__` is same as `__main__` and therefore `print 'match'`.
 
 
 ### Threading
