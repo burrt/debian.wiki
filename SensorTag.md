@@ -11,3 +11,9 @@ make prog
 sudo /home/comp6733/uniflash_3.4/eclipse/uniflash
 
 ```
+
+## Changing channel
+
+```
+~/contiki-git/platform/srf06-cc26xx/contiki-conf.h
+```
