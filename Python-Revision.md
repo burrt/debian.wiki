@@ -58,6 +58,10 @@ if __name__ == '__main__':
 
 Using `ThreadPool`:
 
+* You can use the `map` function to give each thread an object to process e.g. list object
+  * This is a way to add additional function parameters with `from functools import partial`
+* You can also use a `Queue` which is thread-safe and implements all locking semantics.
+
 ```python
 def foo(input):
   print input
@@ -69,6 +73,10 @@ if __name__ == '__main__':
   # Need to find the optimal number of threads - starting with 2*num_cores
   # It also automatically adds jobs for idle workers
   pool = ThreadPool(4)
+
+  # Example to thread a function with multiple arguments
+  # manyArgFunc = partial(someFunction, func_param1)
+  # pool.map(manyArgFunc, func_param2)
 
   # Map function automatically stores the output of foo() into an array 
   input = ['1', '2', '3']
@@ -113,8 +121,7 @@ newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds =randSec)
     writer.writerow(['ageid', 'switchIp', 'deviceName', 'deviceLocation', 'deviceType', 'switchStatus',
                      'currCpuUtil', 'avgCpuUtil', 'currTempUtil', 'currTempUtil', 'timestamp'])
     # Get data from db
-    sql = "SELECT * FROM `switch_details` WHERE 1"
-    dbCursor.execute(sql)
+    dbCursor.execute("SELECT * FROM `switch_details` WHERE 1")
     
     for row in dbCursor:
       writer.writerow([ row[0], row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8], row[9], str(row[10]) ])
