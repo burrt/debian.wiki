@@ -85,6 +85,11 @@ if __name__ == '__main__':
     results = pool.map(foo, input)
   except Exception as e:
     print e
+
+  # Close the pool - can't add any more jobs
+  # Wait for the jobs to complete before exiting
+  pool.close()
+  pool.join()
 ```
 
 ### For loops
@@ -114,20 +119,26 @@ newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds =randSec)
 
 ```
 
-### CSV/TSV writer
+### CSV Reader
 
 ```python
-    writer = csv.writer(f)
-    writer.writerow(['ageid', 'switchIp', 'deviceName', 'deviceLocation', 'deviceType', 'switchStatus',
-                     'currCpuUtil', 'avgCpuUtil', 'currTempUtil', 'currTempUtil', 'timestamp'])
-    # Get data from db
-    dbCursor.execute("SELECT * FROM `switch_details` WHERE 1")
-    
-    for row in dbCursor:
-      writer.writerow([ row[0], row[1], row[2], row[3], row[4], row[5], row[6], row[7], row[8], row[9], str(row[10]) ])
+import csv
 
+def reader():
+  with open('eggs.csv', 'rb') as csvfile:
+    spamreader = csv.reader(csvfile, delimiter=',', quotechar='|')
+    for row in spamreader:
+      print ', '.join(row)
 
-writeCSV(sys.argv[1])
+# Spam, Spam, Spam, Spam, Spam, Baked Beans
+# Spam, Lovely Spam, Wonderful Spam
+
+def writer():
+  with open('eggs.csv', 'wb') as csvfile:
+    spamwriter = csv.writer(csvfile, delimiter=',',
+                            quotechar='|', quoting=csv.QUOTE_MINIMAL)
+    spamwriter.writerow(['Spam'] * 5 + ['Baked Beans'])
+    spamwriter.writerow(['Spam', 'Lovely Spam', 'Wonderful Spam'])
 ```
 
 
