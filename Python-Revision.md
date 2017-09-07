@@ -97,7 +97,21 @@ if __name__ == '__main__':
 * `range(0, 10)` returns an iterator, list, and will be stored in memory. Use this to generate lists.
 * `xrange(0, 10)` returns a generator, therefore only generates the numbers on demand. Use this for loops.
 
+### Lists, Generators and other interesting built-ins
 
+```python
+numberList = [1, 2, 3, 4, 5, 6, 7, 8]
+
+# Basic list comprehension
+# someList = [ <output value> for <element> in <list> <optional criteria> ]
+squaredList = [x**x for x in numberList if x < 5]
+
+# Using built-in filter()
+def lessThanFive(x):
+  return x < 5
+
+filteredList = filter(lessThanFive, numberList)
+```
 ### Time
 
 ```python
@@ -202,8 +216,8 @@ def writer():
 ```python
   >>> "cd".encode("hex")
   '6364'
-   >>> hex(10)
-   0xa
+  >>> hex(10)
+  0xa
 ```
 
 ### Operator Precedence
