@@ -122,6 +122,39 @@ def lessThanFive(x):
 
 filteredList = filter(lessThanFive, numberList)
 ```
+### filter, map, reduce
+
+```python
+# filter(function, sequence)
+# applies the function to each element of the sequence
+def three_five(x):
+    return x % 3 == 0 or x % 5 == 0
+
+filter(three_five, range(100))
+
+# map(function, sequence)
+# calls function(element) of the sequence and returns the result as a list
+def expd(x):
+    return x**x
+
+map(expd, range(10))
+
+# reduce(function, sequence)
+# returns a single value constructed by calling the binary function function 
+# on the first two items of the sequence, then on the result and the next item, and so on
+def sum(seq):
+    def add(x, y):
+        return x + y
+    return reduce(add, seq)
+# sum is a built-in, but this is how it's implemented
+sum(range(1, 11))
+
+def total(x, y):
+     return x + y
+
+reduce(total, range(1, 11))
+```
+
 ### Time
 
 ```python
