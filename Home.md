@@ -23,6 +23,13 @@ int result2 = y++ + z-- + x++;
 // ++operator returns the incremented value
 ```
 
+#### Generate sha-256
+
+```bash
+sha256sum file | diff - shafile
+```
+
+
 #### Export PATH in .bashrc
 
 `export PATH=$PATH:~/opt/bin:~/opt/node/bin`
