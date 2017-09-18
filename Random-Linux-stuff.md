@@ -1,4 +1,16 @@
+### Asymmetric Multiprocessor Programming (AMP)
 
+* Where tasks are delegated to processors at design time.
+* All CPUs have the whole program instruction memory (rescheduling possible).
+* They don't have to be balanced - one CPU might only run OS code, other might run I/O code etc.
+
+### Symmetric Multiprocessor Programming (SMP)
+
+* A **single OS** manages all CPUs and a separate processor runs per CPU. 
+* This allows parallel execution of programs.
+* All CPUs access a shared memory - this may be using shared memory buses and crossbar switches - limited scalability.
+* Other memory bus alternatives are on-chip mesh networks - this has significant complexities of communication as well.
+* Shared memory access is serialised, you have cache coherency challenges as well.
 
 ## Initialisation functions - .ctors, .dtors, .init/.init_array
 
