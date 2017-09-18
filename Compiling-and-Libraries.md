@@ -1,17 +1,17 @@
 # Libraries
 
-### Static:
+### Static
 
 A **static library** `.a` is a library that can be linked **directly into** the final executable produced by the linker, it is contained inside it. There is **no** need to have the library into the system where the executable will be deployed.
 
 A **special** `.la` file are static libraries used by the GNU "libtools" package. 
 
-#### Static pros/cons:
+##### Pros/cons:
 
 * The user always uses the version of the library that you've tested with your application, so there shouldn't be any surprising compatibility problems.
 * If a problem is fixed in a library, you need to redistribute your application to take advantage of it. However, unless it's a library that users are likely to update on their own, you'd might need to do this anyway.
 
-### Dynamic:
+### Dynamic
 
 A **shared library**`.so` is a library that is **linked but not embedded** in the final executable, so will be loaded when the executable is launched and **need** to be present in the system where the executable is deployed.
 
@@ -21,7 +21,7 @@ A **dynamic link library** on Windows `.dll` is like a **shared** library`(.so)`
 * The exported functions are intended to be called by other modules, as well as from within the DLL where they are defined. 
 * Internal functions are typically intended to be called only from within the DLL where they are defined.
 
-#### Dynamic pros:
+##### Pros:
 
 * An SO library on Linux doesn't need special export statement to indicate exportable symbols, since all symbols are available to an interrogating process.
 * Your process's memory footprint is smaller, because the memory used for the library is amortized among all the processes using the library.
@@ -61,18 +61,26 @@ ar -t libctest.a                          # list files
 
 # Compiling
 
-## Misc. GCC flags
-`-g`: Produce debugging information in the operating system's native format (stabs, COFF, XCOFF, or DWARF). `-gstabs+, -gstabs, -gxcoff+, -gxcoff, -gvms`: control other extra debug info `-g` sometimes generates automatically
+### Misc. GCC flags
+
+`-g`: Produce debugging information in the operating system's native format (stabs, COFF, XCOFF, or DWARF). 
+
+`-gstabs+, -gstabs, -gxcoff+, -gxcoff, -gvms`: control other extra debug info `-g` sometimes generates automatically
+
 `-v`: verbose
 
-#### Misc. linker flags
+# Linker
+
+### Misc. GCC flags
+
 `-msoft-float`: target processor doesn't have dedicated FPU ie. floating point hardware
-`-s`: strip symbols from ELF, greatly reduces binary size.
 
-## Cross toolchains
+`-s`: Remove all symbol table and relocation information from the executable.
 
-* Use `crosstool-ng`
+`-shared`: Produce a shared object which can then be linked with other objects to form an executable. Not all systems support this option. For predictable results, you must also specify the same set of options used for compilation (`-fpic`) when you specify this linker option.
 
+
+---
 
 # Other terms:
 
