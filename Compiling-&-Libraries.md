@@ -69,6 +69,16 @@ clean:
 
 `-v`: verbose
 
+#### Misc. MIPS flags
+
+`-msoft-float`
+
+`-mno-abicalls`
+
+`-no-crt0`
+
+`-EL -EB`: Endianness.
+
 # Linker
 
 ### Misc. GCC flags
