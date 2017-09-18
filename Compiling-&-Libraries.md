@@ -29,7 +29,7 @@ A **dynamic link library** on Windows `.dll` is like a **shared** library`(.so)`
 * Dynamic libraries are especially useful for system libraries, like `libc`. These libraries often need to include code that's dependent on the specific OS and version, because kernel interfaces have changed. If you link a program with a static system library, it will only run on the version of the OS that this library version was written for. But if you use a dynamic library, it will automatically pick up the library that's installed on the system you run on.
 
 
-### Example of compiling static libraries:
+### Example of compiling a static library
 
 ```
 TARGET = prog
@@ -53,8 +53,8 @@ clean:
     rm -f *.o *.a $(TARGET)
 
 # Or this works:
-ar -cvq libctest.a ctest1.o ctest2.o
-ar -t libctest.a                          # list files
+# ar -cvq libctest.a ctest1.o ctest2.o
+# ar -t libctest.a                          # list files
 ```
 
 
@@ -79,22 +79,4 @@ ar -t libctest.a                          # list files
 
 `-shared`: Produce a shared object which can then be linked with other objects to form an executable. Not all systems support this option. For predictable results, you must also specify the same set of options used for compilation (`-fpic`) when you specify this linker option.
 
-
----
-
-# Other terms:
-
-### Asymmetric Multiprocessor Programming (AMP)
-
-* Where tasks are delegated to processors at design time.
-* All CPUs have the whole program instruction memory (rescheduling possible).
-* They don't have to be balanced - one CPU might only run OS code, other might run I/O code etc.
-
-### Symmetric Multiprocessor Programming (SMP)
-
-* A **single OS** manages all CPUs and a separate processor runs per CPU. 
-* This allows parallel execution of programs.
-* All CPUs access a shared memory - this may be using shared memory buses and crossbar switches - limited scalability.
-* Other memory bus alternatives are on-chip mesh networks - this has significant complexities of communication as well.
-* Shared memory access is serialised, you have cache coherency challenges as well.
 
