@@ -67,10 +67,10 @@ clean:
 * Produce debugging information in the operating system's native format (stabs, COFF, XCOFF, or DWARF). 
 
 `-gstabs+, -gstabs, -gxcoff+, -gxcoff, -gvms`
-* control other extra debug info `-g` sometimes generates automatically
+* Control other extra debug info `-g` sometimes generates automatically.
 
 `-v`: 
-* verbose
+* Verbose.
 
 `-ffunction-sections -fdata-sections`
 * This will increase the size of the static library, as each function and global data variable will be put in a separate section.
@@ -88,17 +88,22 @@ clean:
 `-mno-abicalls`
 
 `-no-crt0`
+* Don't include the default `crt0`, you can use a custom generated from a cross compiler.
 
-`-EL -EB`: Endianness.
+`-EL -EB`
+* Endianness.
 
 # Linker
 
 ### Misc. GCC flags
 
-`-msoft-float`: target processor doesn't have dedicated FPU ie. floating point hardware
+`-msoft-float`
+* Target processor doesn't have dedicated FPU ie. floating point hardware, emulate HW instructions.
 
-`-s`: Remove all symbol table and relocation information from the executable.
+`-s`
+* Remove all symbol table and relocation information from the executable.
 
-`-shared`: Produce a shared object which can then be linked with other objects to form an executable. Not all systems support this option. For predictable results, you must also specify the same set of options used for compilation (`-fpic`) when you specify this linker option.
+`-shared`: 
+* Produce a shared object which can then be linked with other objects to form an executable. Not all systems support this option. For predictable results, you must also specify the same set of options used for compilation (`-fpic`) when you specify this linker option.
 
 
