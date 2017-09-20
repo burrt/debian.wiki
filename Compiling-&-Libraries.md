@@ -63,11 +63,23 @@ clean:
 
 ### Misc. GCC flags
 
-`-g`: Produce debugging information in the operating system's native format (stabs, COFF, XCOFF, or DWARF). 
+`-g`
+* Produce debugging information in the operating system's native format (stabs, COFF, XCOFF, or DWARF). 
 
-`-gstabs+, -gstabs, -gxcoff+, -gxcoff, -gvms`: control other extra debug info `-g` sometimes generates automatically
+`-gstabs+, -gstabs, -gxcoff+, -gxcoff, -gvms`
+* control other extra debug info `-g` sometimes generates automatically
 
-`-v`: verbose
+`-v`: 
+* verbose
+
+`-ffunction-sections -fdata-sections`
+* This will increase the size of the static library, as each function and global data variable will be put in a separate section.
+
+`-Wl,--gc-sections`
+* Using this on the program linking with this static library, which will remove unused sections and therefore smaller.
+* Be careful though, this can break things.
+* See [Stackoverflow answer](https://stackoverflow.com/questions/4274804/query-on-ffunction-section-fdata-sections-options-of-gcc)
+
 
 #### Misc. MIPS flags
 
