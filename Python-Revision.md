@@ -14,7 +14,7 @@ global_var_name, instance_var_name, function_parameter_name,
 local_var_name
 ```
 
-### Basic
+### Basics
 
 ```python
   print __name__
@@ -29,6 +29,14 @@ A file foo.py can be used in two ways:
     * In this case `__name__` is `foo`, the code section does **not** get executed and does **not** `print 'match`.
 2. Executed directly : `python foo.py`
     * When it is executed directly, `__name__` is same as `__main__` and therefore `print 'match'`.
+
+#### Misc.
+
+```python
+# a if condition else b
+x = 100 if True else 0
+
+```
 
 
 ### Threading
@@ -105,7 +113,7 @@ if __name__ == '__main__':
 ### For loops
 
 * `range(0, 10)` returns an iterator, list, and will be stored in memory. Use this to generate lists.
-* `xrange(0, 10)` returns a generator, therefore only generates the numbers on demand. Use this for loops.
+* `xrange(0, 10)` returns a sequence object and lazy generates values - doesn't store whole 10 integers in memory. Use this for loops.
 
 ### Lists, Generators and other interesting built-ins
 
