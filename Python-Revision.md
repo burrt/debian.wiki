@@ -130,6 +130,28 @@ def lessThanFive(x):
 
 filteredList = filter(lessThanFive, numberList)
 ```
+
+### Dictionaries etc.
+
+* `dict.items()`
+* `dict.keys()`
+* `dict.values()` 
+
+Return a **copy** of the dictionary's list of `(k, v)` pair, keys and values.
+
+* `dict.iteritems()` 
+* `dict.iterkeys()`
+* `dict.itervalues()` 
+
+Return an **iterator** over the dictionary’s `(k, v)` pair, keys and values.
+
+* `dict.viewitems()`
+* `dict.viewkeys()`
+* `dict.viewvalues()` 
+
+Return the view objects, which can reflect the dictionary's changes. (i.e. if you `del` an item or add a `(k,v)` pair in the dictionary, the view object can automatically change at the same time.)
+
+
 ### filter, map, reduce
 
 ```python
