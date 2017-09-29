@@ -6,12 +6,12 @@
 
 ### Quick style guide
 
-```
+```python
 # 79 column rule
-module_name, package_name, ClassName, method_name, 
-ExceptionName, function_name, GLOBAL_CONSTANT_NAME, 
-global_var_name, instance_var_name, function_parameter_name, 
-local_var_name
+# module_name, package_name, ClassName, method_name, 
+# ExceptionName, function_name, GLOBAL_CONSTANT_NAME, 
+# global_var_name, instance_var_name, function_parameter_name, 
+# local_var_name
 ```
 
 ### Basics
@@ -87,8 +87,7 @@ def foo(input):
 if __name__ == '__main__':
   from multiprocessing.pool import ThreadPool
 
-  # We can set the number of worker threads - defaults to number of Cores
-  # Need to find the optimal number of threads - starting with 2*num_cores
+  # We can set the number of worker threads - defaults to number of cores
   # It also automatically adds jobs for idle workers
   pool = ThreadPool(4)
 
@@ -114,6 +113,21 @@ if __name__ == '__main__':
 
 * `range(0, 10)` returns an iterator, list, and will be stored in memory. Use this to generate lists.
 * `xrange(0, 10)` returns a sequence object and lazy generates values - doesn't store whole 10 integers in memory. Use this for loops.
+* Use of other built-ins like `reversed()`, `sorted()`, `list.sort()`.
+
+```python
+num_list1 = range(10, 20)
+num_list2 = range(20, 30)
+
+# Get index and value
+for i, v in enumerate(num_list1):
+    print('index: {0}, value: {1}'.format(i, v))
+
+# Iterate over both lists at the same time
+for x, y in zip(num_list1, num_list2):
+    print('item1: {0}, item2: {1}'.format(x, y))
+```
+
 
 ### Lists, Generators and other interesting built-ins
 
