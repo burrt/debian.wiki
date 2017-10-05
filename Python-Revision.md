@@ -38,6 +38,15 @@ x = 100 if True else 0
 
 ```
 
+### LEGB-rule
+
+**Local -> Enclosed -> Global -> Built-in**
+
+where the arrows should denote the direction of the namespace-hierarchy search order.
+
+1. **Local** can be inside a function or class method, for example.
+2. **Enclosed** can be its enclosing function, e.g., if a function is wrapped inside another function.
+3. **Global** refers to the uppermost level of the executing script itself
 
 ### Threading
 
