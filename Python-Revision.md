@@ -25,13 +25,6 @@
 ```
 One of the use of this functionality to write various kind of unit tests within the same module. For example, you can just import many different modules you have written and call specific functions.
 
-A file foo.py can be used in two ways:
-
-1. Imported in another file : `import foo`
-    * In this case `__name__` is `foo`, the code section does **not** get executed and does **not** `print 'match`.
-2. Executed directly : `python foo.py`
-    * When it is executed directly, `__name__` is same as `__main__` and therefore `print 'match'`.
-
 #### Misc.
 
 ```python
@@ -122,13 +115,12 @@ if __name__ == '__main__':
 
 ### For loops
 
-* `range(0, 10)` returns an iterator, list, and will be stored in memory. Use this to generate lists.
-* `xrange(0, 10)` returns a sequence object and lazy generates values - doesn't store whole 10 integers in memory. Use this for loops.
+* `range(0, 10)` returns an immutable `range` type - iterator, so you need to cast it as `list(range(10))`.
 * Use of other built-ins like `reversed()`, `sorted()`, `list.sort()`.
 
 ```python
-num_list1 = range(10, 20)
-num_list2 = range(20, 30)
+num_list1 = list(range(10, 20)) # Python 3
+num_list2 = list(range(20, 30))
 
 # Get index and value
 for i, v in enumerate(num_list1):
@@ -256,58 +248,22 @@ def writer():
 
 ### Strings
 
-```python
-  >>> word = 'Python'
-  >>> word[-2]          # second-last character- indices may also be negative numbers
-  'o'                   # to start counting from the right:
+* Aren't mutatble
 
-  >>> word[2:5]         # characters from position 2 (included) to 5 (excluded)
-  'tho'
+#### Unicode strings
 
-  >>> word[0] = 'J'     # ERROR: python strings are immutable!
-  >>> 'J' + word[1:]    # need to append or create a new variable for 'J'
-  'Jython'
-```
-* Some functions on strings:
-  * `len()`
-  * `u'somestring'        # convert to unicode? ur'string' with raw mode`
+* To be populated..
 
+## Lists
 
-## Lists: mutable!
-
-* Can be sliced, indexed and concatenated.
+* Mutable, sliced, indexed and concatenated.
 
 ```python
-  >> squares = [1, 4, 9, 16, 25]
-  >>> squares + [36, 49, 64, 81, 100]
-  [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
-
-  >>> squares[0] = 0                             # can change index of list
-  [0, 4, 9, 16, 25, 36, 49, 64, 81, 100]
-
-  >>> cubes.append(7 ** 3)                       # and the cube of 7
-  >>> cubes
-  [1, 8, 27, 64, 125, 343]
+l = [0, 1] + [2, 3]
+# last element
+l = l[:-1] 
 ```
-- can be sliced and cleared entirely
-```python
-  >>> letters[2:5] = ['C', 'D', 'E']
-  >>> letters[:] = []
-  >>> letters
-  []
 
-  >>> a = ['a', 'b', 'c']                  # can make nested lists
-  >>> n = [1, 2, 3]
-  >>> x = [a, n]
-  >>> x
-  [['a', 'b', 'c'], [1, 2, 3]]             # 2-D list
-
-  >>> x[0]
-  ['a', 'b', 'c']
-
-  >>> x[0][1]
-  'b'
-```
 
 ### Bit manipulation
 
@@ -322,16 +278,16 @@ def writer():
 
 |Operator  | Description                                                                    |
 |----------|--------------------------------------------------------------------------------|
-|**        |Exponentiation (raise to the power)                                             |
-|~ + -     |Complement, unary plus and minus (method names for the last two are +@ and -@)  |
-|* / % //  |Multiply, divide, modulo and floor division                                     |
-|+ -       |Addition and subtraction                                                        |
-|>> <<     |Right and left bitwise shift                                                    |
-|&         |Bitwise 'AND'td>                                                                |
-|^ |       |Bitwise exclusive `OR' and regular `OR'                                         |
-|<= < > >= |Comparison operators                                                            |
-|<> == !=  |Equality operators                                                              |
-|= %= /= <br>//= -= += *= **= |Assignment operators                                         |
-|is is not  |Identity operators                                                             |
-|in not in  |Membership operators                                                           |
-|not or and |Logical operators                                                              |
+|`**`              |Exponentiation (raise to the power)                                             |
+|`~` `+` `-`       |Complement, unary plus and minus (method names for the last two are +@ and -@)  |
+|`*` `/` `%` `//`  |Multiply, divide, modulo and floor division                                     |
+|`+` `-`           |Addition and subtraction                                                        |
+|`>>` `<<`         |Right and left bitwise shift                                                    |
+|`&`               |Bitwise AND                                                                     |
+|`^` `\|`          |Bitwise exclusive 'OR' and regular 'OR'                                         |
+|`<=` `<` `>` `>=` |Comparison operators                                                            |
+|`<>` `==` `!=`    |Equality operators                                                              |
+|`=` `%=` `/=` <br> `//=` `-=` `+=` `*=` `**=` |Assignment operators                                         |
+|`is` `is not`     |Identity operators                                                             |
+|`in` `not in`     |Membership operators                                                           |
+|`not` `or` `and`  |Logical operators                                                              |
