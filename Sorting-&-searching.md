@@ -2,7 +2,7 @@
 
 Sorting:
 
-* **'In place'**: `O(1)`, they do not need extra resources beyond the items that are given ie. no new data structures.
+* **In place**: `O(1)`, they do not need extra resources beyond the items that are given i.e. no new data structures.
 * **Recursive**: can be both e.g. merge
 * **Stability**: if duplicate values are kept in the *same* order after being sorted.
 * **Adaptability**: if the input is partially sorted, it *affects* the running time.
@@ -19,13 +19,11 @@ Searching:
 # Big-O
 
 * Represents the asymptotic **worst case** (unless stated otherwise) time complexity
-* Big-O expressions do not have constants or low-order terms as when **n** gets larger these do not matter
-  * ie. 1.5n<sup>2</sup> + 3n + 10 is in Big-O: O(n<sup>2</sup>)
+* Big-O expressions do **not** have constants or low-order terms as when **n** gets larger these do not matter
+  * i.e. 1.5n<sup>2</sup> + 3n + 10 = O(n<sup>2</sup>)
 * **All** logarithmic function are in the same class **O(log(n))**
-  * ie. O(log<sub>2</sub>(n)) = O(log<sub>3</sub>(n))= equivalent below
-  * log<sub>b</sub>(a) * log<sub>a</sub>(n) = log<sub>b</sub>(n)
+  * i.e. O(log<sub>2</sub>(n)) = O(log<sub>3</sub>(n)) as log<sub>b</sub>(a) * log<sub>a</sub>(n) = log<sub>b</sub>(n)
 
-## Most algorithms call into one of the following:
 
 |O(n)      | Explanation                                                                  |
 |----------|------------------------------------------------------------------------------|
@@ -41,11 +39,10 @@ Example of why time complexity matters:
 
 |n   |log(n)| n*log(n) | n<sup>2</sup> | 2<sup>n</sup>  |
 |--- |:-----|:---------|:--------------|:---------      |
-|10  |   3  | 40       | 100           |1024            |
-|100 |   7  | 700      |10000          |1.3E+30         |
-|1000|   10 
+|10  |   3  | 40       | 100           |1E+3            |
+|100 |   7  | 700      | 10000         |1E+30           |
+|1000|   10 | 10000    | 1000000       |1E+301          |
 
----
 
 # Sorts
 
@@ -56,10 +53,10 @@ Example of why time complexity matters:
 |Selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |[Wiki](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br><br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
 |Merge       | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         ||* A divide and conquer method.<br><br>* Splits the array into sub-arrays, performs sorts on these, then eventually merges them.|
 |Heap        | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         |||
-|Quick       | O(nlog(n))          | Adaptive     <br> Stability depends                  |||
+|Quick       | O(nlog(n))          | Adaptive     <br> Stability depends                  ||* Makes use of pivots and applies divide and conquer strategy to sort|
 
 
----
+
 
 # Searching
 
@@ -93,8 +90,8 @@ Time and space complexity are measured in terms of:
 
 | Attribute  | Explanation                                                                     |
 |------------|---------------------------------------------------------------------------------|
-| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).                                                                           |
-| Time       | O(b<sup>d</sup>)                                                                              |
+| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).                                                                       |
+| Time       | **O(b<sup>d</sup>)**                                                                          |
 | Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`          |
 | Optimal    | **Yes**, but **only** if all actions have the same cost - so if you had weighted edges.       |
 |Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
@@ -255,4 +252,3 @@ Some of them include:
     - balanced: log<sub>2</sub>(n)
 - recursive search for insertion of node
 - Breadth/Depth traversals
-- 
