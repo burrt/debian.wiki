@@ -27,27 +27,23 @@ Searching:
 
 ## Most algorithms call into one of the following:
 
-* O(1): 
-  * **constant** - instructions in the program are executed a fixed number of times, **independent** of the `n`
-* O(log(n)):
-  * **logarithmic** - some divide & conquer algorithms with trivial splitting and combining operations
-* O(n):
-  * **linear** - every element of the input has to be processed, usually in a straight forward way.
-* O(nlog(n)):
-  * divide & conquer algorithms where splitting/combining operation is proportional to the input.
-  * merge, heap, quick
-* O(n<sup>2</sup>):
-  * **quadratic** - algorithms which have to compare each input value with every other input value. 
-  * bubble, insertion, selection
-* O(n<sup>3</sup>):
-  * **cubic** - only feasible for very small problem sizes
-* O(2<sup>n</sup>):
-  * **exponential** - of almost no practical use
+|O(n)      | Explanation                                                                  |
+|----------|------------------------------------------------------------------------------|
+|O(1)      | Instructions in the program are executed a fixed number of times, **independent** of the `n` |
+|O(log(n)) | Some divide & conquer algorithms with trivial splitting and combining operations |
+|O(n)      | Every element of the input has to be processed, usually in a straight forward way.|
+|O(nlog(n))| Divide & conquer algorithms where splitting/combining operation is proportional to the input. <br> e.g. merge, heap, quick |
+|O(n<sup>2</sup>)| Slgorithms which have to compare each input value with every other input value. <br> e.g. bubble, insertion, selection |
+|O(n<sup>3</sup>)| Only feasible for very small problem sizes |
+|O(2<sup>n</sup>)| Of almost no practical use|
 
-|n  |log(n)| n*log(n) | n<sup>2</sup> | 2<sup>n</sup>  |
-|---|:-----|:---------|:--------------|:---------      |
-|10 |   4  | 40       | 100           |1024            |
-|100|   7  | 700      |10000          |1.3E+30         |
+Example of why time complexity matters:
+
+|n   |log(n)| n*log(n) | n<sup>2</sup> | 2<sup>n</sup>  |
+|--- |:-----|:---------|:--------------|:---------      |
+|10  |   3  | 40       | 100           |1024            |
+|100 |   7  | 700      |10000          |1.3E+30         |
+|1000|   10 
 
 ---
 
