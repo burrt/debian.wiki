@@ -1,3 +1,9 @@
+# Contents
+
+* [Time complexity](https://github.com/burrt/debian/wiki/Sorting-&-searching#big-o)
+* [Sorts](https://github.com/burrt/debian/wiki/Sorting-%26-searching/#sorts)
+* [Searching](https://github.com/burrt/debian/wiki/Sorting-%26-searching/#searching)
+
 ## Definitions
 
 Sorting:
@@ -14,7 +20,7 @@ Searching:
 * **Time complexity**: number of nodes generated/expanded.
 * **Space complexity**: *maximum* number of nodes in memory.
 * **Optimality**: does it always find a least-cost solution?
-* **Frontier**:  nodes in queue to be explored.
+* **Frontier**: nodes in queue to be explored.
 
 # Big-O
 
@@ -46,14 +52,16 @@ Example of why time complexity matters:
 
 # Sorts
 
+* [Python implementation example](https://github.com/burrt/debian/blob/master/languages/python/sorts.py)
+
 | Sort       | Complexity          | Features                                             | Link| Description|
 | ---------- | ----------          | --------------------------------------------------   |-----|------------|
-|Bubble      | O(n<sup>2</sup>)    | Comparison   <br> Adaptive     <br> Stable <br> In-place |[Wiki](https://en.wikipedia.org/wiki/Bubble_sort)|* Really simple, it just compares adjacent pairs in the array.<br><br>* Repeat this `n` times.|
-|Insertion   | O(n<sup>2</sup>)    | Adaptive     <br> Stable       <br> In-place         |[Wiki](https://en.wikipedia.org/wiki/Insertion_sort)|* Compares a value in the list iteratively and places it in order - compares values to its left.<br><br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.|
-|Selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |[Wiki](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br><br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
-|Merge       | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         ||* A divide and conquer method.<br><br>* Splits the array into sub-arrays, performs sorts on these, then eventually merges them.|
+|Bubble      | O(n<sup>2</sup>)    | Comparison   <br> Adaptive     <br> Stable <br> In-place |[Wiki](https://en.wikipedia.org/wiki/Bubble_sort)|* Really simple, it just compares adjacent pairs in the array.<br>* Repeat this `n` times.|
+|Insertion   | O(n<sup>2</sup>)    | Adaptive     <br> Stable       <br> In-place         |[Wiki](https://en.wikipedia.org/wiki/Insertion_sort)|* Compares a value in the list iteratively and places it in order - compares values to its left.<br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.|
+|Selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |[Wiki](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
+|Merge       | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         ||* Splits the array into sub-arrays, then recursively sorts and merges the sub-arrays.|
 |Heap        | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         |||
-|Quick       | O(nlog(n))          | Adaptive     <br> Stability depends                  ||* Makes use of pivots and applies divide and conquer strategy to sort|
+|Quick       | O(nlog(n))          | Adaptive     <br> Stability depends                  ||* Makes use of pivots and applies divide and conquer strategy to sort.|
 
 
 
@@ -78,12 +86,12 @@ Time and space complexity are measured in terms of:
 
 
 
-# Uniformed searches
+## Uniformed searches
 
 * These searches are governed mostly on `b`, `d` and `m`.
 * They are generally costly and efficiency has significant compromises and is dependent on the priority queue order.
 
-## Breadth First Search
+### Breadth First Search
 
 * Expand **all** nodes on the level **before* looking at the next level.
 * It doesn't take into account of distances - it follows the shallowest node!
@@ -97,7 +105,7 @@ Time and space complexity are measured in terms of:
 |Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
 
 
-## Uniform Cost Search
+### Uniform Cost Search
 
 * Takes into account of distances.
 * Maintains a list of the **minimum** distance before the goal is reached.
@@ -112,7 +120,7 @@ Time and space complexity are measured in terms of:
 |Optimal     |  **Yes**, it will always find the shortest-distance path.             |
 
 
-## Depth First Search
+### Depth First Search
 
 * It doesn't care about the optimal path - it traverses the tree to the deepest levels - this `m` could be infinite.
 * It it reaches a **dead end** or a node it has already visited - it will **mark** that path as invalid.
@@ -128,7 +136,7 @@ Time and space complexity are measured in terms of:
 
 
 
-## Depth First Search (limited)
+### Depth First Search (limited)
 
 * Expands nodes like Depth First Search but imposes a cutoff on the maximum depth of path - `k`.
 * How to pick a good limit?
@@ -142,7 +150,7 @@ Time and space complexity are measured in terms of:
 
 
 
-## Iterative Deepening Search
+### Iterative Deepening Search
 
 * Problem with Limited DFS: what if **solution** is deeper than `k`? - increase `k` iteratively.
 * Summary:
@@ -152,7 +160,7 @@ Time and space complexity are measured in terms of:
   * The idea is that you **will** repeat already expanded nodes e.g. the root node - assuming it's not the goal.
   * This incurs a little overhead but you eliminate the non-completeness. It also combines some of the benefits of BFS and DFS.
 
-# Informed searches
+## Informed searches
 
 * Admissible heuristic 
 
@@ -165,7 +173,7 @@ Time and space complexity are measured in terms of:
 |Optimal     | **Yes**, if step costs are identical                 |
 
 
-## Greedy Search
+### Greedy Search
 
 * Computes the path based **only** on the heuristic e.g. the straight line distance.
 * It is an informed search but is greedy!
@@ -179,7 +187,7 @@ Time and space complexity are measured in terms of:
 |Optimal     | **No**, greedy for a reason                            |
 
 
-## A* Search
+### A* Search
 
 * It is optimal if heuristic is admissible.
 * This falls back to UCS (Dijkstra's algorithm) if `h(n) = 0`.
@@ -197,7 +205,7 @@ Time and space complexity are measured in terms of:
 |Optimal     | Yes - assuming `h(n)` is admissible                                        |
 
 
-## Iterative Deepening A* Search
+### Iterative Deepening A* Search
 
 * A *low memory* variant of A* - nodes are still expanded with `f(n) = g(n) + h(n)`
 * This function will be limited to a certain **cut-off/threshold**
@@ -211,7 +219,7 @@ Time and space complexity are measured in terms of:
 |Space       | Exponential - keeps all nodes is memory                                    |
 |Optimal     | **Yes** - assuming `h(n)` is admissible                                    |
 
-## Alpha-Beta search
+### Alpha-Beta search
 
 * Is used for game playing e.g. determining the next best move for Minmax.
 * Note that this isn't a *replacement* for a search algorithm but rather an optimisation for an *existing* one.
