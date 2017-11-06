@@ -1,8 +1,8 @@
 # Contents
 
-* [Time complexity](https://github.com/burrt/debian/wiki/Sorting-&-searching#big-o)
-* [Sorts](https://github.com/burrt/debian/wiki/Sorting-%26-searching/#sorts)
-* [Searching](https://github.com/burrt/debian/wiki/Sorting-%26-searching/#searching)
+* [Time complexity](#big-o)
+* [Sorts](#sorts)
+* [Searching](#searching)
 
 ## Definitions
 
