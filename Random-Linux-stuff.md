@@ -1,3 +1,12 @@
+# Contents
+
+* [Routines](#initialisation-routines)
+* [Position Independent Code](#pic-position-independent-code)
+* [Global Offset Table](#got-global-offset-table)
+* [Static and shared libraries](#static-shared-dynamic-libraries)
+* [ABI](#abi---application-binary-interface)
+* [ELF](#elf)
+
 ### Asymmetric Multiprocessor Programming (AMP)
 
 * Where tasks are delegated to processors at design time.
@@ -12,7 +21,7 @@
 * Other memory bus alternatives are on-chip mesh networks - this has significant complexities of communication as well.
 * Shared memory access is serialised, you have cache coherency challenges as well.
 
-## Initialisation functions - .ctors, .dtors, .init/.init_array
+## Initialisation routines
 
 * Constructors - initialisation routines - functions to initialise data in the program when the program is started ie. before main()
     * called in reverse order
@@ -22,10 +31,10 @@
 * Sections .ctors and .dtors and usually set aside for these lists
 * On systems that support .init, parts of crtstuff.c are compiled into that section. The program is linked by the gcc driver by:
    `ld -o output_file crti.o crtegin.o ... -lgcc crtend.o crtn.o`
-* The *prologue* of a function `__init` appears in the .init section of crti.o
+* The *prologue* of a function `__init` appears in the `.init` section of `crti.o`
 * The *epilogue* `__fini` appears in crtn.o
-* The objects crtbegin.o and crtend.o are (for most targets) compiled from crtstuff.c.
-  They contain, among other things, code fragments within the .init and .fini sections that branch to routines in the `.text` section.
+* The objects `crtbegin.o` and `crtend.o` are (for most targets) compiled from `crtstuff.c.`
+  They contain, among other things, code fragments within the `.init` and `.fini` sections that branch to routines in the `.text` section.
   The linker will pull all parts of a section together, which results in a complete `__init` function that invokes the routines we need at startup.
 * If **no** `.init` section is available, gcc compiles any function called main, it inserts a procedure call to __main as the first executable code after the function prologue. The __main function is designed in libhcc2.c and runs the global constructors.
 * The last method *doesn't* use arbitrary sections nor the GNU linker. This is useful for dynamic linking and when using file formats the linker doesn't support eg. ECOFF.
@@ -51,12 +60,12 @@
     On HP-UX, we used .init/.init_array for static constructors, and they registered the corresponding static destructors on a special atexit list, rather than adding destructors to `.fini_array`, so that we could handle destructors on dlclose() events properly (subject to your interpretation of "properly" in that context)
 The order of execution differs between `.ctors` and `.init_array`
 
-* Backwarding order of .ctors section
+* Backwarding order of `.ctors` section
 
     Some programs may implicitly rely on the fact that global constructors in archives linked later are run before constructors in the object linked against those archives. That is, given
 `g++ foo.o -lbar`
-where bar is a static archive, not a shared library, then currently the global constructors in objects pulled in from libbar.c will be executed before the global constructors in foo.o. That was an intentional choice because it is more likely to be correct than the reverse. However, the C++ standard does not guarantee it, so any programs which relies on this ordering is technically invalid.
-Problem of backwarding order of .ctors
+where bar is a static archive, not a shared library, then currently the global constructors in objects pulled in from `libbar.c` will be executed before the global constructors in `foo.o`. That was an intentional choice because it is more likely to be correct than the reverse. However, the C++ standard does not guarantee it, so any programs which relies on this ordering is technically invalid.
+Problem of backwarding order of `.ctors`
 
 A lot of work was done in both GNU ld and gold to move constructors from `.ctors` to `.init_array`, all to improve startup latency for Firefox
 
@@ -78,7 +87,6 @@ Comment: Nevertheless the default linker script contains a .ctors output section
 One option you have is to configure gcc with `--disable-initfini-array`.
 
 
----
 
 ## PIC: Position Independent Code
 
@@ -103,6 +111,7 @@ Position independent functions accessing global data start by determining the **
 ## GOT: Global Offset Table
 
 To be populated.
+
 
 ## Static, shared, dynamic libraries
 
