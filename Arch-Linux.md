@@ -11,6 +11,27 @@
   * `/usr/share/gtk-2.0/gtkrc`
   * `/usr/share/gtk-3.0/settings.ini`
 
+#### GTK+ 2
+```
+# ~/.gtkrc-2.0
+
+gtk-icon-theme-name = "Adwaita"
+gtk-theme-name = "Adwaita"
+gtk-font-name = "DejaVu Sans 11"
+```
+
+#### GTK+ 3
+
+```
+
+# $XDG_CONFIG_HOME/gtk-3.0/settings.ini
+
+[Settings]
+gtk-icon-theme-name = Adwaita
+gtk-theme-name = Adwaita
+gtk-font-name = DejaVu Sans 11
+```
+
 #### Look out for
 
 * So it took me a while why Chromium didn't default to `DejaVu Sans` despite what I had set:
