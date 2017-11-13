@@ -6,7 +6,7 @@
 
 ### GTK
 
-* If you're using GTK themes for Chromium/Firefox for example, they have their own default fonts.
+* If you're using GTK themes for Chromium/Firefox for example, they have their **own default fonts** - you need to change below!.
 * You may have versions `2.0` and `3.0` installed, edit files:
   * `/usr/share/gtk-2.0/gtkrc`
   * `/usr/share/gtk-3.0/settings.ini`
