@@ -2,8 +2,8 @@
 
 #### Links
 
-[A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/java/)
-[Java 8 tutorial](https://docs.oracle.com/javase/tutorial/java)
+* [A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/java/)
+* [Java 8 tutorial](https://docs.oracle.com/javase/tutorial/java)
 
 #### Sections
 
@@ -35,6 +35,15 @@ They belong to the **class** instead of a specific instance.
 It means that only **one** instance of a static field exists even if you create a million instances of the class or you don't create any. It will be **shared by all instances.**
 
 Since `static` methods also do **not** belong to a specific instance, they can't refer to instance members (how would you know which instance Hello class you want to refer to?). static members can only refer to static members. Instance members can, of course access static members.
+
+
+|Modifier      |Class|Package|Subclass|World|
+|--------------|-----|-------|--------|-----|
+|`public`      |Y    |Y      |Y       |Y    |
+|`protected`   |Y    |Y      |Y       |N    |
+|`no modifier` |Y    |Y      |N       |N    |
+|`private`     |Y    |N      |N       |N    |
+
 
 ### Methods
 
