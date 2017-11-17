@@ -1,6 +1,11 @@
 # Contents
 
-[Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/java/)
+#### Links
+
+[A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/java/)
+[Java 8 tutorial](https://docs.oracle.com/javase/tutorial/java)
+
+#### Sections
 
 * [Static methods](#methods)
 * [UML](#uml)
@@ -104,6 +109,7 @@ Instance:
 
 * If two methods have the same name but different arguments, they can be **overridden**.
 * You can also do this with `constructors`.
+* It is used so for different number of args and types, you don't have to add a new method - use sparingly as it decreases readability.
 
 ```java
 public class TestMethodOverloading {
@@ -142,7 +148,15 @@ public class TestMethodOverloading {
 
 **`isinstanceof`**
 
-Returns `true` if an object is an instance of a particular class.
+* Returns `true` if an object is an instance of a particular class.
+
+### Reference passing
+
+[Java docs about passing by value](https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html)
+
+* For **primitive** types, Java passes by **value** - so once the method returns, the argument that was passed doesn't retain the modified value.
+* For **reference** types, Java also passes by **value** - this means the value the object references **can change** but **not where it's pointing to!**
+  * i.e. you can't change where the reference (or pointer) points to e.g. `ref = new Object();`
 
 
 ## OO Designs
@@ -389,7 +403,7 @@ System.out.println(c2 instanceof Cylinder);  // true
 
 ### Abstract classes & Interfaces
 
-#### `abstract`
+**`abstract`**
 
 
 
