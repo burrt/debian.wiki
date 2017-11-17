@@ -1,30 +1,39 @@
-# Encapsulation
+# Contents
 
-## Members
+[Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/java/)
 
-**`public`**
+* [Static methods](#methods)
+* [UML](#uml)
+* [Overloading](#overloading)
+* [Misc](#misc)
+* [OO Designs](#oo-designs)
+  * [Composition](#composition)
+  * [Inheritance](#inheritance)
+  * [Polymorphism](#polymorphism)
 
-  The class/variable/method is accessible and available to all the other objects in the system.
+## Encapsulation
 
-**`private`**
+### Members
 
-  The class/variable/method is accessible and available within this class only.
+* **`public`**
 
-  Member variables of a class are typically hidden from the outside word (i.e., the other classes), with `private` access control modifier. Access to the member variables are provided via `public` assessor methods, eg. `getRadius()
+The class/variable/method is accessible and available to all the other objects in the system.
 
-**`static`**
+* **`private`**
 
-`static` members belong to the **class** instead of a specific instance.
+The class/variable/method is accessible and available within **this class only**.
+
+* **`static`**
+
+They belong to the **class** instead of a specific instance.
 
 It means that only **one** instance of a static field exists even if you create a million instances of the class or you don't create any. It will be **shared by all instances.**
 
 Since `static` methods also do **not** belong to a specific instance, they can't refer to instance members (how would you know which instance Hello class you want to refer to?). static members can only refer to static members. Instance members can, of course access static members.
 
-## Method
+### Methods
 
-* `public` and `private` methods are straight forward.
-
-**static**
+**`static`**
 
 Is a bit more interesting. 
 * A `static` method belongs to the class rather than object of a class.
@@ -63,7 +72,7 @@ public static void main(String args[]){
 ```
 
 
-# UML
+## UML
 
 ```
 +: public
@@ -91,10 +100,10 @@ Instance:
 
 ```
 
-# Overloading
+## Overloading
 
-* If two methods have the same name but different arguments, they can be 'overridden'
-* You can also do this with `constructors`
+* If two methods have the same name but different arguments, they can be **overridden**.
+* You can also do this with `constructors`.
 
 ```java
 public class TestMethodOverloading {
@@ -116,29 +125,34 @@ public class TestMethodOverloading {
 }
 ```
 
-# Other Types
+## Misc
 
-### this
+**`this`**
 
 * `this.varName` refers to `varName` of this instance; `this.methodName()` invokes `methodName()` of this instance.
 * In a **constructor**, we can use `this()` to call **another** constructor of this class.
 * Inside a **method**, we can use the statement "return this" to return **this** instance to the caller.
 
-### final
+**`final`**
 
-* A final primitive variable cannot be re-assigned a new value.
-* A final instance cannot be re-assigned a new object.
-* A final class cannot be sub-classed (or extended).
-* A final method cannot be overridden.
+* A `final` **primitive** variable cannot be re-assigned a new value.
+* A `final` **instance** cannot be re-assigned a new object.
+* A `final` **class** cannot be sub-classed (or extended).
+* A `final` **method** cannot be overridden.
 
-# OO Designs
+**`isinstanceof`**
 
-* Composition
-* Inheritance
-* Polymorphism
-* Abstract
+Returns `true` if an object is an instance of a particular class.
 
-## Composition
+
+## OO Designs
+
+* [Composition](#composition)
+* [Inheritance](#inheritance)
+* [Polymorphism](#polymorphism)
+* [Abstract](#abstract)
+
+### Composition
 
 Pretty standard, you're using existing objects inside the `Class`.
 With composition (aka aggregation), you define a new class, which is composed of existing classes.
@@ -159,7 +173,7 @@ public class Book {
 +-------+       +-------+
 ```
 
-## Inheritance
+### Inheritance
 
 * In OOP, we often organize classes in hierarchy to avoid duplication and reduce redundancy. 
 * The classes in the **lower hierarchy inherit** all the variables (`static` attributes) and methods (dynamic behaviors) from the higher hierarchies. 
@@ -211,7 +225,7 @@ public class Cylinder extends Circle {
    ...
 ```
 
-### Method overriding and hiding
+#### Method overriding and hiding
 
 * Using the `@Override` annotation, this is actually optional. But it is explicit and prevents mistypes.
 
@@ -230,7 +244,7 @@ public class Cylinder extends Circle {
 }
 ```
 
-### super
+#### super
 
 * `super` refers to the superclass, which could be the immediate **parent** or its **ancestor**.
 * It allows the subclass to access superclass' methods and variables within the subclass' definition. 
@@ -241,7 +255,7 @@ For example:
 * If the subclass overrides a method inherited from its superclass, says `getArea()`, you can use `super.getArea()` to invoke the **superclass' version** within the subclass definition. 
 * Similarly, if your subclass **hides** one of the superclass' variable, you can use `super.varName` to refer to the hidden variable within the subclass definition.
 
-### Constructors
+#### Constructors
 
   Recall that the subclass inherits **all** the variables and methods from its superclasses. Nonetheless, the subclass **does not inherit the constructors** of its superclasses. Each class in Java defines its own constructors.
 
@@ -250,7 +264,7 @@ For example:
   If it is **not** used in the constructor, Java compiler automatically insert a `super()` statement to invoke the no-arg constructor of its immediate superclass. This follows the fact that the *parent must be born before the child* can be born. You need to properly construct the superclasses before you can construct the subclass.
 
 
-### Default no-arg constructors
+#### Default no-arg constructors
 
 If **no** constructor is defined in a class, Java compiler automatically create a no-argument (no-arg) constructor, that simply issues a `super()` call, as follows:
 
@@ -267,9 +281,9 @@ public ClassName ()
   If the immediate superclass does not have the default constructor (it defines some constructors but does not define a no-arg constructor), you will get a compilation error in doing a super() call. Note that Java compiler inserts a super() as the first statement in a constructor if there is no super(args).
 
 
-## Polymorphism
+### Polymorphism
 
-### Substitution
+#### Substitution
 
   A subclass possesses all the attributes and operations of its superclass (because a subclass inherited all attributes and operations from its superclass). 
 
@@ -297,7 +311,7 @@ c1.getRadius();
 c1.getVolume();  // compilation error
 ```
 
-** Notes**:
+**Notes**:
 
 * The error is because `c1` is a **reference** to the Circle class, which does **not** know about methods defined in the subclass Cylinder.
 * `c1` is a reference to the Circle class, but holds an **object of its subclass Cylinder**. 
@@ -315,7 +329,7 @@ c1.getArea();   // Run the overridden version!
 * Once substituted, we can invoke methods defined in the superclass; we **cannot** invoke methods defined in the subclass.
 * However, if the **subclass overrides** inherited methods from the superclass, the subclass **(overridden) versions** will be invoked.
 
-### Up-casting and down-casting
+#### Up-casting and down-casting
 
 * Substituting a subclass instance for its superclass is called "upcasting". 
 * This is because, in a UML class diagram, subclass is often drawn below its superclass. 
@@ -345,9 +359,7 @@ c1 = (Circle)p1;  // runtime error: java.lang.ClassCastException: Point cannot b
 * A subclass object can be substituted for its superclass, but the **reverse is not true**.
 * Pretty confusing - easy to get wrong.
 
-### isinstanceof 
 
-Returns `true` if an object is an instance of a particular class.
 
 ```java
 anObject instanceof aClass
@@ -368,16 +380,16 @@ System.out.println(c2 instanceof Circle);    // true
 System.out.println(c2 instanceof Cylinder);  // true
 ```
 
-### Polymorphism summary
+#### Polymorphism summary
 
 * A subclass instance processes all the attributes operations of its superclass. When a superclass instance is expected, it can be substituted by a subclass instance. In other words, a reference to a class may hold an instance of that class or an instance of one of its subclasses - it is called **substitutability**.
 * If a subclass instance is assign to a superclass reference, you can invoke the methods defined in the superclass only. You **cannot** invoke methods defined in the subclass.
 * However, the substituted instance retains its own identity in terms of overridden methods and hiding variables. If the subclass overrides methods in the superclass, the subclass's version will be executed, **instead** of the superclass's version.
 
 
-## Abstract classes & Interfaces
+### Abstract classes & Interfaces
 
-### abstract
+#### `abstract`
 
 
 
