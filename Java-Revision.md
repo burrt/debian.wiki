@@ -32,9 +32,7 @@ The class/variable/method is accessible and available within **this class only**
 
 They belong to the **class** instead of a specific instance.
 
-It means that only **one** instance of a static field exists even if you create a million instances of the class or you don't create any. It will be **shared by all instances.**
-
-Since `static` methods also do **not** belong to a specific instance, they can't refer to instance members (how would you know which instance Hello class you want to refer to?). static members can only refer to static members. Instance members can, of course access static members.
+It means that only **one** instance of a `static` field exists and it will be **shared by all instances** - like a global variable.
 
 
 |Modifier      |Class|Package|Subclass|World|
@@ -44,6 +42,9 @@ Since `static` methods also do **not** belong to a specific instance, they can't
 |`no modifier` |Y    |Y      |N       |N    |
 |`private`     |Y    |N      |N       |N    |
 
+**`final static`**
+
+* Useful for constants that are shared for all classes.
 
 ### Methods
 
@@ -54,37 +55,42 @@ Is a bit more interesting.
 * A `static` method can be invoked without the need for creating an instance of a class.
 * A `static` method can access static data member and **can change** the value of it.
 
+#### Restrictions
+
+* **Instance methods** can access **instance** variables and **instance** methods directly.
+* **Instance methods** can access **class** variables and **class** methods directly.
+* **Class methods** can access **class** variables and **class** methods directly.
+* **Class methods** **cannot** access **instance variables or instance methods** directly—they must use an object reference. 
+  * Also, class methods **cannot** use the `this` keyword as there is **no** instance for `this` to refer to.
+
 You can also have a **static block**:
 
-* Is used to initialize the static data member.
+* Is used to initialize the `static` data member - but not instance variables!.
 * It is executed before main method at the time of classloading.
-
-
-An example:
 
 ```java
 class Example {
+    public static String staticString;
 
-private String name;
-
-static 
-{
-    this.name = "Static block example - intialised before main!";
-}
-
-public static void main(String args[]){  
-    Student9.change();  
-  
-    Student9 s1 = new Student9 (111,"Karan");  
-    Student9 s2 = new Student9 (222,"Aryan");  
-  
-    s1.display();  
-    s2.display();  
-}  
-//Output:111 Karan BBDIT
-//       222 Aryan BBDIT
+    static {
+        staticString = "Static block example - intialised before main!";
+    }
+}       
 ```
 
+#### Initialiser blocks
+
+* Similarly to `static` blocks, you can have initialiser blocks for **instance** variables.
+
+```java
+public Something {
+     private String privateInstanceString;
+     
+     {
+         this.privateInstanceString = "Hello world!";
+     }
+}
+```
 
 ## UML
 
@@ -132,9 +138,9 @@ public class TestMethodOverloading {
    }
 
    public static void main(String[] args) {
-      System.out.println(average(1, 2));     // Use A
-      System.out.println(average(1.0, 2.0)); // Use B
-      System.out.println(average(1.0, 2));   // Use B - int 2 implicitly casted to double 2.0
+      System.out.println(average(1, 2));     // vA
+      System.out.println(average(1.0, 2.0)); // vB
+      System.out.println(average(1.0, 2));   // vB - int(2) implicitly casted to double(2.0)
       // average(1, 2, 3, 4);                // Compilation Error - No matching method
    }
 }
