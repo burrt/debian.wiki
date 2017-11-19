@@ -170,6 +170,7 @@ public class TestMethodOverloading {
 **`isinstanceof`**
 
 * Returns `true` if an object is an instance of a particular class.
+* See also [Down-casting](#down-casting).
 
 ### Reference passing
 
@@ -392,20 +393,20 @@ c1.toString();  // Run the overridden version!
 c1.getArea();   // Run the overridden version!
 ```
 
-**Summary**:
+#### Summary
 
 * A subclass instance can be assigned (substituted) to a superclass' reference.
 * Once substituted, we can invoke methods defined in the superclass; we **cannot** invoke methods defined in the subclass.
 * However, if the **subclass overrides** inherited methods from the superclass, the subclass **(overridden) versions** will be invoked.
 
-#### Up-casting and down-casting
+#### Up-casting
 
 * Substituting a subclass instance for its superclass is called "upcasting". 
 * This is because, in a UML class diagram, subclass is often drawn below its superclass. 
 * Upcasting is always safe because a subclass instance possesses all the properties of its superclass and can do whatever its superclass can do. 
 * The compiler checks for valid upcasting and issues error "incompatible types" otherwise. If RHS is a subclass of LHS.
 
-**Downcasting**:
+#### Down-casting
 
 * You can revert a substituted instance back to a subclass reference. This is called "downcasting". 
 
@@ -430,7 +431,6 @@ c1 = (Circle)p1;
 * Downcasting is not always safe, and throws a runtime `ClassCastException` if the instance to be downcasted **does not** belong to the correct subclass. 
 * A subclass object can be substituted for its superclass, but the **reverse is not true**.
 * Pretty confusing - easy to get wrong.
-
 
 
 ```java
