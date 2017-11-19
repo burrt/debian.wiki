@@ -11,6 +11,7 @@
 * [UML](#uml)
 * [Overloading](#overloading)
 * [Misc](#misc)
+* [Classes](#classes)
 * [OO Designs](#oo-designs)
   * [Composition](#composition)
   * [Inheritance](#inheritance)
@@ -128,6 +129,7 @@ Instance:
 
 ```java
 public class TestMethodOverloading {
+
    public static int average(int n1, int n2) {          // version A
       System.out.println("Run version A");
       return (n1+n2)/2;
@@ -140,8 +142,12 @@ public class TestMethodOverloading {
    public static void main(String[] args) {
       System.out.println(average(1, 2));     // vA
       System.out.println(average(1.0, 2.0)); // vB
-      System.out.println(average(1.0, 2));   // vB - int(2) implicitly casted to double(2.0)
-      // average(1, 2, 3, 4);                // Compilation Error - No matching method
+
+      // vB - int(2) implicitly casted to double(2.0)
+      System.out.println(average(1.0, 2));   
+
+      // Compilation Error - No matching method
+      // average(1, 2, 3, 4);                
    }
 }
 ```
@@ -172,6 +178,45 @@ public class TestMethodOverloading {
 * For **primitive** types, Java passes by **value** - so once the method returns, the argument that was passed doesn't retain the modified value.
 * For **reference** types, Java also passes by **value** - this means the value the object references **can change** but **not where it's pointing to!**
   * i.e. you can't change where the reference (or pointer) points to e.g. `ref = new Object();`
+
+## Classes
+
+There's a lot to cover but some funky things:
+* Nested and local classes
+* Anonymous classes
+
+
+#### Anonymous class
+
+* An anonymous class has access to the members of its **enclosing** class.
+* An anonymous class cannot access local variables in its enclosing scope that are **not** declared as `final` or effectively final.
+* Like a nested class, a declaration of a type (such as a variable) in an anonymous class **shadows** any other declarations in the enclosing scope that have the same name.
+* Anonymous classes also have the same restrictions as local classes with respect to their members:
+* You **cannot** declare `static` initializers or member interfaces in an anonymous class.
+* An anonymous **class** can have `static` members provided that they are **constant** variables.
+
+Note that you can declare the following in anonymous classes:
+* Fields
+* Extra methods (even if they do not implement any methods of the supertype)
+* Instance initializers
+* Local classes
+
+
+```java
+public class Hello {
+    
+    public static void main(String[] args) {
+
+        World helloWorld = new World() {
+            // You can define local members here but no constructors!
+            public void printStuff() {
+                System.out.println("Hello world!");
+            }
+        }
+    }
+
+}
+```
 
 
 ## OO Designs
@@ -299,7 +344,7 @@ If **no** constructor is defined in a class, Java compiler automatically create 
 
 ```java
 // If no constructor is defined in a class, compiler inserts this no-arg constructor 
-public ClassName () 
+public ClassName() 
 {  
    super();   // call the superclass' no-arg constructor
 }
@@ -321,20 +366,14 @@ public ClassName ()
 An example:
 
 ```java
-Via substitutability, we can create Cylinder, and assign it to a Circle (its superclass):
-
-// Substitute a subclass instance to a superclass reference - NOTE Circle reference!
-// Compiler checks to ensure that R-value is a subclass of L-value. Known as up-casting
+// Substitute a subclass instance to a superclass reference
+// Compiler checks to ensure that R-value is a subclass of L-value. 
+// Known as up-casting (Circle = superclass)
 Circle c1 = new Cylinder(1.1, 2.2);
 
 // You can invoke all the methods defined in the Circle class for the reference c1
-// (which is actually holding a Cylinder object), e.g.
-
 // Invoke superclass Circle's methods
 c1.getRadius();
-
-// This is because a subclass instance possesses all the properties of its superclass.
-// However, you CANNOT invoke methods defined in the Cylinder class for the reference c1, e.g.
 
 // CANNOT invoke method in Cylinder as it is a Circle reference!
 c1.getVolume();  // compilation error
@@ -348,6 +387,7 @@ c1.getVolume();  // compilation error
 * `c1.getArea()` or `c1.toString()` invokes the **overridden** version defined in the subclass Cylinder, instead of the version defined in Circle. **This is because c1 is in fact holding a Cylinder object internally.**
 
 ```java
+// But c1 runs the Cylinder overriden methods
 c1.toString();  // Run the overridden version!
 c1.getArea();   // Run the overridden version!
 ```
@@ -379,8 +419,11 @@ Cylinder cy1 = (Cylinder) c1;        // downcast needs the casting operator
 Circle c1 = new Circle(5);
 Point p1 = new Point();
  
-c1 = p1;          // compilation error: incompatible types (Point is not a subclass of Circle)
-c1 = (Circle)p1;  // runtime error: java.lang.ClassCastException: Point cannot be casted to Circle
+// compilation error: incompatible types (Point is not a subclass of Circle)
+c1 = p1;
+
+// runtime error: java.lang.ClassCastException: Point cannot be casted to Circle
+c1 = (Circle)p1;
 ```
 
 * Downcasting requires explicit type casting operator in the form of prefix operator (new-type). 
