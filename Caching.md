@@ -1,8 +1,8 @@
 ### There are three main types of caching:
 
-1. Direct Mapped
-2. Fully Associative
-3. N-way Set Associative
+1. [Direct Mapped](#direct-mapped)
+2. [Fully Associative](#fully-associative)
+3. N-way Set Associative(#n-way-set-associative-cache)
 
 ### Basics of indexing, tag etc.
 
@@ -12,9 +12,8 @@
     * Spatial = similar addresses, temporal = same block (time)
 * Structure of cache depends on the type of cache, block size etc.
 
----
 
-# Direct Mapped
+## Direct Mapped
 
 For a 2^**N** byte cache and 32 bit memory byte address and 2^**M** byte block size
 * (32 - N) bits = cache tag (MSB)
@@ -66,7 +65,7 @@ Memory Address:
 ```
 
 
-# Fully Associative
+## Fully Associative
 
 * All cache locations can hold any data from any memory address
 * +Removes conflicts
@@ -91,7 +90,7 @@ Memory Address:
 ...
 ```
 
-# N-way Set Associative Cache
+## N-way Set Associative Cache
 
 Compared with direct mapped:
 * N comparators vs 1
