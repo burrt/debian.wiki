@@ -1,10 +1,14 @@
-**To be updated for Python 3!!**
+**Python 3 revision in progress!**
 
 # Links:
 
 * https://developers.google.com/edu/python/
-* https://docs.python.org/2/
+* https://docs.python.org/3.6/
 * https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do
+
+# Contents
+
+* [Threading](#threading)
 
 ### Quick style guide
 
@@ -30,8 +34,11 @@ One of the use of this functionality to write various kind of unit tests within 
 ```python
 # a if condition else b
 x = 100 if True else 0
-
 ```
+##### View objects
+
+They provide a dynamic view on the dictionary’s entries, which means that when the dictionary changes, the view reflects these changes.
+
 
 ### LEGB-rule
 
@@ -45,72 +52,18 @@ where the arrows should denote the direction of the namespace-hierarchy search o
 
 ### Threading
 
-There are a few ways to do threading that I've tried:
-1. Use `import threading`
-2. Use `from multiprocessing.pool import ThreadPool`
-
-Yielding threads:
-* `time.sleep(0)` is sufficient to yield control
-  * It doesn't need to be a positive number. 
+Python 3.6 now provides some awesome simplification for threading. See [concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html).
 
 ```python
-def foo():
-  print "foo"
+import concurrent.futures
 
-if __name__ == '__main__':
-  import threading
+# We can use a with statement to ensure threads are cleaned up promptly
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+    execute.map(func, iterable)
 
-  # We can create a thread list
-  threadList = []
+    r = executor.submit(func, *args)
+    print(r.result()) # also can use as_completed()
 
-  # You can pass arguments as well with args=(a1, a2)
-  # Daemon is interesting, useful for keeping TCP connections alive for example
-  t = threading.Thread(target=foo)
-  t.daemon = True
-  t.start()
-
-  # We can then poll if all threads are done
-  for thread in threadList:
-    if thread.isAlive() == False:
-      threadList.remove(thread)
-
-  # Alternatively - wait until thread has finished
-  t.join()
-```
-
-Using `ThreadPool`:
-
-* You can use the `map` function to give each thread an object to process e.g. list object
-  * This is a way to add additional function parameters with `from functools import partial`
-* You can also use a `Queue` which is thread-safe and implements all locking semantics.
-
-```python
-def foo(input):
-  print input
-
-if __name__ == '__main__':
-  from multiprocessing.pool import ThreadPool
-
-  # We can set the number of worker threads - defaults to number of cores
-  # It also automatically adds jobs for idle workers
-  pool = ThreadPool(4)
-
-  # Example to thread a function with multiple arguments
-  # manyArgFunc = partial(someFunction, func_param1)
-  # pool.map(manyArgFunc, func_param2)
-
-  # Map function automatically stores the output of foo() into an array 
-  input = ['1', '2', '3']
-  results = []
-  try:
-    results = pool.map(foo, input)
-  except Exception as e:
-    print e
-
-  # Close the pool - can't add any more jobs
-  # Wait for the jobs to complete before exiting
-  pool.close()
-  pool.join()
 ```
 
 ### For loops
@@ -148,25 +101,22 @@ def lessThanFive(x):
 filteredList = filter(lessThanFive, numberList)
 ```
 
-### Dictionaries etc.
+### Dictionaries
 
-* `dict.items()`
-* `dict.keys()`
-* `dict.values()` 
+Thank god PYthon 3.6 reduced the number of functions for iterating over a dictionary!
 
-Return a **copy** of the dictionary's list of `(k, v)` pair, keys and values.
+```python
+dict.items()` 
+dict.keys()`
+dict.values()` 
 
-* `dict.iteritems()` 
-* `dict.iterkeys()`
-* `dict.itervalues()` 
+Return an **view** over the dictionary’s `(k, v)` pair, keys and values.
+Remember these are dynamic views of the dictionary itself!
 
-Return an **iterator** over the dictionary’s `(k, v)` pair, keys and values.
-
-* `dict.viewitems()`
-* `dict.viewkeys()`
-* `dict.viewvalues()` 
-
-Return the view objects, which can reflect the dictionary's changes. (i.e. if you `del` an item or add a `(k,v)` pair in the dictionary, the view object can automatically change at the same time.)
+Other:
+dict.pop(key)
+dict.clear()
+```
 
 
 ### filter, map, reduce
