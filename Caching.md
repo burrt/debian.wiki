@@ -2,7 +2,7 @@
 
 1. [Direct Mapped](#direct-mapped)
 2. [Fully Associative](#fully-associative)
-3. N-way Set Associative(#n-way-set-associative-cache)
+3. [N-way Set Associative](#n-way-set-associative-cache)
 
 ### Basics of indexing, tag etc.
 
