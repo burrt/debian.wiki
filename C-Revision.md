@@ -1,3 +1,6 @@
+# Contents
+
+* [Operator precedence](#operator-precedence)
 
 ## Basics
 
@@ -21,7 +24,7 @@ strncpy(p3, p2, sizeof(p1)-1); // strncpy doesn't auto NULL terminate
 * `%-10s`: prints the string, but prints at least 10 characters. If the string is smaller “whitespace” is added at the end.
 
 
-## Static variables
+### Static
 
 - A `static` variable **inside** a function keeps its value between invocations.
 - A `static` **global** variable or a function is "seen" only in the file it's declared in
@@ -72,3 +75,57 @@ int i = 10;
 int j = ++i;  // j == 11
 int k = i++;  // k == 11
 ```
+
+## Operator precedence
+
+|Precedence | Operator        |Description                           | Associativity|
+|-----------|-----------------|--------------------------------------|--------------|
+|2          |`a++   a--`      |Suffix/postfix increment and decrement| Left-Right
+|           |`type() type{}`  |Functional cast                       |
+|           |`a()`            |Function call                         |
+|           |`a[]`            |Subscript                             |
+|           |`.     ->`       |Member access                         |
+|3	    |`++a   --a`      |Prefix increment and decrement        | Right-to-left
+|           |`+a   -a`        |Unary plus and minus                  |  
+|           |`!   ~`          |Logical NOT and bitwise NOT           |
+|           |`(type)`         |C-style cast                          |
+|           |`*a`             |Indirection (dereference)             |
+|           |`&a`             |Address-of                            |
+|           |`sizeof`         |Size-of<sup>**1**</sup>               |
+|           |`new   new[]`    |Dynamic memory allocation             |
+|           |`delete delete[]`|Dynamic memory deallocation           |
+|4          |`.*   ->* `      |Pointer-to-member                     |Left-to-right
+|5          |`a*b   a/b   a%b`|Multiplication, division, and remainder|
+|6          |`a+b   a-b`      |Addition and subtraction              |
+|7          |`<<   >>`        |Bitwise left shift and right shift    |
+|8          |`<   <=`         |For relational operators `<` and `≤` respectively|
+|           |`>   >=`         |For relational operators `>` and `≥` respectively|
+|9          |`==   !=`        |For relational operators `=` and `≠` respectively|
+|10         |`a&b`            |Bitwise AND                           |
+|11         |`^`              |Bitwise XOR (exclusive or)            |
+|12         |`\|`             |Bitwise OR (inclusive or)             |
+|13         |`&&`             |Logical AND                           |
+|14         |`\|\|`           |Logical OR                            |
+|15         |`a ? b : c`      |Ternary conditional<sup>**2**</sup>   |Right-to-left
+|           |`throw`          |throw operator                        |
+|           |`=`              |Direct assignment (provided by default for C++ classes)  |
+|           |`+=   -=`        |Compound assignment by sum and difference                |
+|           |`*=   /=   %=`   |Compound assignment by product, quotient, and remainder  |
+|           |`<<=   >>=`      |Compound assignment by bitwise left shift and right shift|
+|           |`&=   ^=   \|=`  |Compound assignment by bitwise AND, XOR, and OR          |
+|16         |`,`              |Comma                                  |Left-to-right
+
+* **<sup>1</sup>**: The operand of `sizeof` can't be a C-style type cast: the expression `sizeof (int) * p` is unambiguously interpreted as `(sizeof(int)) * p`, but **not** `sizeof((int)*p)`.
+* **<sup>2</sup>**: The expression in the middle of the conditional operator (between ? and :) is parsed as if **parenthesized**: its precedence relative to `?:` is **ignored**.
+
+#### Associativity
+
+Operators that have the same precedence are bound to their arguments in the direction of their associativity.
+
+For example the expressions:
+* `a = b = c` is parsed as `a = (b = c)` and **not** as `(a = b) = c` because of *right-to-left* associativity of assignment. 
+* `a + b - c` is parsed as `(a + b) - c` and **not** as `a + (b - c)` because of *left-to-right* associativity of addition and subtraction.
+
+Associativity specification is redundant for unary operators and is only shown for completeness: unary prefix operators always associate right-to-left `(delete ++*p is delete(++(*p)))` and unary postfix operators always associate left-to-right `(a[1][2]++ is ((a[1])[2])++)`. 
+
+Note that the associativity is meaningful for member access operators, even though they are grouped with unary postfix operators: `a.b++` is parsed `(a.b)++` and **not** `a.(b++)`.
