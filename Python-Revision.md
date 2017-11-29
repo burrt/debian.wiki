@@ -8,9 +8,17 @@
 
 # Contents
 
+* [Basics](#basics)
+    * [Loops](#for-loops)
+    * [Lists, generators etc.](#lists-generators-and-other-interesting-built-ins)
+         * [map, filter, reduce](#map-filter-reduce)
+    * [Dictionaries](#dictionaries)
+    * [Time](#time)
 * [Threading](#threading)
+* [Regex](#regex)
+* [Operator precedence](#operator-precedence)
 
-### Quick style guide
+## Quick style guide
 
 ```python
 # 79 column rule
@@ -20,7 +28,7 @@
 # local_var_name
 ```
 
-### Basics
+## Basics
 
 ```python
   print __name__
@@ -29,13 +37,20 @@
 ```
 One of the use of this functionality to write various kind of unit tests within the same module. For example, you can just import many different modules you have written and call specific functions.
 
-#### Misc.
+```python
+# lists
+l = [1, 2] + [2, 3]  # l += list(range(10))
+l[-1]                # last element
+
+```
+
+### Misc.
 
 ```python
 # a if condition else b
 x = 100 if True else 0
 ```
-##### View objects
+### View objects
 
 They provide a dynamic view on the dictionary’s entries, which means that when the dictionary changes, the view reflects these changes.
 
@@ -50,21 +65,6 @@ where the arrows should denote the direction of the namespace-hierarchy search o
 2. **Enclosed** can be its enclosing function, e.g., if a function is wrapped inside another function.
 3. **Global** refers to the uppermost level of the executing script itself
 
-### Threading
-
-Python 3.6 now provides some awesome simplification for threading. See [concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html).
-
-```python
-import concurrent.futures
-
-# We can use a with statement to ensure threads are cleaned up promptly
-with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-    execute.map(func, iterable)
-
-    r = executor.submit(func, *args)
-    print(r.result()) # also can use as_completed()
-
-```
 
 ### For loops
 
@@ -101,25 +101,7 @@ def lessThanFive(x):
 filteredList = filter(lessThanFive, numberList)
 ```
 
-### Dictionaries
-
-Thank god PYthon 3.6 reduced the number of functions for iterating over a dictionary!
-
-```python
-dict.items()` 
-dict.keys()`
-dict.values()` 
-
-Return an **view** over the dictionary’s `(k, v)` pair, keys and values.
-Remember these are dynamic views of the dictionary itself!
-
-Other:
-dict.pop(key)
-dict.clear()
-```
-
-
-### filter, map, reduce
+#### map, filter, reduce
 
 ```python
 # filter(function, sequence)
@@ -152,6 +134,24 @@ def total(x, y):
 reduce(total, range(1, 11))
 ```
 
+### Dictionaries
+
+Thank god PYthon 3.6 reduced the number of functions for iterating over a dictionary!
+
+```python
+dict.items()` 
+dict.keys()`
+dict.values()` 
+
+Return an **view** over the dictionary’s `(k, v)` pair, keys and values.
+Remember these are dynamic views of the dictionary itself!
+
+Other:
+dict.pop(key)
+dict.clear()
+```
+
+
 ### Time
 
 ```python
@@ -169,51 +169,9 @@ currTime.minute
 # Adding minutes/seconds to a timestamp
 randSec = randint(0, 9)
 randOne = randint(0, 1)
-newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds =randSec)
+newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds=randSec)
 
 ```
-
-### CSV Reader
-
-```python
-import csv
-
-def reader():
-  with open('eggs.csv', 'rb') as csvfile:
-    spamreader = csv.reader(csvfile, delimiter=',', quotechar='|')
-    for row in spamreader:
-      print ', '.join(row)
-
-# Spam, Spam, Spam, Spam, Spam, Baked Beans
-# Spam, Lovely Spam, Wonderful Spam
-
-def writer():
-  with open('eggs.csv', 'wb') as csvfile:
-    spamwriter = csv.writer(csvfile, delimiter=',',
-                            quotechar='|', quoting=csv.QUOTE_MINIMAL)
-    spamwriter.writerow(['Spam'] * 5 + ['Baked Beans'])
-    spamwriter.writerow(['Spam', 'Lovely Spam', 'Wonderful Spam'])
-```
-
-
-### Strings
-
-* Aren't mutatble
-
-#### Unicode strings
-
-* To be populated..
-
-## Lists
-
-* Mutable, sliced, indexed and concatenated.
-
-```python
-l = [0, 1] + [2, 3]
-# last element
-l = l[:-1] 
-```
-
 
 ### Bit manipulation
 
@@ -224,7 +182,126 @@ l = l[:-1]
   0xa
 ```
 
-### Operator Precedence
+
+
+## Threading
+
+Python 3.6 now provides some awesome simplification for threading. See [concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html).
+
+```python
+import concurrent.futures
+
+# We can use a with statement to ensure threads are cleaned up promptly
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+    execute.map(func, iterable)
+
+    r = executor.submit(func, *args)
+    print(r.result()) # also can use as_completed()
+
+```
+
+
+
+
+## Regex
+
+### Basics
+
+|   Symbol   | Meaning                                                                        |
+|------------|--------------------------------------------------------------------------------|
+|`a, X, 9`   |Ordinary characters just match themselves exactly. The meta-characters which do not match themselves because they have special meanings are: `. ^ $ * + ? { [ ] \ | ( )`                           |
+|`.`         |A period matches **any single character except** newline '\n'                   |
+|`\w`        |Matches a "word" character: a letter or digit or underbar `[a-zA-Z0-9_]`. Note that although "word" is the mnemonic for this, it only matches a single word char, not a whole word.                  |
+|`\W`        |Matches any non-word character.                                                 |
+|`\b`        |Boundary between word and non-word                                              |
+|`\s`        |Matches a **single** whitespace character - space, newline, return, tab, form `[ \n\r\t\f]`. |
+|`\S`        |Matches any **non-whitespace** character.                                       |
+|`\t, \n, \r`|Tab, newline, return.                                                           |
+|`\d`        |Decimal digit `[0-9]` (some older regex utilities do not support but `\d`, but they all support `\w` and `\s`).|
+|`^, $`      |Match the start or end of the string respectively.                              |
+|`\`         |Inhibit the **specialness** of a character. <br>So, for example, use `\.` to match a period or `\\` to match a slash. If you are unsure if a character has special meaning, such as `@`, you can put a slash in front of it, `\@`, to make sure it is treated just as a character. |
+
+### Repetition
+
+* `+`: 1 or more occurrences of the pattern to its left, e.g. `i+` = one or more i's
+* `*`: 0 or more occurrences of the pattern to its left
+* `?`: match 0 or 1 occurrences of the pattern to its left
+
+### Email
+
+```python
+  str = 'purple alice-b@google.com monkey dishwasher'
+  match = re.search(r'\w+@\w+', str)
+  if match:
+    print match.group()  ## 'b@google'
+```
+
+### Square brackets:
+
+```python
+  match = re.search(r'[\w.-]+@[\w.-]+', str)
+  if match:
+    print match.group()  ## 'alice-b@google.com'
+```
+
+### Group extraction
+
+```python
+  str = 'purple alice-b@google.com monkey dishwasher'
+  match = re.search('([\w.-]+)@([\w.-]+)', str)
+  if match:
+    print match.group()   ## 'alice-b@google.com' (the whole match)
+    print match.group(1)  ## 'alice-b' (the username, group 1)
+    print match.group(2)  ## 'google.com' (the host, group 2)
+```
+
+### Find all
+
+```python
+  ## Suppose we have a text with many email addresses
+  str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
+
+  ## Here re.findall() returns a list of all the found email strings
+  emails = re.findall(r'[\w\.-]+@[\w\.-]+', str) ## ['alice@google.com', 'bob@abc.com']
+  for email in emails:
+    # do something with each found email string
+    print email
+```
+```python
+  # Open file
+  f = open('test.txt', 'r')
+  # Feed the file text into findall(); it returns a list of all the found strings
+  strings = re.findall(r'some pattern', f.read())
+```
+```python
+ str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
+  tuples = re.findall(r'([\w\.-]+)@([\w\.-]+)', str)
+  print tuples  ## [('alice', 'google.com'), ('bob', 'abc.com')]
+  for tuple in tuples:
+    print tuple[0]  ## username
+    print tuple[1]  ## host
+```
+
+### Options
+
+* `IGNORECASE`: Ignore upper/lowercase differences for matching, so 'a' matches both 'a' and 'A'.
+
+* `DOTALL`: Allow dot (.) to match newline -- normally it matches anything **but** newline. 
+This can trip you up - you think `.*` matches everything, but by default it does **not** go past the end of a line. 
+Note that `\s` (whitespace) includes newlines, so if you want to **match a run of whitespace that may include a newline**, you can just use `\s*`
+
+* `MULTILINE`:Within a string made of many lines, allow `^` and `$` to match the start and end of each line.
+Normally `^/$` would just match the start and end of the whole string.
+
+
+```python
+# for search()` or `findall()` etc. 
+re.search(pattern, str, re.IGNORECASE)
+```
+
+
+
+## Operator Precedence
 
 |Operator  | Description                                                                    |
 |----------|--------------------------------------------------------------------------------|
