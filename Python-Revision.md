@@ -209,8 +209,8 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
 
 |   Symbol   | Meaning                                                                        |
 |------------|--------------------------------------------------------------------------------|
-|`a, X, 9`   |Ordinary characters just match themselves exactly. The meta-characters which do not match themselves because they have special meanings are: `. ^ $ * + ? { [ ] \ | ( )`                           |
-|`.`         |A period matches **any single character except** newline '\n'                   |
+|`a, X, 9`   |Ordinary characters just match themselves exactly. The meta-characters which do not match themselves because they have special meanings are: `.` `^` `$` `*` `+` `?` `{` `[` `]` `\` `\|` `(` `)`                           |
+|`.`         |A period matches **any single character except** newline `\n`                   |
 |`\w`        |Matches a "word" character: a letter or digit or underbar `[a-zA-Z0-9_]`. Note that although "word" is the mnemonic for this, it only matches a single word char, not a whole word.                  |
 |`\W`        |Matches any non-word character.                                                 |
 |`\b`        |Boundary between word and non-word                                              |
