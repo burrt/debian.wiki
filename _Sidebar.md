@@ -1,2 +1,6 @@
-* test
-* test
+* [Home](https://github.com/burrt/debian/wiki)
+* [Git](https://github.com/burrt/debian/wiki/Git)
+* [Sorting & Searching](https://github.com/burrt/debian/wiki/Sorting-&-searching)
+* [Python Revision](https://github.com/burrt/debian/wiki/Python-Revision)
+* [Java Revision](https://github.com/burrt/debian/wiki/Java-Revision)
+* [Bash](https://github.com/burrt/debian/wiki/Bash)
