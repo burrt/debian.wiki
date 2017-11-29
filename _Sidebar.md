@@ -3,4 +3,5 @@
 * [Sorting & Searching](https://github.com/burrt/debian/wiki/Sorting-&-searching)
 * [Python Revision](https://github.com/burrt/debian/wiki/Python-Revision)
 * [Java Revision](https://github.com/burrt/debian/wiki/Java-Revision)
+* [C Revision](https://github.com/burrt/debian/wiki/C-Revision)
 * [Bash](https://github.com/burrt/debian/wiki/Bash)
