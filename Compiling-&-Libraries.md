@@ -20,6 +20,8 @@ A **special** `.la` file are static libraries used by the GNU "libtools" package
 
 ### Dynamic
 
+[See an exmple of creating a shared library](https://www.cprogramming.com/tutorial/shared-libraries-linux-gcc.html)
+
 A **shared library**`.so` is a library that is **linked but not embedded** in the final executable, so will be loaded when the executable is launched and **need** to be present in the system where the executable is deployed.
 
 A **dynamic link library** on Windows `.dll` is like a **shared** library`(.so)` on Linux but there are some differences between the two implementations that are related to the OS (Windows vs Linux):
