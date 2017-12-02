@@ -1,4 +1,11 @@
-# Libraries
+# Contents
+
+* [Static libraries](#static)
+    * [Example](#example-of-compiling-a-static-library)
+* [Dynamic libraries](#dynamic)
+* [GCC flags](#gcc)
+
+## Libraries
 
 ### Static
 
@@ -59,51 +66,28 @@ clean:
 
 
 
-# Compiling
+## GCC
 
-### Misc. GCC flags
+### Misc. flags
 
-`-g`
-* Produce debugging information in the operating system's native format (stabs, COFF, XCOFF, or DWARF). 
+| Flag            | Description                                                                             |
+|-----------------|-----------------------------------------------------------------------------------------|
+|`-g`             | Produce debugging information in the operating system's native format (stabs, COFF, XCOFF, or DWARF). |
+|`-gstabs+, -gstabs, -gxcoff+, -gxcoff, -gvms`| Control other extra debug info `-g` sometimes generates automatically. |
+|`-v`             | Verbose.|
+|`-ffunction-sections, -fdata-sections`| This will increase the size of the static library, as each function and global data variable will be put in a separate section. |
+|`-Wl,--gc-sections`| Using this on the program linking with this static library, which will remove unused sections and therefore smaller. Be careful though, this can break things. See [Stackoverflow answer](https://stackoverflow.com/questions/4274804/query-on-ffunction-section-fdata-sections-options-of-gcc)
+|`-no-crt0`       | Don't include the default `crt0`, you can use a custom generated from a cross compiler. |
 
-`-gstabs+, -gstabs, -gxcoff+, -gxcoff, -gvms`
-* Control other extra debug info `-g` sometimes generates automatically.
+### MIPS specific flags
 
-`-v`: 
-* Verbose.
+[GCC MIPS flags](https://gcc.gnu.org/onlinedocs/gcc/MIPS-Options.html)
 
-`-ffunction-sections -fdata-sections`
-* This will increase the size of the static library, as each function and global data variable will be put in a separate section.
+| Flag            | Description                                                                             |
+|-----------------|-----------------------------------------------------------------------------------------|
+|`-msoft-float`   | Do not use floating-point coprocessor instructions. Implement floating-point calculations using library calls instead - i.e emulate fpu instructions. |
+|`-mno-abicalls`  | Generate (do not generate) code that is suitable for SVR4-style dynamic objects.        |
+|`-EL, -EB`       | Endianness.
 
-`-Wl,--gc-sections`
-* Using this on the program linking with this static library, which will remove unused sections and therefore smaller.
-* Be careful though, this can break things.
-* See [Stackoverflow answer](https://stackoverflow.com/questions/4274804/query-on-ffunction-section-fdata-sections-options-of-gcc)
-
-
-#### Misc. MIPS flags
-
-`-msoft-float`
-
-`-mno-abicalls`
-
-`-no-crt0`
-* Don't include the default `crt0`, you can use a custom generated from a cross compiler.
-
-`-EL -EB`
-* Endianness.
-
-# Linker
-
-### Misc. GCC flags
-
-`-msoft-float`
-* Target processor doesn't have dedicated FPU ie. floating point hardware, emulate HW instructions.
-
-`-s`
-* Remove all symbol table and relocation information from the executable.
-
-`-shared`: 
-* Produce a shared object which can then be linked with other objects to form an executable. Not all systems support this option. For predictable results, you must also specify the same set of options used for compilation (`-fpic`) when you specify this linker option.
 
 
