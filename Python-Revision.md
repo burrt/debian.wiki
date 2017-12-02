@@ -14,6 +14,7 @@
          * [map, filter, reduce](#map-filter-reduce)
     * [Dictionaries](#dictionaries)
     * [Time](#time)
+    * [Logging](#logging)
 * [Threading](#threading)
 * [Regex](#regex)
 * [Operator precedence](#operator-precedence)
@@ -182,7 +183,18 @@ newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds=randSec)
   0xa
 ```
 
+### Logging
 
+```python
+import logging
+
+logging.basicConfig(filename='logfile.log',
+                    filemode='a',
+                    format='%(asctime)s,%(msecs)d %(name)s %(levelname)s %(message)s',
+                    datefmt='%H:%M:%S',
+                    level=logging.DEBUG)
+
+```
 
 ## Threading
 
@@ -199,8 +211,6 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
     print(r.result()) # also can use as_completed()
 
 ```
-
-
 
 
 ## Regex
