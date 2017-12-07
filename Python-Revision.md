@@ -134,11 +134,13 @@ map(expd, range(10))
 
 # reduce(function, sequence)
 # returns a single value constructed by calling the binary function function 
-# on the first two items of the sequence, then on the result and the next item, and so on
+# on the first two items of the sequence, then on the result and 
+# the next item, and so on
 def sum(seq):
     def add(x, y):
         return x + y
     return reduce(add, seq)
+
 # sum is a built-in, but this is how it's implemented
 sum(range(1, 11))
 
@@ -150,17 +152,17 @@ reduce(total, range(1, 11))
 
 ### Dictionaries
 
-Thank god PYthon 3.6 reduced the number of functions for iterating over a dictionary!
+Thank god Python 3 reduced the number of functions for iterating over a dictionary!
 
 ```python
-dict.items()` 
-dict.keys()`
-dict.values()` 
+dict.items()
+dict.keys()
+dict.values()
 
-Return an **view** over the dictionary’s `(k, v)` pair, keys and values.
-Remember these are dynamic views of the dictionary itself!
+# Return an **view** over the dictionary’s (k, v) pair, keys and values.
+# Remember, these are dynamic views of the dictionary itself!
 
-Other:
+# other
 dict.pop(key)
 dict.clear()
 ```
@@ -203,7 +205,8 @@ import logging
 
 logging.basicConfig(filename='logfile.log',
                     filemode='a',
-                    format='%(asctime)s,%(msecs)d %(name)s %(levelname)s %(message)s',
+                    format='%(asctime)s,%(msecs)d %(name)s '
+                           '%(levelname)s %(message)s',
                     datefmt='%H:%M:%S',
                     level=logging.DEBUG)
 
@@ -281,20 +284,22 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
 ### Find all
 
 ```python
-  ## Suppose we have a text with many email addresses
-  str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
+## Suppose we have a text with many email addresses
+str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
 
-  ## Here re.findall() returns a list of all the found email strings
-  emails = re.findall(r'[\w\.-]+@[\w\.-]+', str) ## ['alice@google.com', 'bob@abc.com']
-  for email in emails:
+## Here re.findall() returns a list of all the found email strings
+## ['alice@google.com', 'bob@abc.com']
+emails = re.findall(r'[\w\.-]+@[\w\.-]+', str) 
+for email in emails:
     # do something with each found email string
     print email
 ```
 ```python
-  # Open file
-  f = open('test.txt', 'r')
-  # Feed the file text into findall(); it returns a list of all the found strings
-  strings = re.findall(r'some pattern', f.read())
+# Open file
+f = open('test.txt', 'r')
+
+# Feed the file text into findall(); it returns a list of all the found strings
+strings = re.findall(r'some pattern', f.read())
 ```
 ```python
  str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
