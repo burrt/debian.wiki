@@ -43,6 +43,19 @@ One of the use of this functionality to write various kind of unit tests within 
 l = [1, 2] + [2, 3]  # l += list(range(10))
 l[-1]                # last element
 
+# *args, **kwargs
+def foo(parg, *args, **kwargs):
+    print("Positional argument: {0}".format(parg))
+    for i, a in enumerate(args):
+        print("Arg {0}: {1}".format(i, a))
+    for k, v in kwargs.items():
+        print("{0}: {1}".format(k, v)
+
+# print formatting
+print("Float with 2 decimal places: {0:.2f}".format(10.111))
+print("Decimal padded (left justified): {0:10d}".format(100))
+print("Decimal padded (right justified): {0:>10d}".format(100))
+print("String padded: {0:20}, end of padding.".format("Short String"))
 ```
 
 ### Misc.
