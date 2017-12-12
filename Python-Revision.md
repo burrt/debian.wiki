@@ -99,16 +99,20 @@ for x, y in zip(num_list1, num_list2):
 ```
 
 
-### Lists, Generators and other interesting built-ins
+### Lists, generators and other interesting built-ins
 
 ```python
+# built-in functions
+q, r = divmod(9, 4)  # 9//4 == 2, 9-(4*2) == 1
+
 numberList = [1, 2, 3, 4, 5, 6, 7, 8]
 
 # Basic list comprehension
 # someList = [ <output value> for <element> in <list> <optional criteria> ]
 squaredList = [x**x for x in numberList if x < 5]
+filtered = [x if x < 10 else -1 for x in numberList]
 
-# Using built-in filter()
+# Using built-in filter
 def lessThanFive(x):
   return x < 5
 
@@ -173,7 +177,7 @@ dict.clear()
 ```python
 import datetime
 
-# Getting current time with milliseconds
+# Getting current date time with milliseconds
 currTime = datetime.datetime.now()
 
 # Strip the milliseconds from the timestamp
@@ -192,13 +196,13 @@ newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds=randSec)
 ### Bit manipulation
 
 ```python
-  >>> "cd".encode("hex")
-  '6364'
-  >>> hex(10)
-  0xa
+"cd".encode("hex")  # '6364'
+hex(10)  # 0xa
 ```
 
 ### Logging
+
+* [More from the docs](https://docs.python.org/3/howto/logging.html)
 
 ```python
 import logging
@@ -220,6 +224,7 @@ Python 3.6 now provides some awesome simplification for threading. See [concurre
 import concurrent.futures
 
 # We can use a with statement to ensure threads are cleaned up promptly
+# optional chunksize=1 can split a large iterable in map for speedup
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
     execute.map(func, iterable)
 
