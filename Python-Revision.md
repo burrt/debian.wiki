@@ -105,14 +105,18 @@ for x, y in zip(num_list1, num_list2):
 # built-in functions
 q, r = divmod(9, 4)  # 9//4 == 2, 9-(4*2) == 1
 
+# returns the concatenation of the strings in the sequence seq.
+dash_delimted_str = '-'.join(['a', 'b', 'c'])
+
 numberList = [1, 2, 3, 4, 5, 6, 7, 8]
 
-# Basic list comprehension
+# basic list comprehension
 # someList = [ <output value> for <element> in <list> <optional criteria> ]
+# 
 squaredList = [x**x for x in numberList if x < 5]
 filtered = [x if x < 10 else -1 for x in numberList]
 
-# Using built-in filter
+# using built-in filter
 def lessThanFive(x):
   return x < 5
 
