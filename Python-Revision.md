@@ -15,6 +15,7 @@
     * [Dictionaries](#dictionaries)
     * [Time](#time)
     * [Logging](#logging)
+    * [File](#file)
 * [Threading](#threading)
 * [Regex](#regex)
 * [Operator precedence](#operator-precedence)
@@ -43,13 +44,24 @@ One of the use of this functionality to write various kind of unit tests within 
 l = [1, 2] + [2, 3]  # l += list(range(10))
 l[-1]                # last element
 
+# slicing
+# sublist will include the element at the lower bound
+# but exclude the element at the upper bound
+sublist = list(range(1, 11))[3: -1]
+
 # *args, **kwargs
 def foo(parg, *args, **kwargs):
     print("Positional argument: {0}".format(parg))
     for i, a in enumerate(args):
         print("Arg {0}: {1}".format(i, a))
     for k, v in kwargs.items():
-        print("{0}: {1}".format(k, v)
+        print("{0}: {1}".format(k, v))
+
+# now call the function and do cool things with unpacking
+list_args = ['arg2', 'arg3', 'arg4']
+dict_args = {'karg1': 1, 'karg2': 2, 'karg3': 3}
+foo('pos1 arg', *list_args, **dict_args)
+
 
 # print formatting
 print("Float with 2 decimal places: {0:.2f}".format(10.111))
@@ -217,8 +229,22 @@ logging.basicConfig(filename='logfile.log',
                            '%(levelname)s %(message)s',
                     datefmt='%H:%M:%S',
                     level=logging.DEBUG)
-
 ```
+
+### File
+
+File open modes
+
+|Character|Meaning                                                         |Further desc|
+|---------|----------------------------------------------------------------|------------|
+|'r'      |open for reading (default)                                      ||
+|'w'      |open for writing, truncating the file first                     ||
+|'x'      |open for exclusive creation, failing if the file already exists ||
+|'a'      |open for writing, appending to the end of the file if it exists ||
+|'b'      |binary mode                                                     |return contents as bytes objects without any decoding|
+|'t'      |text mode (default)                                             |contents of the file are returned as str, the bytes having been first decoded using a platform-dependent encoding or using the specified encoding if given|
+|'+'      |open a disk file for updating (reading and writing)             ||
+|'U'      |universal newlines mode (deprecated)                            ||
 
 ## Threading
 
