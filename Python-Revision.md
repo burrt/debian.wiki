@@ -9,6 +9,7 @@
 # Contents
 
 * [Basics](#basics)
+    * [Copy](#copy)
     * [Loops](#for-loops)
     * [Lists, generators etc.](#lists-generators-and-other-interesting-built-ins)
          * [map, filter, reduce](#map-filter-reduce)
@@ -110,6 +111,37 @@ for x, y in zip(num_list1, num_list2):
     print('item1: {0}, item2: {1}'.format(x, y))
 ```
 
+### Copy
+
+Assignment statements in Python **do not** copy objects, they create **bindings** between a target and an object. 
+For collections that are **mutable or contain mutable items**, a copy is sometimes needed so one can change one copy without changing the other. 
+
+Basically:
+* A **shallow copy** constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original. This is is okay for flat mutable objects.
+* A **deep copy** constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original. Use this for nested lists.
+
+
+```python
+import copy as c
+
+# for flat immutable objects
+l1 = list(range(10))
+l2 = c.copy(l1)  # create a shallow copy
+l3 = l1[:]  # create a shallow copy
+
+# for nested
+l1 = [list(range(10)), 10, 11, 12]
+
+l2 = c.copy(l1)  # shallow copy
+l2[0][0] = 111111  # this also changes l1
+print(l1)  # [[111111, 1, 2, 3, 4, 5, 6, 7, 8, 9], 10, 11, 12]
+
+# solution
+l1 = [list(range(10)), 10, 11, 12]
+l3 = c.deepcopy(l1)  # deepcopy recursively copies objects
+l3[0][0] = 111111
+print(l1)  # [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 10, 11, 12]
+```
 
 ### Lists, generators and other interesting built-ins
 
