@@ -31,6 +31,10 @@
 # local_var_name
 ```
 
+### Doc string
+
+[Google example](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html)
+
 ## Basics
 
 ```python
