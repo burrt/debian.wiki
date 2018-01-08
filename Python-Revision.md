@@ -67,12 +67,24 @@ list_args = ['arg2', 'arg3', 'arg4']
 dict_args = {'karg1': 1, 'karg2': 2, 'karg3': 3}
 foo('pos1 arg', *list_args, **dict_args)
 
-
 # print formatting
 print("Float with 2 decimal places: {0:.2f}".format(10.111))
 print("Decimal padded (left justified): {0:10d}".format(100))
 print("Decimal padded (right justified): {0:>10d}".format(100))
 print("String padded: {0:20}, end of padding.".format("Short String"))
+```
+
+### is or ==
+
+* `is` checks that 2 arguments refer to the **same object**.
+* `==` checks that 2 arguments have the **same value**. 
+
+```python
+1 == True  # True
+1 is True  # False
+
+# because dir is called on 1 and True, the returned list from the two instances are
+# not the same and therefore is failed while == succeeded
 ```
 
 ### Misc.
