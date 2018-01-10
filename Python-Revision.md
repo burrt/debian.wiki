@@ -240,21 +240,28 @@ dict.clear()
 
 ```python
 import datetime
+import time
 
-# Getting current date time with milliseconds
-currTime = datetime.datetime.now()
+# getting current date time with milliseconds
+# remember: datetime isn't time locale aware!
+curr_local_datetime = datetime.datetime.now()  # local time
+curr_utc_datetime = datetime.datetime.utcnow()  # utc time
 
-# Strip the milliseconds from the timestamp
-currTime = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+# getting current epoch time
+time.time()  # seconds by default (float)
+cur_utc_epoch = datetime.utcnow().timestamp()  # converting from datetime
 
-# Getting the minutes/seconds etc.
-currTime.minute
+# strip the milliseconds from the time and convert to string
+curr_local_str = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+curr_utc_str = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(time.time()))
 
-# Adding minutes/seconds to a timestamp
-randSec = randint(0, 9)
-randOne = randint(0, 1)
-newStamp = ts + datetime.timedelta(minutes=min+randOne, seconds=randSec)
+# getting the minutes/seconds etc.
+curr_local_datetime.minute
 
+# adding minutes/seconds to a datetime
+# far easier to convert to epoch and add seconds
+curr_local_datetime += datetime.timedelta(minutes=1, seconds=1)
+curr_utc_epoch = time.time() + 61
 ```
 
 ### Bit manipulation
