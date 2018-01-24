@@ -17,6 +17,9 @@ git log --graph
 git checkout other-branch the/path/to/yourfile
 git diff yourbranch otherbranch -- file
 git merge --reset
+
+git tag tag_name
+git push origin tag_name
 ```
 
 ### Cloning a public repository and making your changes
