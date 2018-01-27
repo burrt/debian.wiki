@@ -1,5 +1,3 @@
-**Python 3 revision in progress!**
-
 # Links:
 
 * https://developers.google.com/edu/python/
@@ -181,6 +179,8 @@ def lessThanFive(x):
   return x < 5
 
 filteredList = filter(lessThanFive, numberList)
+# using lambda
+filteredList = filter(lambda x: x < 5, numberList)
 ```
 
 #### map, filter, reduce
@@ -192,6 +192,7 @@ def three_five(x):
     return x % 3 == 0 or x % 5 == 0
 
 filter(three_five, range(100))
+filter(lambda x: x % 3 == 0 or x % 5 == 0, range(100))
 
 # map(function, sequence)
 # calls function(element) of the sequence and returns the result as a list
@@ -237,6 +238,11 @@ dict.clear()
 
 
 ### Time
+
+* There's a lot of things you can do with it - just refer to the docs everytime..
+    * [datetime](https://docs.python.org/3/library/datetime.html)
+    * [time](https://docs.python.org/3/library/time.html)
+    * [pytz](https://pypi.python.org/pypi/pytz) - for timezone conversions
 
 ```python
 import datetime
