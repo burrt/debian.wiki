@@ -36,8 +36,8 @@
 ## Basics
 
 ```python
-  print __name__
-  if __name__ == '__main__':
+print(__name__)
+if __name__ == '__main__':
     print 'match'
 ```
 One of the use of this functionality to write various kind of unit tests within the same module. For example, you can just import many different modules you have written and call specific functions.
@@ -72,7 +72,7 @@ print("Decimal padded (right justified): {0:>10d}".format(100))
 print("String padded: {0:20}, end of padding.".format("Short String"))
 ```
 
-### is or ==
+### `is` vs `==`
 
 * `is` checks that 2 arguments refer to the **same object**.
 * `==` checks that 2 arguments have the **same value**. 
@@ -84,6 +84,40 @@ print("String padded: {0:20}, end of padding.".format("Short String"))
 # because dir is called on 1 and True, the returned list from the two instances are
 # not the same and therefore is failed while == succeeded
 ```
+
+### iterable and iterators
+
+See the [stackoverflow post](https://stackoverflow.com/questions/9884132/what-exactly-are-pythons-iterator-iterable-and-iteration-protocols) for more explanations.
+
+An **iterable** is:
+* anything that can be looped over (i.e. you can loop over a string or file) or
+* anything that can appear on the right-side of a for-loop: `for x in iterable:`
+* anything you can call with `iter()` that will return an **iterator** e.g. `iter(obj)`
+* an object that defines `__iter__` that returns a fresh **iterator**, or it may have a `__getitem__` method suitable for indexed lookup.
+* **no** state!
+
+An **iterator** is an **object**:
+* with _state_ that remembers where it is during iteration
+* with a `__next__` method that:
+    * returns the next value in the iteration
+    * updates the state to point at the next value
+    * signals when it is done by raising `StopIteration`
+    * is self-iterable (meaning that it has an `__iter__` method that returns `self`).
+    * `next(iterator)` calls `__next__` on the iterator.
+
+In a `for` loop:
+```python
+iterable_obj = 'abcde'  # immutable, no state
+iterator_obj = iter(iterable_obj)  # this calls iterable_obj.__iter__()
+
+# now emulate the for loop
+while True:
+    try:
+        next(iterator_obj)  # calls iterator_obj.__next__()
+    except StopIteration:
+        break
+```
+
 
 ### Misc.
 
@@ -166,21 +200,21 @@ q, r = divmod(9, 4)  # 9//4 == 2, 9-(4*2) == 1
 # returns the concatenation of the strings in the sequence seq.
 dash_delimted_str = '-'.join(['a', 'b', 'c'])
 
-numberList = [1, 2, 3, 4, 5, 6, 7, 8]
+number_list = list(range(10))
 
 # basic list comprehension
-# someList = [ <output value> for <element> in <list> <optional criteria> ]
+# some_list = [ <output value> for <element> in <list> <optional criteria> ]
 # 
-squaredList = [x**x for x in numberList if x < 5]
-filtered = [x if x < 10 else -1 for x in numberList]
+squared_list = [x**x for x in number_list if x < 5]
+filtered_list = [x if x < 10 else -1 for x in number_list]
 
 # using built-in filter
-def lessThanFive(x):
+def less_than_five(x):
   return x < 5
 
-filteredList = filter(lessThanFive, numberList)
+filtered_list = list(filter(less_than_five, number_list))
 # using lambda
-filteredList = filter(lambda x: x < 5, numberList)
+filtered_list = list(filter(lambda x: x < 5, number_list))
 ```
 
 #### map, filter, reduce
@@ -352,29 +386,29 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
 ### Email
 
 ```python
-  str = 'purple alice-b@google.com monkey dishwasher'
-  match = re.search(r'\w+@\w+', str)
-  if match:
-    print match.group()  ## 'b@google'
+str = 'purple alice-b@google.com monkey dishwasher'
+match = re.search(r'\w+@\w+', str)
+if match:
+    print(match.group())  ## 'b@google'
 ```
 
 ### Square brackets:
 
 ```python
-  match = re.search(r'[\w.-]+@[\w.-]+', str)
-  if match:
-    print match.group()  ## 'alice-b@google.com'
+match = re.search(r'[\w.-]+@[\w.-]+', str)
+if match:
+    print(match.group())  ## 'alice-b@google.com'
 ```
 
 ### Group extraction
 
 ```python
-  str = 'purple alice-b@google.com monkey dishwasher'
-  match = re.search('([\w.-]+)@([\w.-]+)', str)
-  if match:
-    print match.group()   ## 'alice-b@google.com' (the whole match)
-    print match.group(1)  ## 'alice-b' (the username, group 1)
-    print match.group(2)  ## 'google.com' (the host, group 2)
+str = 'purple alice-b@google.com monkey dishwasher'
+match = re.search('([\w.-]+)@([\w.-]+)', str)
+if match:
+    print(match.group())   ## 'alice-b@google.com' (the whole match)
+    print(match.group(1))  ## 'alice-b' (the username, group 1)
+    print(match.group(2))  ## 'google.com' (the host, group 2)
 ```
 
 ### Find all
@@ -388,7 +422,7 @@ str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
 emails = re.findall(r'[\w\.-]+@[\w\.-]+', str) 
 for email in emails:
     # do something with each found email string
-    print email
+    print(email)
 ```
 ```python
 # Open file
@@ -398,12 +432,12 @@ f = open('test.txt', 'r')
 strings = re.findall(r'some pattern', f.read())
 ```
 ```python
- str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
-  tuples = re.findall(r'([\w\.-]+)@([\w\.-]+)', str)
-  print tuples  ## [('alice', 'google.com'), ('bob', 'abc.com')]
-  for tuple in tuples:
-    print tuple[0]  ## username
-    print tuple[1]  ## host
+str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
+tuples = re.findall(r'([\w\.-]+)@([\w\.-]+)', str)
+print(tuples)  ## [('alice', 'google.com'), ('bob', 'abc.com')]
+for tuple in tuples:
+    print(tuple[0])  ## username
+    print(tuple[1])  ## host
 ```
 
 ### Options
@@ -438,7 +472,7 @@ re.search(pattern, str, re.IGNORECASE)
 |`^` `\|`          |Bitwise exclusive 'OR' and regular 'OR'                                         |
 |`<=` `<` `>` `>=` |Comparison operators                                                            |
 |`<>` `==` `!=`    |Equality operators                                                              |
-|`=` `%=` `/=` <br> `//=` `-=` `+=` `*=` `**=` |Assignment operators                                         |
-|`is` `is not`     |Identity operators                                                             |
-|`in` `not in`     |Membership operators                                                           |
-|`not` `or` `and`  |Logical operators                                                              |
+|`=` `%=` `/=` <br> `//=` `-=` `+=` `*=` `**=` |Assignment operators                                |
+|`is` `is not`     |Identity operators                                                              |
+|`in` `not in`     |Membership operators                                                            |
+|`not` `or` `and`  |Logical operators                                                               |
