@@ -15,6 +15,7 @@
     * [Time](#time)
     * [Logging](#logging)
     * [File](#file)
+* [Decorators](#decorators)
 * [Threading](#threading)
 * [Regex](#regex)
 * [Operator precedence](#operator-precedence)
@@ -210,7 +211,7 @@ filtered_list = [x if x < 10 else -1 for x in number_list]
 
 # using built-in filter
 def less_than_five(x):
-  return x < 5
+    return x < 5
 
 filtered_list = list(filter(less_than_five, number_list))
 # using lambda
@@ -330,16 +331,140 @@ logging.basicConfig(filename='logfile.log',
 
 File open modes
 
-|Character|Meaning                                                         |Further desc|
-|---------|----------------------------------------------------------------|------------|
-|'r'      |open for reading (default)                                      ||
-|'w'      |open for writing, truncating the file first                     ||
-|'x'      |open for exclusive creation, failing if the file already exists ||
-|'a'      |open for writing, appending to the end of the file if it exists ||
-|'b'      |binary mode                                                     |return contents as bytes objects without any decoding|
-|'t'      |text mode (default)                                             |contents of the file are returned as str, the bytes having been first decoded using a platform-dependent encoding or using the specified encoding if given|
-|'+'      |open a disk file for updating (reading and writing)             ||
-|'U'      |universal newlines mode (deprecated)                            ||
+|Char|Meaning                                                         |Further desc|
+|----|----------------------------------------------------------------|------------|
+|'r' |open for reading (default)                                      ||
+|'w' |open for writing, truncating the file first                     ||
+|'x' |open for exclusive creation, failing if the file already exists ||
+|'a' |open for writing, appending to the end of the file if it exists ||
+|'b' |binary mode                                                     |Return contents as bytes objects without any decoding|
+|'t' |text mode (default)                                             |Contents of the file are returned as str, the bytes having been first decoded using a platform-dependent encoding or using the specified encoding if given|
+|'+' |open a disk file for updating (reading and writing)             ||
+|'U' |universal newlines mode (deprecated)                            ||
+
+## Decorators
+
+### Obvious ones
+
+* `@classmethod`: function belongs to the **class** that it is in.
+* `@staticmethod`: function is its **own** function - used for grouping/style e.g. like nested functions. It is useful for not polluting a module's namespace with free functions for example.
+
+```python
+class A(object):
+    def foo(self,x):
+        print("executing foo({0},{1})".format(self,x))
+
+    @classmethod
+    def class_foo(cls,x):
+        print("executing class_foo({0},{1})".format(cls,x))
+
+    @staticmethod
+    def static_foo(x):
+        print("executing static_foo({0})".format(x))
+a=A()
+
+a.foo(10)  # executing foo(<__main__.A object at 0x0000021ACE738F60>,10)
+print(a.foo)  # <bound method A.foo of <__main__.A object at 0x0000021ACE738F60>>
+
+a.class_foo(100)  # executing class_foo(<class '__main__.A'>,100)
+print(a.class_foo)  # <bound method A.class_foo of <class '__main__.A'>>
+
+a.static_foo(1000)  # executing static_foo(1000)
+print(a.static_foo)  # <function A.static_foo at 0x0000021ACE73B9D8>
+```
+
+### Creating your own
+
+Now this gets a little more confusing, there are a few ways to use them:
+
+* as classes
+    * you must be aware that the `help()` may **not** work correctly
+    * the workaround for decorators as wrappers is `functools.update_wrapper()`. This sets the attribute on the **instance** but `help()` looks at the class as it is always called as `help(instance)`. See more [here](https://stackoverflow.com/questions/6394511/python-functools-wraps-equivalent-for-classes).
+* as nested functions
+* with/without arguements
+
+Each method has a slightly different syntax that you should be aware of.
+Useful links:
+
+* [Python 3 decorators - better example](http://python-3-patterns-idioms-test.readthedocs.io/en/latest/PythonDecorators.html)
+* [Python 3 decorators - quick examples](http://book.pythontips.com/en/latest/decorators.html)
+
+#### Classes
+
+```python
+import functools
+
+class decorator_without_arguments(object):
+
+    def __init__(self, f):
+        """If there are *no* decorator arguments, the function
+        to be decorated is passed to the constructor.
+        """
+        print("Inside __init__()")
+        self.f = f
+        functools.update_wrapper(self, f)  # update __name__ etc. attributes
+
+    def __call__(self, *args, **kwargs):
+        """The __call__ method is not called until the
+        decorated function is called.
+        """
+        print("Inside __call__()")
+        self.f(*args, **kwargs)
+        print("After self.f(*args, **kwargs)")
+
+@decorator_without_arguments
+def sayHello(a1, a2, a3, a4):
+    print('sayHello arguments:', a1, a2, a3, a4)
+```
+
+```python
+from functools import wraps
+# notice the __init__ doesn't contain func
+# notice there are 2 decorator args vs 3 function args
+class decorator_with_arguments(object):
+
+    def __init__(self, arg1, arg2):
+        """If there are decorator arguments, the function
+        to be decorated is *not* passed to the constructor!
+        """
+        print("Inside __init__()")
+        self.arg1 = arg1
+        self.arg2 = arg2
+
+    def __call__(self, f):
+        """If there are decorator arguments, __call__() is only called
+        once, as part of the decoration process! You can only give
+        it a single argument, which is the function object.
+        """
+        print("Inside __call__()")
+        @wraps(f)  # updates __name__, __doc__ attributes etc.
+        def wrapped_f(*args, **kwargs):
+            print("Inside wrapped_f()")
+            print("Decorator arguments:", self.arg1, self.arg2)
+            f(*args, **kwargs)
+            print("After f(*args, **kwargs)")
+        return wrapped_f
+
+@decorator_with_arguments("hello", "world")
+def sayHello(a1, a2, a3):
+    print('sayHello arguments:', a1, a2, a3)
+
+sayHello("say", "hello", "argument")
+sayHello("a", "different", "set of args")
+
+# Inside __init__()
+# Inside __call__()  # after decoration
+
+# Inside wrapped_f()  # sayHello is called here
+# Decorator arguments: hello world
+# sayHello arguments: say hello argument list
+# After f(*args)  # after first sayHello() call
+
+# Inside wrapped_f()  # sayHello is called here
+# Decorator arguments: hello world 42
+# sayHello arguments: a different set of args
+# After f(*args)  # after second sayHello() call
+```
 
 ## Threading
 
@@ -353,9 +478,15 @@ import concurrent.futures
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
     execute.map(func, iterable)
 
-    r = executor.submit(func, *args)
-    print(r.result()) # also can use as_completed()
+    pending = []
+    pending.append(executor.submit(func, *args))  # or use r.result()
 
+    # useful if delegating multiple tasks to threads
+    for future in concurrent.futures.as_completed(pending):
+        try:
+            r = future.result(timeout=10)
+        except concurrent.futures.TimeoutError:
+            print('Thread timeout of task')
 ```
 
 
