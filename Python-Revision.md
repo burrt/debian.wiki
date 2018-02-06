@@ -466,6 +466,31 @@ sayHello("a", "different", "set of args")
 # After f(*args)  # after second sayHello() call
 ```
 
+### Functions
+
+```python
+def decorator_without_arguments(func):
+    @wraps(func)
+    def wrapped_func(*args, **kwargs):
+        print('Inside wrapped_func - wrapping:', func.__name__)
+        func(*args, **kwargs)
+        print('Finished func(*args, **kwargs)')
+    return wrapped_func
+```
+
+```python
+def decorator_with_arguments(arg1, arg2):
+    def wrapper(func):
+        @wraps(func)
+        def wrapped_func(*args, **kwargs):
+            print('Inside wrapped_func - wrapping:', func.__name__)
+            func(*args, **kwargs)
+            print('Finished func(*args, **kwargs)')
+        return wrapped_func
+    return wrapper
+```
+
+
 ## Threading
 
 Python 3.6 now provides some awesome simplification for threading. See [concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html).
