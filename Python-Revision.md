@@ -15,8 +15,10 @@
     * [Time](#time)
     * [Logging](#logging)
     * [File](#file)
+* [Classes](#Classes)
 * [Decorators](#decorators)
 * [Threading](#threading)
+# [Collections](#collections)
 * [Regex](#regex)
 * [Operator precedence](#operator-precedence)
 
@@ -43,7 +45,48 @@ if __name__ == '__main__':
 ```
 One of the use of this functionality to write various kind of unit tests within the same module. For example, you can just import many different modules you have written and call specific functions.
 
+### Scoping
+
+*  `global` statement can be used to indicate that particular variables live in the global scope and should be rebound there.
+* `nonlocal` statement indicates that particular variables live in an enclosing scope and should be rebound there.
+
 ```python
+def scope_test():
+    def do_local():
+        spam = "local spam"
+
+    def do_nonlocal():
+        nonlocal spam
+        spam = "nonlocal spam"
+
+    def do_global():
+        global spam
+        spam = "global spam"
+
+    spam = "test spam"
+    do_local()
+    print("After local assignment:", spam)
+    do_nonlocal()
+    print("After nonlocal assignment:", spam)
+    do_global()
+    print("After global assignment:", spam)
+
+scope_test()
+print("In global scope:", spam)
+
+# After local assignment: test spam
+# After nonlocal assignment: nonlocal spam
+# After global assignment: nonlocal spam
+# In global scope: global spam
+```
+
+
+### Misc
+
+```python
+# a if condition else b
+x = 100 if True else 0
+
 # lists
 l = [1, 2] + [2, 3]  # l += list(range(10))
 l[-1]                # last element
@@ -82,8 +125,14 @@ print("String padded: {0:20}, end of padding.".format("Short String"))
 1 == True  # True
 1 is True  # False
 
-# because dir is called on 1 and True, the returned list from the two instances are
-# not the same and therefore is failed while == succeeded
+# dir(1) == dir(True)
+# these return the namespace list from both instances
+# both lists contain the same values BUT they are not the same instance
+# hence why the *is* will fail
+
+# another example
+list(range(1) == list(range(1))  # True
+list(range(1) is list(range(1))  # False
 ```
 
 ### iterable and iterators
@@ -119,16 +168,11 @@ while True:
         break
 ```
 
-
-### Misc.
-
-```python
-# a if condition else b
-x = 100 if True else 0
-```
 ### View objects
 
-They provide a dynamic view on the dictionary’s entries, which means that when the dictionary changes, the view reflects these changes.
+They provide a **dynamic** view on the dictionary's entries, which means that when the dictionary changes, the view **reflects** these changes.
+
+See [the docs](https://docs.python.org/3/library/stdtypes.html#dictionary-view-objects) for more info.
 
 
 ### LEGB-rule
@@ -342,6 +386,53 @@ File open modes
 |'+' |open a disk file for updating (reading and writing)             ||
 |'U' |universal newlines mode (deprecated)                            ||
 
+## Classes
+
+* [Docs](https://docs.python.org/3/tutorial/classes.html)
+
+Terms:
+* data attributes: instance variables (don't need to be declared)
+* method attributes
+
+When a class definition is entered, a **new namespace** is created, and used as the local scope — thus, all assignments to local variables go into this new namespace. In particular, function definitions bind the name of the new function here.
+
+When a class definition is left normally (via the end), a class object is created. This is basically a wrapper around the contents of the namespace created by the class definition; we'll learn more about class objects in the next section. The original local scope (the one in effect just before the class definition was entered) is reinstated, and the class object is bound here to the class name given in the class definition header.
+
+### Inheritance
+
+```python
+# if an attribute is not found in the derived class namespace
+# it is searched in the baseClassName and so on recursively
+class DerivedClassName(modname.BaseClassName):
+    class_var = 0  # class attribute
+
+    def __init__(self):
+        self.instance_var = 0
+
+# multiple levels of inheritance
+# attributes will be search DFS, left-right (simplified)
+class DerivedClassName(Base1, Base2, Base3):
+
+    # remember this will override the Base1 constructors!
+    def __init__(self):
+        # super can be used to access parent class members
+        suer
+```
+
+* `isinstance(child, parent)`: if the child **type** is the same or some class derived from parent.
+* `issubclass(child, parent)`: if child instance is a **subclass** (inheritance) of parent. e.g. `bool` is subclass of `int`.
+
+### Private variables
+
+Python doesn't support private variables (class-private members) but has some implementation detail and limited support for such mechanism called **name mangling**.
+
+* `_var`: are by convention used for **semiprivate** variables for e.g. non-public api.
+    * something minor, when doing `from foo import *`, `_names` are not included.
+* `__var`: are by convention to indicate **private** variables.
+    * they cannot be accessed normally e.g. `instance.__var` - exception
+    * they are replaced with `_classname__var` to prevent **accidental** access.
+
+
 ## Decorators
 
 ### Obvious ones
@@ -375,7 +466,7 @@ print(a.static_foo)  # <function A.static_foo at 0x0000021ACE73B9D8>
 
 ### Creating your own
 
-Now this gets a little more confusing, there are a few ways to use them:
+Remember that decorators return the wrapped function i.e. a modified version of the function that was passed in as an argument. This can be resolved with `functools.wraps`. There are a few ways to use them:
 
 * as classes
     * you must be aware that the `help()` may **not** work correctly
