@@ -18,7 +18,7 @@
 * [Classes](#Classes)
 * [Decorators](#decorators)
 * [Threading](#threading)
-# [Collections](#collections)
+* [Collections](#collections)
 * [Regex](#regex)
 * [Operator precedence](#operator-precedence)
 
@@ -80,6 +80,35 @@ print("In global scope:", spam)
 # In global scope: global spam
 ```
 
+### Sequences
+
+There are three sequence types:
+* [list](https://docs.python.org/3.3/library/stdtypes.html#list)
+* [tuple](https://docs.python.org/3.3/library/stdtypes.html#tuple)
+* [range](https://docs.python.org/3.3/library/stdtypes.html#range)
+
+### List
+
+These are mutable sequences that are used to store collections of homogeneous items.
+
+#### Deque
+
+Supports fewer operations but faster for adding/removing from the head/tail of the queue - `O(1)`. See [the docs](https://docs.python.org/3/library/collections.html#collections.deque).
+
+### Tuple
+
+These are immutable sequences and assignment to its members aren't possible however they may contain mutable objects like lists.
+
+#### Named tuple
+
+See [the docs for more info](https://docs.python.org/3.3/library/collections.html#collections.namedtuple).
+
+
+
+### Range
+
+The `range` type is similar to Python 2.7 `xrange` where it has constant space cost - small memory usage like generators.
+
 
 ### Misc
 
@@ -135,7 +164,7 @@ list(range(1) == list(range(1))  # True
 list(range(1) is list(range(1))  # False
 ```
 
-### iterable and iterators
+### iterables and iterators
 
 See the [stackoverflow post](https://stackoverflow.com/questions/9884132/what-exactly-are-pythons-iterator-iterable-and-iteration-protocols) for more explanations.
 
@@ -396,7 +425,27 @@ Terms:
 
 When a class definition is entered, a **new namespace** is created, and used as the local scope — thus, all assignments to local variables go into this new namespace. In particular, function definitions bind the name of the new function here.
 
-When a class definition is left normally (via the end), a class object is created. This is basically a wrapper around the contents of the namespace created by the class definition; we'll learn more about class objects in the next section. The original local scope (the one in effect just before the class definition was entered) is reinstated, and the class object is bound here to the class name given in the class definition header.
+When a class definition is left normally (via the end), a class object is created. This is basically a **wrapper** around the contents of the namespace created by the class definition. The original local scope (the one in effect just before the class definition was entered) is reinstated, and the class object is **bound** here to the **class name** given in the class definition header.
+
+Also to note, when changing **class members**, these are remembered when creating **new instances** of that class e.g.
+
+```python
+class Foo():
+    static_var = 0  # i realise this should be called class member...
+
+print(Foo.static_var)  # 0
+f = Foo()
+print(f.static_var)  # 0
+
+Foo.static_var = 100
+
+print(f.static_var)  # 100
+f.static_var = 99  # instance variable change
+print(f.static_var)  # 99
+
+ff = Foo()
+print(ff.static_var)  # 100
+```
 
 ### Inheritance
 
@@ -432,6 +481,9 @@ Python doesn't support private variables (class-private members) but has some im
     * they cannot be accessed normally e.g. `instance.__var` - exception
     * they are replaced with `_classname__var` to prevent **accidental** access.
 
+### Misc
+
+* you can make an **instance** callable - not class - by implementing the `__call__` method.
 
 ## Decorators
 
@@ -452,7 +504,7 @@ class A(object):
     @staticmethod
     def static_foo(x):
         print("executing static_foo({0})".format(x))
-a=A()
+a = A()
 
 a.foo(10)  # executing foo(<__main__.A object at 0x0000021ACE738F60>,10)
 print(a.foo)  # <bound method A.foo of <__main__.A object at 0x0000021ACE738F60>>
@@ -470,7 +522,7 @@ Remember that decorators return the wrapped function i.e. a modified version of 
 
 * as classes
     * you must be aware that the `help()` may **not** work correctly
-    * the workaround for decorators as wrappers is `functools.update_wrapper()`. This sets the attribute on the **instance** but `help()` looks at the class as it is always called as `help(instance)`. See more [here](https://stackoverflow.com/questions/6394511/python-functools-wraps-equivalent-for-classes).
+    * the workaround for decorators as wrappers is `functools.update_wrapper()`. This sets the attribute on the **instance** but `help()` looks at the class as it is always called as `help(instance)`. See more [here on stackoverflow](https://stackoverflow.com/questions/6394511/python-functools-wraps-equivalent-for-classes).
 * as nested functions
 * with/without arguements
 
@@ -480,7 +532,7 @@ Useful links:
 * [Python 3 decorators - better example](http://python-3-patterns-idioms-test.readthedocs.io/en/latest/PythonDecorators.html)
 * [Python 3 decorators - quick examples](http://book.pythontips.com/en/latest/decorators.html)
 
-#### Classes
+#### Decorators with classes
 
 ```python
 import functools
@@ -557,7 +609,7 @@ sayHello("a", "different", "set of args")
 # After f(*args)  # after second sayHello() call
 ```
 
-### Functions
+### Decorators with Functions
 
 ```python
 def decorator_without_arguments(func):
