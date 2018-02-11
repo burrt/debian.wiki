@@ -15,7 +15,7 @@
     * [Time](#time)
     * [Logging](#logging)
     * [File](#file)
-* [Classes](#Classes)
+* [Classes](#classes)
 * [Decorators](#decorators)
 * [Threading](#threading)
 * [Collections](#collections)
@@ -156,7 +156,8 @@ print("String padded: {0:20}, end of padding.".format("Short String"))
 
 # dir(1) == dir(True)
 # these return the namespace list from both instances
-# both lists contain the same values BUT they are not the same instance
+# both lists contain the same values 
+# BUT they are not the same instance
 # hence why the *is* will fail
 
 # another example
