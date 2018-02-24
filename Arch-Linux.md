@@ -116,7 +116,7 @@ sudo wifi-menu -o
 # generate profile to /etc/netctl
 ```
 
-### Dotfiles
+### dotfiles
 
 - `/etc/bash.bashrc` initializes variables for interactive shells only. It also runs scripts but (as its name implies) is Bash specific.
 - `/etc/environment` is used by the `PAM-env` module and is **agnostic** to login/non-login, interactive/non-interactive and also Bash/non-Bash, so scripting or glob expansion cannot be used. The file only accepts variable=value pairs.
@@ -126,8 +126,5 @@ sudo wifi-menu -o
 * Bash is invoked as a **login shell**, it reads `/etc/profile` first, then others like `.bash_profile`, `.bash_login`
 * Now `.bash_profile` is useful for:
     * If you want specific programs to run at the login shell and **not** every time you run `bash`
-    * Transient settings and aliases/functions which are **no**t inherited are put in 1.bashrc1 so that they can be re-read by every new interactive shell.
+    * Transient settings and aliases/functions which are **not** inherited are put in `.bashrc` so that they can be re-read by every new interactive shell.
     * Place `env` variables here, they will be inherited by child processes of fork() from the initial `BASH`
-    
-
-***
