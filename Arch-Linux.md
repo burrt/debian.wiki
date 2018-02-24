@@ -1,4 +1,4 @@
-# Fonts
+## Fonts
 
 * Arch Linux gives me so much pain with fonts - especially with your configuration changes due to 'something'.
 * User config is in `~/.config/fontconfig/fonts.conf`
@@ -39,12 +39,12 @@ gtk-font-name = DejaVu Sans 11
     * I later attempted to default to `DejaVu Sans` without font family matching, this caused `monospace` fonts to not render e.g. code blocks were in `Sans` font...
   * Chromium Settings had `DejaVu Sans` set by default.
 * Make sure to check if you're using a `GTK` or `GNOME` theme and what its font defaults are.
----
 
 
-# Installation guide
+## Installation tips
 
-* Installing helper guide for Arch Linux on the ASUS Zenbook UX303LB-C4028H 
+* A few issues I had when installing Arch Linux for the ASUS Zenbook UX303LB-C4028H
+* *Sorry for those thinking this was an installation guide - I didn't doc my steps before when I had so many issues with the official guide.*
 
 ### Partitioning
 
@@ -87,7 +87,9 @@ fi
 
 
 
-### uniwide config for `netctl`
+### netctl
+
+* Problems connecting to `uniwide` and `eduroam` with their auth methods - this is when I wished I still ran Linux Mint!
 
 ```
 Description='UNI WIFI Uniwide'
@@ -105,6 +107,13 @@ WPAConfigSection=(
 	'identity="z1234567"'
 	'password="pass"'
 	)
+```
+
+#### Basic
+
+```
+sudo wifi-menu -o  
+# generate profile to /etc/netctl
 ```
 
 ### Dotfiles
