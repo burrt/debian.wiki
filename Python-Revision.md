@@ -366,6 +366,9 @@ curr_utc_datetime = datetime.datetime.utcnow()  # utc time
 time.time()  # seconds by default (float)
 cur_utc_epoch = datetime.utcnow().timestamp()  # converting from datetime
 
+# converting epoch to datetime
+curr_utc_datetime = datetime.utcfromtimestamp(time.time())
+
 # strip the milliseconds from the time and convert to string
 curr_local_str = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 curr_utc_str = time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(time.time()))
