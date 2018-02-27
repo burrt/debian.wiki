@@ -34,7 +34,7 @@ const c = 65  // not :=
 if v := 1; v = true {
     fmt.Println("Cool eh?")
 } else {
-    fmt.Println("
+    fmt.Println("Yeah")
 }
 
 // switch statement auto adds the break stmt!
