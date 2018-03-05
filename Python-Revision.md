@@ -15,6 +15,7 @@
     * [Time](#time)
     * [Logging](#logging)
     * [File](#file)
+* [Time complexity](#time-complexity)
 * [Classes](#classes)
 * [Decorators](#decorators)
 * [Threading](#threading)
@@ -225,11 +226,11 @@ where the arrows should denote the direction of the namespace-hierarchy search o
 num_list1 = list(range(10, 20)) # Python 3
 num_list2 = list(range(20, 30))
 
-# Get index and value
+# get index and value
 for i, v in enumerate(num_list1):
     print('index: {0}, value: {1}'.format(i, v))
 
-# Iterate over both lists at the same time
+# iterate over both lists at the same time
 for x, y in zip(num_list1, num_list2):
     print('item1: {0}, item2: {1}'.format(x, y))
 ```
@@ -418,6 +419,71 @@ File open modes
 |'t' |text mode (default)                                             |Contents of the file are returned as str, the bytes having been first decoded using a platform-dependent encoding or using the specified encoding if given|
 |'+' |open a disk file for updating (reading and writing)             ||
 |'U' |universal newlines mode (deprecated)                            ||
+
+## Time complexity
+
+Some of the optimised data structures Python for better performance summarised from the [Python wiki](https://wiki.python.org/moin/TimeComplexity).
+
+### list
+
+|Operation   |Average Case|Amortized Worst Case|
+|----------  |------------|--------------------|
+|Copy        |`O(n)`      |`O(n)`|
+|Append[1]   |`O(1)`      |`O(1)`|
+|Pop last    |`O(1)`      |`O(1)`|
+|Pop intermediate|`O(k)`  |`O(k)`|
+|Insert      |`O(n)`      |`O(n)`|
+|Get Item    |`O(1)`      |`O(1)`|
+|Set Item    |`O(1)`      |`O(1)`|
+|Delete Item |`O(n)`      |`O(n)`|
+|Iteration   |`O(n)`      |`O(n)`|
+|Get Slice   |`O(k)`      |`O(k)`|
+|Del Slice   |`O(n)`      |`O(n)`|
+|Set Slice   |`O(k+n)`    |`O(k+n)|
+|Extend[1]   |`O(k)`      |`O(k)`|
+|Sort        |`O(n log n)`|`O(n log n)`|
+|Multiply    |`O(nk)`     |`O(nk)`|
+|x in s	     |`O(n)`      ||
+|`min(s), max(s)`|`O(n)`  ||
+|Get Length  |`O(1)`      |`O(1)`|
+
+### collections.deque
+
+|Operation   |Average Case|Amortized Worst Case|
+|----------  |------------|--------------------|
+|copy        |`O(n)`      |`O(n)`|
+|append      |`O(1)`      |`O(1)`|
+|appendleft  |`O(1)`      |`O(1)`|
+|pop         |`O(1)`      |`O(1)`|
+|popleft     |`O(1)`      |`O(1)`|
+|extend      |`O(k)`      |`O(k)`|
+|extendleft  |`O(k)`      |`O(k)`|
+|remove      |`O(n)`      |`O(n)`|
+
+### set
+
+|Operation                          |Average Case|Amortized Worst Case|Notes|
+|----------                         |------------|--------------------|-----|
+|x in s                             |`O(1)`      |`O(n)`              ||
+|Union `s\|t`                        |`O(len(s)+len(t))`|||
+|Intersection `s&t`|`O(min(len(s), len(t))`|`O(len(s) * len(t))`|replace "min" with "max" if t is not a set|
+|Multiple intersection `s1&s2&..&sn`||`(n-1)*O(l) where l is max(len(s1),..,len(sn))`||
+|Difference s-t                     |`O(len(s))`|||
+
+### dict
+
+|Operation   |Average Case|Amortized Worst Case|
+|----------  |------------|--------------------|
+|Copy[2]     |O(n)        |O(n)|
+|Get Item    |O(1)        |O(n)|
+|Set Item[1] |O(1)        |O(n)|
+|Delete Item |O(1)        |O(n)|
+|Iteration[2]|O(n)        |O(n)|
+
+[1] = These operations rely on the "Amortized" part of "Amortized Worst Case". Individual actions may take surprisingly long, depending on the history of the container.
+
+[2] = For these operations, the worst case `n` is the *maximum size* the container ever achieved, rather than just the current size. For example, if `N` objects are added to a dictionary, then `N-1` are deleted, the dictionary will still be sized for `N` objects (at least) until another insertion is made. 
+
 
 ## Classes
 
