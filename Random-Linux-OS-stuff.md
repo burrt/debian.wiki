@@ -1,11 +1,31 @@
 # Contents
 
+* Basics
 * [Routines](#initialisation-routines)
 * [Position Independent Code](#pic-position-independent-code)
 * [Global Offset Table](#got-global-offset-table)
 * [Static and shared libraries](#static-shared-dynamic-libraries)
 * [ABI](#abi---application-binary-interface)
 * [ELF](#elf)
+
+## Basics
+
+### Processors vs threads
+
+* less resources associated to them, therefore cheaper, can share resources
+* threads are often used for I/O overlapping
+* threads can still utilise multiprocessors
+* user level threads are handled by user applications (processor) - OS does less bookeeping, security
+
+|Per process items | Per thread items|
+|------------------|-----------------|
+|Address space     |PC               |
+|Global variables  |Registers        |
+|Open files        |Stack            |
+|Child processors  |State            |
+|Pending alarms    ||
+|Signals & signal handlers||
+|Accounting information||
 
 ### Asymmetric Multiprocessor Programming (AMP)
 
