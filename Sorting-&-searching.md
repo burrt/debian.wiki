@@ -56,9 +56,9 @@ Example of why time complexity matters:
 
 | Sort       | Complexity          | Features                                             | Link| Description|
 | ---------- | ----------          | --------------------------------------------------   |-----|------------|
-|Bubble      | O(n<sup>2</sup>)    | Comparison   <br> Adaptive     <br> Stable <br> In-place |[Wiki](https://en.wikipedia.org/wiki/Bubble_sort)|* Really simple, it just compares adjacent pairs in the array.<br>* Repeat this `n` times.|
-|Insertion   | O(n<sup>2</sup>)    | Adaptive     <br> Stable       <br> In-place         |[Wiki](https://en.wikipedia.org/wiki/Insertion_sort)|* Compares a value in the list iteratively and places it in order - compares values to its left.<br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.|
-|Selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |[Wiki](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
+|Bubble      | O(n<sup>2</sup>)    | Comparison   <br> Adaptive     <br> Stable <br> In-place |[Wikipedia](https://en.wikipedia.org/wiki/Bubble_sort)|* Really simple, it just compares adjacent pairs in the array.<br>* Repeat this `n` times.|
+|Insertion   | O(n<sup>2</sup>)    | Adaptive     <br> Stable       <br> In-place         |[Wikipedia](https://en.wikipedia.org/wiki/Insertion_sort)|* Compares a value in the list iteratively and places it in order - compares values to its left.<br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.|
+|Selection   | O(n<sup>2</sup>)    | Non-adaptive <br> Stability depends   <br> In-place  |[Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
 |Merge       | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         ||* Splits the array into sub-arrays, then recursively sorts and merges the sub-arrays.|
 |Heap        | O(nlog(n))          | Non-adaptive <br> Non-stable   <br> In-place         |||
 |Quick       | O(nlog(n))          | Adaptive     <br> Stability depends                  ||* Makes use of pivots and applies divide and conquer strategy to sort.|
@@ -164,7 +164,6 @@ Time and space complexity are measured in terms of:
 
 * Admissible heuristic 
 
-
 | Attribute  | Explanation                                          |
 |------------|------------------------------------------------------|
 |Complete    | Yes                                                  |
@@ -221,6 +220,8 @@ Time and space complexity are measured in terms of:
 
 ### Alpha-Beta search
 
+I actually think this algorithm is magic - it's so awesome!
+
 * Is used for game playing e.g. determining the next best move for Minmax.
 * Note that this isn't a *replacement* for a search algorithm but rather an optimisation for an *existing* one.
 * Instead of traversing all decisions of a Minmax **O(b<sup>d</sup>)**, alpha-beta effectively prunes unnecessary decisions from the search by 'intuition'.
@@ -240,20 +241,27 @@ Some of them include:
 * Euclidean 
 * Breaking ties
 
+I think [this website](http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html) will summarise heuristics far better than I can.
+
 ### Manhattan
 
-### Diagonal
+For your typical 4 move heuristic (N, S, E, W).
 
-### Euclidean
-
+```
+# http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html
+function heuristic(node) =
+    dx = abs(node.x - goal.x)
+    dy = abs(node.y - goal.y)
+    return D * (dx + dy)
+```
 ### Breaking ties
 
+Basically when the search needs to decide upon two or more paths to search but they are both **equal** cost, we can introduce a bias in the path cost algorithm. This may break a heuristic being admissible - read the link for further explanation.
 
-
----
 
 # Binary trees
 
+**This section needs a complete overhaul...**
 - k=2; each node has 2 children (left, right)
 - n node Binary tree has:
     - degenerate: n-1 levels (this is not the same as "un-balanced")
