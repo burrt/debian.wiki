@@ -1,6 +1,7 @@
 # Contents
 
-* Basics
+* [Basics](#basics)
+    * [Producer and consumer problem](#producer-consumer-problem)
 * [Routines](#initialisation-routines)
 * [Position Independent Code](#pic-position-independent-code)
 * [Global Offset Table](#got-global-offset-table)
@@ -15,7 +16,7 @@
 * less resources associated to them, therefore cheaper, can share resources
 * threads are often used for I/O overlapping
 * threads can still utilise multiprocessors
-* user level threads are handled by user applications (processor) - OS does less bookeeping, security
+* user level threads are handled by user applications (processor) - OS does less book-keeping, security
 
 |Per process items | Per thread items|
 |------------------|-----------------|
@@ -26,6 +27,162 @@
 |Pending alarms    ||
 |Signals & signal handlers||
 |Accounting information||
+
+## Concurrency and synchronisation
+
+Remember, the scheduler's job is to switch between processors/threads - this is usually done with timer interrupts, hence why synchronisation often turns interrupts on/off.
+
+### Test-and-Set
+
+Basically:
+* load lock value
+* if `lock == 0`:
+    * set `lock = 1`
+    * `return 0` - we acquire the lock
+* if `lock == 1`:
+    * `return 1` - another processor has the lock
+* hardware guarantees atomic execution
+
+```
+enter_region:
+    TSL REGISTER, LOCK # copy lock to register, set lock to 1
+                       # if lock == 0, else leave alone
+    CMP REGISTER, $0   # compare if register is == 0
+    JNE enter_region   # if register == 1, loop
+    RET 0              # return to caller; critical region entered
+
+leave_region:
+    MOVE LOCK, $0      # set lock to 0
+    RET
+```
+
+**Issues:**
+* prone to starvation - one threads always checking, other always continues
+* consumes CPU cycles - spin lock
+* poor for priority threads/processors - low priority thread may always have the lock
+
+### Semaphores
+
+* Dijkstra 1965 legend
+* `P()`: wait
+* `V()`: signal
+* primitives are atmoic
+* simple and awesome but if you program them incorrectly (e.g. without matching wait(), signal()), good luck debugging
+
+```c
+typedef struct {
+    int count;
+    struct process *L; // list of sleeping processors
+} semaphore;
+```
+
+```c
+// P(S)
+wait(S):
+    S.count--;
+    if (S.count < 0) {
+        // add this process to S.L
+        sleep();
+    }
+
+// V(S)
+signal(S):
+    S.count++;
+    if (S.count <= 0) {
+        // remove a process P from S.L
+        wakeup(P);
+    }
+```
+
+### Producer-consumer problem
+
+```c
+producer() {
+    while (true) {
+        item = produce()
+        if (count == N)
+            sleep();
+        insert_item();    // into some shared data structure
+        count++;          // shared var
+        if (count == 1)
+            wakeup(consumer);
+    }
+}
+
+consumer() {
+    while (true) {
+        if (count == 0)
+            sleep();
+        remove_item();    // remove item from shared data structure
+        count--;          // shared var
+        if (count == N-1)
+            wakeup(producer);
+    }
+}
+```
+
+**Issues:**
+* `count` has race conditions
+* item buffer isn't synchronised at all
+* dead locks
+
+```c
+// the deadlock scenario
+// assume count == 0
+if (count == 0)  // consumer
+
+// scheduler context switches
+
+item = produce()  // producer
+if (count == N) sleep();
+...
+// repeat until above condition is true
+// producer sleeps
+
+// scheduler context switches
+
+sleep();  // consumer
+// both threads are now sleeping
+// no progress is made since count == 0 was checked 
+// before the context switch! 
+```
+
+#### Solution
+
+* we use a semaphore to control the sleep/wake behaviour for the *size of the item buffer*
+* we use a mutex semaphore (basically a lock) for synchronisation of the item buffer
+
+```c
+empty = N;  // number of empty slots
+full = 0;   // number of filled slots
+mutex = 1;  // allow one thread access only
+
+producer() {
+    while (true) {
+        item = produce()
+        wait(empty);      // check if buffer is full - sleep
+                          // critical region is entered
+        wait(mutex);      // obtain lock
+        insert_item();    // into some shared data structure
+        signal(mutex);    // release lock
+        
+        signal(full);     // full++ && wake consumer if full <= 0
+    }
+}
+
+consumer() {
+    while (true) {
+        wait(full);       // full-- && sleep if full < 0
+
+        wait(mutex);
+        remove_item();    // remove item from shared data structure
+        signal(mutex);
+
+        signal(empty);     // empty++ && wake producer if empty <= 0
+    }
+}
+```
+
 
 ### Asymmetric Multiprocessor Programming (AMP)
 
@@ -65,7 +222,7 @@
 
 ### ctors dtors
 
-   Both crt0/crt1 do the same thing, basically do what is needed before calling main() (like initializing stack, setting irqs, etc.). You should link with one or the other but not both. They are not really libraries but really inline assembly code.
+   Both `crt0/crt1` do the same thing, basically do what is needed before calling main() (like initializing stack, setting IRQs, etc.). You should link with one or the other but not both. They are not really libraries but really inline assembly code.
 
 * `crt1.o` is used on system that support constructors and destructors (functions called before and after main and exit). In this case main is treated like a normal function call.
 * `crt0.o` is used on systems that does not support constructors/destructors.
@@ -73,11 +230,11 @@
 
 ### .init_array
 
-* Why did .init_array turn up?
+* Why did `.init_array` turn up?
 
-    We added .init_array/.fini_array in order to blend the SVR4 version of .init, which contained actual code, with the HP-UX version, which contained function pointers and used a DT_INIT_SZ entry in the dynamic array rather than prologue and epilogue pieces contributed from crt*.o files. The HP-UX version was seen as an improvement, but it wasn't compatible, so we renamed the sections and the dynamic table entries so that the two versions could live side-by-side and implementations could transition slowly from one to the other.
+    We added `.init_array/.fini_array` in order to blend the SVR4 version of .init, which contained actual code, with the HP-UX version, which contained function pointers and used a `DT_INIT_SZ` entry in the dynamic array rather than prologue and epilogue pieces contributed from `crt*.o` files. The HP-UX version was seen as an improvement, but it wasn't compatible, so we renamed the sections and the dynamic table entries so that the two versions could live side-by-side and implementations could transition slowly from one to the other.
     
-    On HP-UX, we used .init/.init_array for static constructors, and they registered the corresponding static destructors on a special atexit list, rather than adding destructors to `.fini_array`, so that we could handle destructors on dlclose() events properly (subject to your interpretation of "properly" in that context)
+    On HP-UX, we used `.init/.init_array` for static constructors, and they registered the corresponding static destructors on a special atexit list, rather than adding destructors to `.fini_array`, so that we could handle destructors on dlclose() events properly (subject to your interpretation of "properly" in that context)
 The order of execution differs between `.ctors` and `.init_array`
 
 * Backwarding order of `.ctors` section
