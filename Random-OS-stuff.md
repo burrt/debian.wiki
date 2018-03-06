@@ -1,7 +1,12 @@
 # Contents
 
 * [Basics](#basics)
-    * [Producer and consumer problem](#producer-consumer-problem)
+    * [Processors vs threads](#processors-vs-threads)
+    * [Concurrency and synchronisation](#concurrency-and-synchronisation)
+        * [Semaphores](#semaphores)
+        * [Producer and consumer problem](#producer-consumer-problem)
+    * [File Systems](#file-systems)
+* [Terms](#terms)
 * [Routines](#initialisation-routines)
 * [Position Independent Code](#pic-position-independent-code)
 * [Global Offset Table](#got-global-offset-table)
@@ -183,6 +188,106 @@ consumer() {
 }
 ```
 
+## File systems
+
+I'm going to over-simplify this because there's just too much to write about.
+
+The OS manages from FD table - device driver on a typical storage stack.
+
+|Stack          |Description        |Hides                                |Exposes|
+|---------------|-------------------|-------------------------------------|-------|
+|Application    |Syscall interface: create, open, read, write etc.        |||
+|FD table<br>OF table|File (open) descriptor table - keeps track of files opened by user-level processes. Implements semantics of FS syscalls.|||
+|VFS            |Virtual FS - unified interface to *multiple* file systems.|||
+|FS             ||Physical location of data on the disk|Directory heirarchy, symbolic file names, random-access files, protection.|
+|Buffer cache<br>Disk scheduler|Keeps recently access disk blocks in memory. Schedule disk accesses from multiple processes for performance and fairness. This all occurs in memory.|
+|Device driver  ||Hides device specific protocol e.g. USB3|Exposes block-device interface (linear sequence of blocks)|
+|Disk controller||Hides disk geometry, bad sectors|Exposes linear sequence of blocks|
+|Physical disk  |Hard disk platters: tracks, sectors|||
+
+### File structure
+
+Three types:
+* byte sequence (most popular for OS)
+* record sequence
+* key-based, tree structure
+
+#### Byte stream
+
+* OS considers it to be unstructured
+* simplifies file management for OS
+* applications can impose their own structure
+
+#### Records
+
+* collection of bytes treated as a unit
+* operations at the level of records e.g. `read_rec`
+* *file is a collection of similar records*
+* OS can optimise operations on records
+
+#### Tree of records
+
+* records of variable length
+* key association and retrieval
+* databases or some data processing systems
+
+### Implementation
+
+A file system must do the following:
+* map symbolic names to block addresses
+* track which blocks belong to which files
+* block order in file
+* blocks that are free for allocation
+* store this in some metadata
+
+### Allocation strategies
+
+##### Contiguous allocation
+
+* (+) easy bookkeeping (track start block + size)
+* (+) increases performance for sequential operations
+* (-) need maximum file size at time of creation
+* (-) external fragmentation - as files are deleted, disk blocks become fragmented/sparse
+
+##### Dynamic allocation
+* (+) allocates space on demand
+* (+) allocation in fixed-sized blocks
+* (+) no external fragmentation
+* (+) doesn't require pre-allocation of file size
+* (-) internal fragmentation - blocks internally can be sparsely filled
+* (-) file blocks are scattered across disk - can become semi-random
+* (-) metadata management becomes complicated - many strategies
+ 
+
+#### Linked list allocation 
+
+* link blocks together starting with the head
+* (+) good for sequential access
+* (-) poor random access
+* (-) blocks end up scattered across the disk due to freeing lists - block corruption/loss
+
+
+#### File allocation table
+
+* map the *entire* FS in a separate table - like a page table
+* table is copied into memory
+* random access is fast (table is loaded into memory first)
+* (-) this starts to use huge amounts of space
+* (-) freeing a block is slow
+* e.g. FAT32
+
+
+#### i-node based allocation
+
+* separate table for each file (i-node)
+* only keep table for open files in memory
+* fast random access
+* i-nodes are stored usually at the start of the disk
+    * fixed size
+    * last i-node entry points to an extension i-node
+* e.g. ext2, ext3
+
+## Terms
 
 ### Asymmetric Multiprocessor Programming (AMP)
 
@@ -205,7 +310,7 @@ consumer() {
 * Destructors - termination routines - that are called when the program terminates
     * called in forward order
 * The linker must generate a list of these constructors/descructors `__CTOR_LIST__` and the exec file format traverses these lists at startup/exit.
-* Sections .ctors and .dtors and usually set aside for these lists
+* Sections `.ctors` and `.dtors` and usually set aside for these lists
 * On systems that support .init, parts of crtstuff.c are compiled into that section. The program is linked by the gcc driver by:
    `ld -o output_file crti.o crtegin.o ... -lgcc crtend.o crtn.o`
 * The *prologue* of a function `__init` appears in the `.init` section of `crti.o`
@@ -222,7 +327,7 @@ consumer() {
 
 ### ctors dtors
 
-   Both `crt0/crt1` do the same thing, basically do what is needed before calling main() (like initializing stack, setting IRQs, etc.). You should link with one or the other but not both. They are not really libraries but really inline assembly code.
+   Both `crt0/crt1` do the same thing, basically do what is needed before calling main() (like initialising stack, setting IRQs, etc.). You should link with one or the other but not both. They are not really libraries but really inline assembly code.
 
 * `crt1.o` is used on system that support constructors and destructors (functions called before and after main and exit). In this case main is treated like a normal function call.
 * `crt0.o` is used on systems that does not support constructors/destructors.
@@ -308,7 +413,7 @@ To be populated.
 #### Responsible for:
 * the sizes, layout, and alignment of data types
 * the calling convention, which controls how functions' arguments are passed and return values retrieved;
-    * eg. whether all parameters are passed on the stack or some are passed in registers, which registers are used for which function parameters
+    * e.g. whether all parameters are passed on the stack or some are passed in registers, which registers are used for which function parameters
     * whether the first function parameter passed on the stack is pushed first or last onto the stack
 * how an application should make system calls to the operating system and, if the ABI specifies direct system calls rather than procedure calls to system call stubs, the system call numbers
 * in the case of a complete operating system ABI, the binary format of object files, program libraries and so on.
@@ -317,7 +422,7 @@ To be populated.
 
 ### Consists of these main sections:
 1. ELF Header
-    * Specifics the arch, machine, endianness, 32/64 bitness
+    * Specifics the arch, machine, endianness, 32/64 bit
     * Specifies where the SHT, PHT are located
 2. Program Header Table
     * The program header table tells the system how to create a process image.
