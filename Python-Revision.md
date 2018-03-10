@@ -105,7 +105,6 @@ These are immutable sequences and assignment to its members aren't possible howe
 See [the docs for more info](https://docs.python.org/3.3/library/collections.html#collections.namedtuple).
 
 
-
 ### Range
 
 The `range` type is similar to Python 2.7 `xrange` where it has constant space cost - small memory usage like generators.
@@ -269,6 +268,11 @@ print(l1)  # [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 10, 11, 12]
 
 ### Lists, generators and other interesting built-ins
 
+For Python 3.x:
+
+> Removed reduce(). Use functools.reduce() if you really need it; however, 99 percent of the time an explicit for loop is more readable.
+
+
 ```python
 # built-in functions
 q, r = divmod(9, 4)  # 9//4 == 2, 9-(4*2) == 1
@@ -311,7 +315,7 @@ def expd(x):
 
 map(expd, range(10))
 
-# reduce(function, sequence)
+# functools.reduce(function, sequence)
 # returns a single value constructed by calling the binary function function 
 # on the first two items of the sequence, then on the result and 
 # the next item, and so on
@@ -423,6 +427,8 @@ File open modes
 ## Time complexity
 
 Some of the optimised data structures Python for better performance summarised from the [Python wiki](https://wiki.python.org/moin/TimeComplexity).
+
+For additional information for time complexity, see my [other page](
 
 ### list
 
@@ -746,11 +752,16 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
 |`^, $`      |Match the start or end of the string respectively.                              |
 |`\`         |Inhibit the **specialness** of a character. <br>So, for example, use `\.` to match a period or `\\` to match a slash. If you are unsure if a character has special meaning, such as `@`, you can put a slash in front of it, `\@`, to make sure it is treated just as a character. |
 
-### Repetition
+### match, search, findall
 
-* `+`: 1 or more occurrences of the pattern to its left, e.g. `i+` = one or more i's
-* `*`: 0 or more occurrences of the pattern to its left
-* `?`: match 0 or 1 occurrences of the pattern to its left
+* `match`: only finds the string on the **beginning** i.e. ignore space delimited strings apart from the first one!
+* `search`: similar to `match` but it will return the **first match** of the string.
+* `findall`: will return **all** matches as a list and we can also use group extraction quite nicely!
+
+### Tips
+
+* `{1-4}` will match 104 times!
+
 
 ### Email
 
