@@ -6,11 +6,11 @@
 
 ## Basics
 
-[Compulsory docs link](#https://golang.org/doc/)
+[Compulsory docs link](https://golang.org/doc/)
 
 ### Docstrings
 
-See more [here](#https://blog.golang.org/godoc-documenting-go-code).
+See more [here](https://blog.golang.org/godoc-documenting-go-code).
 
 The convention is simple: to document a type, variable, constant, function, or even a package, write a regular comment directly preceding its declaration, with no intervening blank line. Godoc will then present that comment as text alongside the item it documents. For example, this is the documentation for the `fmt` package's `Fprint` function:
 
@@ -173,4 +173,4 @@ b = b[1:]      // len(b)=4, cap(b)=4
 
 ### Defers
 
-[See more here](#https://blog.golang.org/defer-panic-and-recover)
+[See more here](https://blog.golang.org/defer-panic-and-recover)
