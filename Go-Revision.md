@@ -1,17 +1,30 @@
 # Contents
 
 * [Basics](#basics)
-* Slices
+* [Slices](#slices)
 * [Defers](#defers)
 
 ## Basics
 
 [Compulsory docs link](#https://golang.org/doc/)
 
+### Docstrings
+
+See more [here](#https://blog.golang.org/godoc-documenting-go-code).
+
+The convention is simple: to document a type, variable, constant, function, or even a package, write a regular comment directly preceding its declaration, with no intervening blank line. Godoc will then present that comment as text alongside the item it documents. For example, this is the documentation for the `fmt` package's `Fprint` function:
+
+```go
+// Fprint formats using the default formats for its operands and writes to w.
+// Spaces are added between operands when neither is a string.
+// It returns the number of bytes written and any write error encountered.
+func Fprint(w io.Writer, a ...interface{}) (n int, err error) {
+```
+
 ### Types
 
 * `int`
-* `float32, `float64`
+* `float32`, `float64`
 * `bool`
 * `string`
 * `byte`: alias for `uint8`
@@ -104,19 +117,56 @@ func main() {
 s := "go is interesting"  // double quotes matter!
 fmt.Printf("Type: %T, val: %v\n", 100, 100)
 fmt.Printf("Type: %T, without quotes: %v, with quotes: %q\n", s, s, s)
-%g
+// %g
 ```
 
 ### Slices
 
 Slices deserves its own space - really awesome data structure like lists in Python but better and a bit more magic.
 
+* length of a slice is the number of elements it contains.
+* capacity of a slice is the number of elements in the underlying array, counting from the first element in the slice.
+* `len(s)` and `cap(s)`.
+
 ```go
+// more interesting ones
+s := []struct {
+        i int
+        b bool
+    }{
+        {11, false},
+        {13, true},
+    }
+
 // extending a slice
 // actually allocates in multiples of 2
 var s []int            // len(0), cap(0)
 s = append(s, 0, 1)    // len(3), cap(2)
 s = append(s, 2, 3, 4) // len(5), cap(8)
+
+// array literal
+a := [3]bool{true, true, false};
+// this creates the same array as above, then builds a slice that references it
+a := []bool{true, true, false}
+
+// iterate slice with range
+for i, v := range a {
+    fmt.Printf("index: %d = val: %d\n", i, v)
+}
+```
+
+#### make
+
+The make function allocates a zeroed array and *returns a slice* that refers to that array:
+
+```go
+a := make([]int, 5)  // len(a)=5
+
+// to specify a capacity, pass a third argument to make:
+b := make([]int, 0, 5) // len(b)=0, cap(b)=5
+
+b = b[:cap(b)] // len(b)=5, cap(b)=5
+b = b[1:]      // len(b)=4, cap(b)=4
 
 ```
 
