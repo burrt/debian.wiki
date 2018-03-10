@@ -101,24 +101,11 @@ Time and space complexity are measured in terms of:
 ## Uninformed searches
 
 Examples:
-* [Breadth First Search](#breadth-first-search)
 * [Uniform Cost Search](#uniform-cost-search)
+* [Breadth First Search](#breadth-first-search)
 * [Depth First Search](#depth-first-search)
 * [Depth Limited Search](#depth-first-search-limited)
 * [Iterative Deepening Search](#iterative-deepening-search)
-
-### Breadth First Search
-
-* Expand **all** nodes on the level **before* looking at the next level.
-* It doesn't take into account of distances - it follows the shallowest node!
-
-| Attribute  | Explanation                                                                     |
-|------------|---------------------------------------------------------------------------------|
-| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).                                                                       |
-| Time       | **O(b<sup>d</sup>)**                                                                          |
-| Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`          |
-| Optimal    | **Yes**, but **only** if all actions have the same cost - so if you had weighted edges.       |
-|Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
 
 
 ### Uniform Cost Search
@@ -136,12 +123,34 @@ Examples:
 |Optimal     |  **Yes**, it will always find the shortest-distance path.             |
 
 
+### Breadth First Search
+
+* Expand **all** nodes on the level **before* looking at the next level.
+* It doesn't take into account of distances - it follows the shallowest node!
+
+Difference with DFS:
+> It checks whether a vertex has been discovered before enqueueing the vertex rather than delaying this check until the vertex is dequeued from the queue.
+
+In order words, neighbour nodes can be added to the visited queue as well even it if hasn't been visited - this is actually an optimisation as it removes duplicated nodes on the unvisited fifo.
+
+| Attribute  | Explanation                                                                     |
+|------------|---------------------------------------------------------------------------------|
+| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).                                                                       |
+| Time       | **O(b<sup>d</sup>)**                                                                          |
+| Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`          |
+| Optimal    | **Yes**, but **only** if all actions have the same cost - so if you had weighted edges.       |
+|Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
+
 ### Depth First Search
 
 * It doesn't care about the optimal path - it traverses the tree to the deepest levels - this `m` could be infinite.
-* It it reaches a **dead end** or a node it has already visited - it will **mark** that path as invalid.
-* This saves space since it doesn't need to keep track of global state. 
+* Once a dead-end is reached, it returns and pops the next neighbour node at the `d-1`th level
 * Stack based implementation.
+
+Difference with BFS:
+> It delays checking whether a vertex has been discovered until the vertex is popped from the stack rather than making this check before adding the vertex.
+
+In other words, it cannot mark a node as visited like in BFS until it has been popped off the stack.
 
 | Attribute  | Explanation                                                  |
 |------------|--------------------------------------------------------------|
@@ -179,7 +188,7 @@ Examples:
 ## Informed searches
 
 * [Greedy search](#greedy-search)
-* [A* search](a-search)
+* [A* search](#a-search)
 * [Iterative Deepening A* Search](#iterative-deepening-a-search)
 * [Alpha Beta search](#alpha-beta-search) - an optimisation
 
