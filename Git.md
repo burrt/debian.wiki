@@ -1,6 +1,6 @@
 ### Generating SSH keys (copy paste from Github)
 
-```
+```shell
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 eval $(ssh-agent -s)
 ssh-add ~/.ssh/id_rsa
@@ -26,7 +26,7 @@ git push origin tag_name
 
 ```
 You could even do it the other way around:
-- make your bitbucket repo
+# make your bitbucket repo
 git clone bitbucket-repo
 cd bitbucket-repo
 git remote add upstream torvalds:linux
@@ -34,7 +34,7 @@ git fetch upstream
 git reset --hard upstream/master
 git push origin master -f
 
-You can get the right version with:
+# you can get the right version with:
 git fetch upstream --tags
 git tag
 git checkout <tagname>
@@ -44,7 +44,7 @@ git clone git@github.com:torvalds/linux.git
 git remote add bitbucket git@bitbucket:....
 git push bitbucket
 
-or even
+# or even
 git remote rm origin
 git remote add origin ...
 git push origin
