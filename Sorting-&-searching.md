@@ -3,6 +3,9 @@
 * [Time complexity](#big-o)
 * [Sorts](#sorts)
 * [Searching](#searching)
+    * [Uniformed searches](#uninformed-searches)
+    * [Informed searches](#informed-searches)
+    * [Heuristics](#heuristics)
 
 ## Definitions
 
@@ -65,6 +68,7 @@ Amortized analysis from [Wikipedia](https://en.wikipedia.org/wiki/Amortized_anal
 
 >The **potential** method is a form of the accounting method where the saved credit is computed as a function (the "potential") of the state of the data structure. The amortized cost is the immediate cost plus the change in potential.
 
+    * [Informed searches](#informed-searches)
 
 ## Sorts
 
@@ -81,19 +85,11 @@ Amortized analysis from [Wikipedia](https://en.wikipedia.org/wiki/Amortized_anal
 
 
 
-
 ## Searching
 
 Two different types:
 * **Uninformed** search can only distinguish goal states from non-goal states.
-  * Breadth First Search
-  * Uniform Cost Search
-  * Depth First Search
-  * Depth Limited Search
-  * Iterative Deepening Search
-
-* **Informed** search strategies use heuristics to try to get 'closer' to the goal.
-  * A* search
+* **Informed** search strategies use heuristics to try to get 'closer' to the goal using a heuristic.
 
 Time and space complexity are measured in terms of:
 * `b` – maximum branching factor of the search tree
@@ -102,10 +98,14 @@ Time and space complexity are measured in terms of:
 
 
 
-## Uniformed searches
+## Uninformed searches
 
-* These searches are governed mostly on `b`, `d` and `m`.
-* They are generally costly and efficiency has significant compromises and is dependent on the priority queue order.
+Examples:
+* [Breadth First Search](#breadth-first-search)
+* [Uniform Cost Search](#uniform-cost-search)
+* [Depth First Search](#depth-first-search)
+* [Depth Limited Search](#depth-first-search-limited)
+* [Iterative Deepening Search](#iterative-deepening-search)
 
 ### Breadth First Search
 
@@ -178,15 +178,10 @@ Time and space complexity are measured in terms of:
 
 ## Informed searches
 
-* Admissible heuristic 
-
-| Attribute  | Explanation                                          |
-|------------|------------------------------------------------------|
-|Complete    | Yes                                                  |
-|Time        | **O(b<sup>d</sup>)**                                 |
-|Space       | **O(bd)**                                            |
-|Optimal     | **Yes**, if step costs are identical                 |
-
+* [Greedy search](#greedy-search)
+* [A* search](a-search)
+* [Iterative Deepening A* Search](#iterative-deepening-a-search)
+* [Alpha Beta search](#alpha-beta-search) - an optimisation
 
 ### Greedy Search
 
@@ -252,12 +247,19 @@ Basic steps:
 ## Heuristics
 
 Some of them include:
+* Straight line distance
 * Manhattan
 * Diagonal 
 * Euclidean 
 * Breaking ties
 
 I think [this website](http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html) will summarise heuristics far better than I can.
+
+### Straight line distance
+
+```
+D = sqrt((x1 - x2)**2 + (y1 - y2)**2)
+```
 
 ### Manhattan
 
