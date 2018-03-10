@@ -22,11 +22,11 @@ git tag tag_name
 git push origin tag_name
 ```
 
-### Cloning a public repository and making your changes
+### Cloning a public repo and pushing your own repo
 
 ```
-You could even do it the other way around:
 # make your bitbucket repo
+#
 git clone bitbucket-repo
 cd bitbucket-repo
 git remote add upstream torvalds:linux
@@ -35,6 +35,7 @@ git reset --hard upstream/master
 git push origin master -f
 
 # you can get the right version with:
+#
 git fetch upstream --tags
 git tag
 git checkout <tagname>
@@ -45,6 +46,7 @@ git remote add bitbucket git@bitbucket:....
 git push bitbucket
 
 # or even
+#
 git remote rm origin
 git remote add origin ...
 git push origin
