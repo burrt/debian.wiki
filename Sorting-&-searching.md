@@ -22,7 +22,7 @@ Searching:
 * **Optimality**: does it always find a least-cost solution?
 * **Frontier**: nodes in queue to be explored.
 
-# Big-O
+## Big-O
 
 * Represents the asymptotic **worst case** (unless stated otherwise) time complexity
 * Big-O expressions do **not** have constants or low-order terms as when **n** gets larger these do not matter
@@ -49,8 +49,24 @@ Example of why time complexity matters:
 |100 |   7  | 700      | 10000         |1E+30           |
 |1000|   10 | 10000    | 1000000       |1E+301          |
 
+### Amortized complexity
 
-# Sorts
+Amortized analysis from [Wikipedia](https://en.wikipedia.org/wiki/Amortized_analysis)
+> Amortized analysis considers both the costly and less costly operations together over the whole series of operations of the algorithm. This may include accounting for different types of input, length of the input, and other factors that affect its performance.
+
+> The basic idea is that a **worst case** operation can alter the state in such a way that the worst case *cannot occur again for a long time*, thus "amortizing" its cost.
+
+> There are generally three methods for performing amortized analysis: the **aggregate method**, the **accounting method**, and the **potential method**. All of these give correct answers; the choice of which to use depends on which is *most convenient* for a particular situation.
+
+> **Aggregate** analysis determines the upper bound `T(n)` on the total cost of a sequence of n operations, then calculates the amortized cost to be `T(n) / n.`
+
+> The **accounting** method is a form of aggregate analysis which *assigns* to each operation an amortized cost which may differ from its actual cost. Early operations have an amortized cost higher than their actual cost, which accumulates a saved "credit" that pays for later operations having an amortized cost lower than their actual cost. 
+> Because the credit begins at zero, the *actual cost of a sequence of operations equals the amortized cost minus the accumulated credit*. Because the credit is required to be *non-negative*, the amortized cost is an **upper bound on the actual cost**. Usually, many short-running operations accumulate such a credit in small increments, while rare long-running operations decrease it drastically.[4]
+
+>The **potential** method is a form of the accounting method where the saved credit is computed as a function (the "potential") of the state of the data structure. The amortized cost is the immediate cost plus the change in potential.
+
+
+## Sorts
 
 * [Python implementation example](https://github.com/burrt/debian/blob/master/languages/python/sorts.py)
 
@@ -66,7 +82,7 @@ Example of why time complexity matters:
 
 
 
-# Searching
+## Searching
 
 Two different types:
 * **Uninformed** search can only distinguish goal states from non-goal states.
