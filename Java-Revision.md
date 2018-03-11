@@ -21,6 +21,12 @@
 
 ## Basics
 
+Definitions:
+* Object: is a software bundle of related state and behaviour.
+* Class: is a blueprint or prototype from which objects are created.
+* Interface: is a contract between a class and the outside world.
+* Package: is a namespace for organizing classes and interfaces in a logical manner.
+
 The four main OOP Java concepts:
 * Encapsulation
 * Inheritance
@@ -30,12 +36,51 @@ The four main OOP Java concepts:
 ```java
 class Hello {
     public static void main(String[] args) {
+        // constant
+        static final double PI = 3.142;
 
         // arrays
-        int[] myIntArray = new int[3];
-        int[] myIntArray = {1,2,3};
-        int[] myIntArray = new int[]{1,2,3};
+        int[] myIntArray1 = new int[3];
+        int[] myIntArray2 = {1,2,3};
+        int[] myIntArray3 = new int[]{1,2,3};
         int num[][] = new int[5][2];  // 2-D arrays
+ 
+        // iterate
+        for (int x: myIntArray1) {
+            System.out.println(x);
+        }
+
+        // copy arrays
+        // public static void arraycopy(Object src, int srcPos,
+        //                     Object dest, int destPos, int length)
+        System.arraycopy(myIntArray2, 0, 
+                         myIntArray1, 0, 3);
+        myIntArray3 = java.util.Arrays.copyOfRange(copyFrom, 0, 3);
+
+        // ternary operator
+        return_value = (true-false condition)
+                     ? (if true expression)
+                     : (if false expression);
+
+        // do-while (statement always executes once!)
+        do {
+            statement(s)
+        } while (expression);
+
+        // branch labels
+        outer:
+            for (int i = 0; i < 10; i++) {
+                for (int j = 0; j < 3; j++) {
+                    System.out.println(i + " - " + j);
+                    if (j == 1)
+                        // this usually defaults to inner
+                        // continue outer;
+                        break outer;  
+                }
+            }
+
+
+
     }
 }
 ```
@@ -308,8 +353,9 @@ public class Book {
 * In OOP, we often organize classes in hierarchy to avoid duplication and reduce redundancy. 
 * The classes in the **lower hierarchy inherit** all the variables (`static` attributes) and methods (dynamic behaviors) from the higher hierarchies. 
 * A class in the lower hierarchy is called a subclass (or **derived**, child, extended class). A class in the upper hierarchy is called a superclass (or base, parent class). 
-* By pulling out all the **common** variables and methods into the superclasses, and leave the **specialized** variables and methods in the subclasses, redundancy can be greatly reduced or eliminated as these common variables and methods do not need to be repeated in all the subclasses. For example:
+* By pulling out all the **common** variables and methods into the superclasses, and leave the **specialized** variables and methods in the subclasses, redundancy can be greatly reduced or eliminated as these common variables and methods do not need to be repeated in all the subclasses. 
 
+For example:
 ```
                           +--------------+
                           | SoccerPlayer |
