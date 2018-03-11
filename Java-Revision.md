@@ -2,11 +2,12 @@
 
 #### Links
 
-* [A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/java/)
+* [A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/#Java)
 * [Java 8 tutorial](https://docs.oracle.com/javase/tutorial/java)
 
 #### Sections
 
+* [Basics](#basics)
 * [Static methods](#methods)
 * [UML](#uml)
 * [Overloading](#overloading)
@@ -16,24 +17,45 @@
   * [Composition](#composition)
   * [Inheritance](#inheritance)
   * [Polymorphism](#polymorphism)
+  * [Abstract classes and interfaces](#abstract-classes--interfaces)
+
+## Basics
+
+The four main OOP Java concepts:
+* Encapsulation
+* Inheritance
+* Polymorphism
+* Abstraction
+
+```java
+class Hello {
+    public static void main(String[] args) {
+
+        // arrays
+        int[] myIntArray = new int[3];
+        int[] myIntArray = {1,2,3};
+        int[] myIntArray = new int[]{1,2,3};
+        int num[][] = new int[5][2];  // 2-D arrays
+    }
+}
+```
 
 ## Encapsulation
 
+> Encapsulation in Java is a mechanism of wrapping the data (variables) and code acting on the data (methods) together as a *single unit.* 
+
+> In encapsulation, the variables of a class will be hidden from other classes, and can be accessed *only* through the methods of their current class. Therefore, it is also known as **data hiding**.
+
 ### Members
 
-* **`public`**
+Also known as access control modifiers.
 
-The class/variable/method is accessible and available to all the other objects in the system.
-
-* **`private`**
-
-The class/variable/method is accessible and available within **this class only**.
-
-* **`static`**
-
-They belong to the **class** instead of a specific instance.
-
-It means that only **one** instance of a `static` field exists and it will be **shared by all instances** - like a global variable.
+* `public`: the class/variable/method is accessible and available to all the other objects in the system.
+* `private`: the class/variable/method is accessible and available within **this class only**.
+* `static`: they belong to the **class** instead of a specific instance. All instances will shared this field.
+* `final`: can only be initialised to **once** - compiler will check this.
+    * `final static`: useful for making a static constant for all classes.
+    * compiler doesn't care about the value, only the reference - see [More confusing stuff](#more-confusing-stuff)
 
 
 |Modifier      |Class|Package|Subclass|World|
@@ -43,30 +65,78 @@ It means that only **one** instance of a `static` field exists and it will be **
 |`no modifier` |Y    |Y      |N       |N    |
 |`private`     |Y    |N      |N       |N    |
 
-**`final static`**
 
-* Useful for constants that are shared for all classes.
+### More on static methods
 
-### Methods
-
-**`static`**
-
-Is a bit more interesting. 
-* A `static` method belongs to the class rather than object of a class.
+* A `static` method *belongs to the class* rather than object of a class.
 * A `static` method can be invoked without the need for creating an instance of a class.
 * A `static` method can access static data member and **can change** the value of it.
 
-#### Restrictions
+### More on final
 
-* **Instance methods** can access **instance** variables and **instance** methods directly.
-* **Instance methods** can access **class** variables and **class** methods directly.
-* **Class methods** can access **class** variables and **class** methods directly.
-* **Class methods** **cannot** access **instance variables or instance methods** directly—they must use an object reference. 
-  * Also, class methods **cannot** use the `this` keyword as there is **no** instance for `this` to refer to.
+* if you have initialised a final variable, then you cannot change it to refer to a different object.
+* `final` classes cannot be sub-classed
+* `final` methods cannot be overridden.
+* `final` methods can override.
+
+### More confusing stuff
+
+```java
+// scenario 1
+class Hello {
+    private final List li;  // instance variable
+
+    // constructors are only called once so this is safe
+    public Hello() {
+        li = new ArrayList();
+        li.add(1000);  // fine
+    }
+}
+
+// scenario 2
+class Hello {
+    private static final List li = new ArrayList();
+
+    public Hello() {
+        // li is not longer an instance variable
+        // so any changes are reflected at the Class level
+        li.add(1000);    
+    }
+}
+
+// scenario 3
+class Hello {
+    // only reference once and belongs to the Class
+    private static final List li;
+
+    // remember, constructors are called once per instance
+    // however, li belongs to Hello and therefore we cannot
+    // change where it references - hence compiler error
+    public Hello() {
+        li = new ArrayList();  // compiler error
+        li.add(1000);
+    }
+}
+
+```
+
+Explanation:
+* *scenario 1*: this is fine since the compiler knows that constructors are called only **once** for instances and since `List li` is an instance variable - this is safe.
+* *scenario 2*: now `List li` is a class variable that is initialised once at the top. We can mutate the list and will be seen in all instances of `Hello`.
+* *scenario 3*: we attempted to initialise a class variable in the constructor - but `List li` no longer belongs to an instance so therefore attempting to **change the value** of `List li` every time a new instance is created!
+
+
+### Methods
+
+* Instance methods: can access **instance** variables and **instance** methods directly.
+* Instance methods: can access **class** variables and **class** methods directly.
+* Class methods: can access **class** variables and **class** methods directly.
+* Class methods: **cannot** access **instance variables or instance methods** directly - they must use an object reference. 
+    * Also, class methods **cannot** use the `this` keyword as there is **no** instance for `this` to refer to.
 
 You can also have a **static block**:
 
-* Is used to initialize the `static` data member - but not instance variables!.
+* Is used to initialise the `static` data member - but not instance variables!.
 * It is executed before main method at the time of classloading.
 
 ```java
@@ -74,23 +144,9 @@ class Example {
     public static String staticString;
 
     static {
-        staticString = "Static block example - intialised before main!";
+        staticString = "Static block example - initialised before main!";
     }
 }       
-```
-
-#### Initialiser blocks
-
-* Similarly to `static` blocks, you can have initialiser blocks for **instance** variables.
-
-```java
-public Something {
-     private String privateInstanceString;
-     
-     {
-         this.privateInstanceString = "Hello world!";
-     }
-}
 ```
 
 ## UML
@@ -215,7 +271,6 @@ public class Hello {
             }
         }
     }
-
 }
 ```
 
@@ -358,6 +413,22 @@ public ClassName()
 
 ### Polymorphism
 
+So stemming from the definition of something having many forms, Java uses this to describe how an object can be many things.
+
+For example:
+```java
+interface Vehicle {}
+class MotorBike {}
+class RacingBike extends MotorBike implements Vehicle {}
+
+// a RacingBike is a MotorBike
+// a RacingBiki is a Vehicle
+// a RacingBiki is an object
+//
+// but that is not the case in the reverse
+// i.e. an object is/may not be a RacingBike
+```
+
 #### Substitution
 
   A subclass possesses all the attributes and operations of its superclass (because a subclass inherited all attributes and operations from its superclass). 
@@ -369,7 +440,7 @@ An example:
 ```java
 // Substitute a subclass instance to a superclass reference
 // Compiler checks to ensure that R-value is a subclass of L-value. 
-// Known as up-casting (Circle = superclass)
+// Known as up-casting (Circle == superclass)
 Circle c1 = new Cylinder(1.1, 2.2);
 
 // You can invoke all the methods defined in the Circle class for the reference c1
@@ -380,7 +451,7 @@ c1.getRadius();
 c1.getVolume();  // compilation error
 ```
 
-**Notes**:
+Explaination:
 
 * The error is because `c1` is a **reference** to the Circle class, which does **not** know about methods defined in the subclass Cylinder.
 * `c1` is a reference to the Circle class, but holds an **object of its subclass Cylinder**. 
@@ -401,14 +472,40 @@ c1.getArea();   // Run the overridden version!
 
 #### Up-casting
 
-* Substituting a subclass instance for its superclass is called "upcasting". 
-* This is because, in a UML class diagram, subclass is often drawn below its superclass. 
-* Upcasting is always safe because a subclass instance possesses all the properties of its superclass and can do whatever its superclass can do. 
-* The compiler checks for valid upcasting and issues error "incompatible types" otherwise. If RHS is a subclass of LHS.
+* Substituting a *subclass instance* for its superclass is called **upcasting**.
+* Upcasting is always safe because a subclass instance possesses **all** the properties of its superclass and can do whatever its superclass can do - compiler checks for your stupid errors.
+* If in your derived class, you also implement an interface - when upcasting, the extended interface methods are **not seen** and you need to cast it explicitly.
+
+```java
+List l = new ArrayList();  // ArrayList is a subclass of List (safe upcast)
+
+// example when we implement an interface in a derived class
+class Animal {}
+
+interface Meow {
+    public sayMeow() {
+        System.out.println("Meooowww!");
+    }
+}
+
+class Cat extends Animal implements {}
+
+Animal cat = new Cat();
+cat.sayMeow();        // compile error: cannot find symbol
+((Cat)cat).sayMeow()  // "Meooowww!"
+```
+
+Reasons for using up-casting:
+* If you want to replace one implementation with another, you can do it with minimal coding e.g. if you are currently using `ArrayList` and looking to change it to `LinkedList`, just change the place where the object is created.
+* API support - consider you got a 3rd party library which restricts you to use `ArrayList`. You can't use that library for code which uses `LinkedList`.
+* Code re-usability - the parent class methods can be re-written and all derived classes will be using the new implementations providing no overriding occurred.
+
+
 
 #### Down-casting
 
-* You can revert a substituted instance back to a subclass reference. This is called "downcasting". 
+* You can revert a substituted instance back to a subclass reference. This is called "downcasting".
+* A better example of down-casting would be: *a Cat is always an Animal but an Animal isn't always a Cat!*
 
 For example:
 
@@ -424,29 +521,27 @@ Point p1 = new Point();
 c1 = p1;
 
 // runtime error: java.lang.ClassCastException: Point cannot be casted to Circle
+// since Circle is not a subclass of Point!
 c1 = (Circle)p1;
 ```
 
-* Downcasting requires explicit type casting operator in the form of prefix operator (new-type). 
-* Downcasting is not always safe, and throws a runtime `ClassCastException` if the instance to be downcasted **does not** belong to the correct subclass. 
-* A subclass object can be substituted for its superclass, but the **reverse is not true**.
-* Pretty confusing - easy to get wrong.
+* Down-casting requires explicit type casting operator in the form of prefix operator (new-type). 
+* Down-casting is not always safe, and throws a runtime `ClassCastException` if the instance to be downcasted **does not** belong to the correct subclass. 
+* A subclass object can be substituted for its superclass (substitution), but the **reverse is not true**.
 
 
 ```java
-anObject instanceof aClass
-...
-
-// An instance of subclass is also an instance of its superclass. For example:
-
-Circle c1 = new Circle(1.1);
-Cylinder cy1 = new Cylinder(2.2, 3.3);
+// An instance of subclass is also an instance of its superclass
+// No upcasting here
+Circle c1 = new Circle(1.1);  // a Circle objext
+Cylinder cy1 = new Cylinder(2.2, 3.3);  // a Cylinder object
 
 System.out.println(c1 instanceof Circle);    // true
 System.out.println(c1 instanceof Cylinder);  // false
 System.out.println(cy1 instanceof Cylinder); // true
 System.out.println(cy1 instanceof Circle);   // true
- 
+
+// upcast Cylinder
 Circle c2 = new Cylinder(4.4, 5.5);
 System.out.println(c2 instanceof Circle);    // true
 System.out.println(c2 instanceof Cylinder);  // true
@@ -454,14 +549,49 @@ System.out.println(c2 instanceof Cylinder);  // true
 
 #### Polymorphism summary
 
-* A subclass instance processes all the attributes operations of its superclass. When a superclass instance is expected, it can be substituted by a subclass instance. In other words, a reference to a class may hold an instance of that class or an instance of one of its subclasses - it is called **substitutability**.
-* If a subclass instance is assign to a superclass reference, you can invoke the methods defined in the superclass only. You **cannot** invoke methods defined in the subclass.
+* A subclass instance processes *all the attributes operations* of its superclass. 
+* When a superclass instance is expected, it can be substituted by a subclass instance - it is called **substitutability**.
+* If a subclass instance is assign to a superclass reference, you can invoke the methods defined in the **superclass only**. You **cannot** invoke methods defined in the subclass.
 * However, the substituted instance retains its own identity in terms of overridden methods and hiding variables. If the subclass overrides methods in the superclass, the subclass's version will be executed, **instead** of the superclass's version.
 
 
-### Abstract classes & Interfaces
+### Abstract classes & interfaces
 
-**`abstract`**
+Basically interfaces acts as **rules** - they must be implemented. Abstract classes however, allow the flexibility of partial implementations as well as allowing private members, etc. (though Java 9 does allow more flexibility with interfaces)
 
+An `abstract` method is a method with only signature (i.e. the method name, the list of arguments and the return type) without implementation (i.e. the method's body).
 
+An example `abstract` class:
+```java
+abstract public class Shape {
+    ......
+    // we don't know the area since we don't know what type of shape it is!
+    abstract public double getArea();
+}
+```
 
+#### UML
+```
+                          +------------------+
+                          | Shape            |
+                          |------------------|
+                          |-color:String     |
+                          |------------------|
+                          |+getArea():double | // abstract methods should be italics
+                          |+toString():String| // normal default implemented method
+                          +---------.--------+
+                                   /_\
+                                    |
+             +----------------------+--------------------+
+             |                                           |
+    +------------------+                         +------------------+
+    | Rectangle        |                         | Triangle         |
+    +------------------+                         +------------------+
+    |+length:int       |                         |+base:int         |
+    |+width:int        |                         |+height:int       |
+    +------------------+                         +------------------+
+    |+getArea():double |                         |+getArea():double | // subclass implements
+    |+toString():String|                         |+toString():String| // overrides parent
+    +------------------+                         +------------------+
+
+```
