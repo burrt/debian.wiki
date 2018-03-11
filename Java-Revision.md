@@ -74,7 +74,7 @@ Also known as access control modifiers.
 
 ### More on final
 
-* if you have initialised a final variable, then you cannot change it to refer to a different object.
+* If you have initialised a `final` variable, then you cannot change it to refer to a different object.
 * `final` classes cannot be sub-classed
 * `final` methods cannot be overridden.
 * `final` methods can override.
@@ -121,9 +121,9 @@ class Hello {
 ```
 
 Explanation:
-* *scenario 1*: this is fine since the compiler knows that constructors are called only **once** for instances and since `List li` is an instance variable - this is safe.
-* *scenario 2*: now `List li` is a class variable that is initialised once at the top. We can mutate the list and will be seen in all instances of `Hello`.
-* *scenario 3*: we attempted to initialise a class variable in the constructor - but `List li` no longer belongs to an instance so therefore attempting to **change the value** of `List li` every time a new instance is created!
+* *Scenario 1*: this is fine since the compiler knows that constructors are called only **once** for instances and since `List li` is an instance variable - this is safe.
+* *Scenario 2*: now `List li` is a class variable that is initialised once at the top. We can mutate the list and will be seen in all instances of `Hello`.
+* *Scenario 3*: we attempted to initialise a class variable in the constructor - but `List li` no longer belongs to an instance so therefore attempting to **change the value** of `List li` every time a new instance is created!
 
 
 ### Methods
@@ -399,7 +399,8 @@ For example:
 If **no** constructor is defined in a class, Java compiler automatically create a no-argument (no-arg) constructor, that simply issues a `super()` call, as follows:
 
 ```java
-// If no constructor is defined in a class, compiler inserts this no-arg constructor 
+// if no constructor is defined in a class, 
+// compiler inserts this no-arg constructor 
 public ClassName() 
 {  
    super();   // call the superclass' no-arg constructor
@@ -467,8 +468,8 @@ c1.getArea();   // Run the overridden version!
 #### Summary
 
 * A subclass instance can be assigned (substituted) to a superclass' reference.
-* Once substituted, we can invoke methods defined in the superclass; we **cannot** invoke methods defined in the subclass.
-* However, if the **subclass overrides** inherited methods from the superclass, the subclass **(overridden) versions** will be invoked.
+* Once substituted, we can invoke methods defined in the superclass; we **cannot** invoke methods defined in the subclass when up-casting.
+* However, if the **subclass overrides** inherited methods from the superclass, the subclass' (overridden) versions will be invoked.This is the default case.
 
 #### Up-casting
 
@@ -564,11 +565,18 @@ An `abstract` method is a method with only signature (i.e. the method name, the 
 An example `abstract` class:
 ```java
 abstract public class Shape {
-    ......
+    private String name;
+
     // we don't know the area since we don't know what type of shape it is!
     abstract public double getArea();
 }
 ```
+
+* `abstract` classes can't be instantiated; just like interfaces
+* An `abstract` method cannot be declared `final`, as `final` method cannot be overridden
+* An `abstract` method, on the other hand, must be overridden in a **descendant** before it can be used.
+* An `abstract` method cannot be `private` (which generates a compilation error). This is because `private` method are *not* visible to the subclass and thus cannot be overridden!
+
 
 #### UML
 ```
@@ -594,4 +602,28 @@ abstract public class Shape {
     |+toString():String|                         |+toString():String| // overrides parent
     +------------------+                         +------------------+
 
+```
+
+#### Interfaces
+
+* Enforces an interface/protocol is implemented - allows you to program at the interface level not the implementation level
+* Can contain constants `public static final` - not recommended in the case of multiple inheritance
+* Is a `public abstract class` by default **without any** implementations -  all methods must be implemented
+* Polymorphism can be used with interfaces like normally
+
+Changes in later versions of Java:
+* Java 8: `default`, `static` methods supported
+* Java 9: `private` methods supported
+
+```java
+// formal syntax
+[public|protected|package] interface interfaceName
+[extends superInterfaceName] {
+   // constants
+   static final ...;
+
+   // public abstract methods' signature
+   // or default, static, private ...
+   ...
+}
 ```
