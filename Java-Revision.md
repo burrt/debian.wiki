@@ -85,6 +85,34 @@ class Hello {
 }
 ```
 
+### ArrayList vs LinkedList
+
+```java
+// LinkedList<E>
+
+get(int index)              // O(n/4) average
+add(E element)              // O(1)
+add(int index, E element)   // O(n/4) average
+                            // O(1) when index = 0 
+                            // main benefit of LinkedList<E>
+remove(int index)           // O(n/4) average
+Iterator.remove()           // O(1) 
+                            // main benefit of LinkedList<E>
+ListIterator.add(E element) // O(n/4) average
+
+// ArrayList<E>
+
+get(int index)              // O(1)
+                            // main benefit of ArrayList<E>
+add(E element)              // O(1) amortized
+                            // O(n) worst-case since the array must be resized and copied
+add(int index, E element)   // O(n/2) average
+remove(int index)           // O(n/2) average
+Iterator.remove()           // O(n/2) average
+ListIterator.add(E element) // O(n/2) average
+```
+
+
 ## Encapsulation
 
 > Encapsulation in Java is a mechanism of wrapping the data (variables) and code acting on the data (methods) together as a *single unit.* 
