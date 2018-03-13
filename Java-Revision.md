@@ -90,26 +90,23 @@ class Hello {
 ```java
 // LinkedList<E>
 
-get(int index)              // O(n/4) average
+get(int index)              // O(n)
 add(E element)              // O(1)
-add(int index, E element)   // O(n/4) average
-                            // O(1) when index = 0 
-                            // main benefit of LinkedList<E>
-remove(int index)           // O(n/4) average
+add(int index, E element)   // O(n)
+remove(int index)           // O(n)
 Iterator.remove()           // O(1) 
-                            // main benefit of LinkedList<E>
-ListIterator.add(E element) // O(n/4) average
+ListIterator.add(E element) // O(n)
 
 // ArrayList<E>
 
 get(int index)              // O(1)
-                            // main benefit of ArrayList<E>
 add(E element)              // O(1) amortized
-                            // O(n) worst-case since the array must be resized and copied
-add(int index, E element)   // O(n/2) average
-remove(int index)           // O(n/2) average
-Iterator.remove()           // O(n/2) average
-ListIterator.add(E element) // O(n/2) average
+                            // O(n) worst-case since the array 
+                            //      must be resized and copied
+add(int index, E element)   // O(n)
+remove(int index)           // O(n)
+Iterator.remove()           // O(n)
+ListIterator.add(E element) // O(n)
 ```
 
 
