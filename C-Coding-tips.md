@@ -1,24 +1,20 @@
 #### Mallocing by reference
 
 ```c
-#include <stdio.h>
-
-int main(int argc, char** argv)
+int main(int argc, char **argv)
 {
     int *buffer;
-
-    if (alloc_pixels(&buffer) == NO_ERROR)
-        printf("Memory allocated: %d bytes", _msize(buffer));
+    alloc_memory(&buffer); // pass by reference
 }
 
 // Notice we are applying an additional level of indirection
 // We could have simply returned a pointer to the malloc'd
 // memory like normally but we can do this via parameters as well
-int alloc_memory(int **b)
+void alloc_memory(int **b)
 { 
-    *b = (int *)malloc(10); 
+    *b = (int *)malloc(10); // dereferencing gives us the 
+                            // original pointer
     assert(*b != NULL);
-    return 1;
 } 
 ```
 
@@ -26,35 +22,34 @@ int alloc_memory(int **b)
 - Useful for passing functions as parameters to a different function.
 
 ```c
-/* Normal function */
+// Normal function
 int addInt(int n, int m) {
     return n+m;
 }
 
-/* Define a pointer to a function which receives 2 ints and returns an int. */
+// Define a pointer to a function which receives 2 ints and returns an int.
 int (*functionPtr)(int,int);
 functionPtr = &addInt;           // Now we can safely point to our function
 int sum = (*functionPtr)(2, 3);  // sum == 5
 
-/* Passing the pointer to another function is basically the same. */
+// Passing the pointer to another function is basically the same.
 int add2to3( int (*functionPtr)(int, int) ) 
 {
     return (*functionPtr)(2, 3); // function pointer is a parameter to add2to3
 }
 
-/* this is a function called functionFactory which receives parameter n
- * and returns a pointer to another function which receives two ints
- * and it returns another int 
- */
+// this is a function called functionFactory which receives parameter n
+// and returns a pointer to another function which receives two ints
+// and it returns another int 
 int (*functionFactory(int n))(int, int) 
 {
     printf("Got parameter %d", n);
-    int (*functionPtr)(int,int) = &addInt;
+    int (*functionPtr)(int,int) = &addInt;  // func ptr -> &func
     return functionPtr;
 }
 
-/* But it's much nicer to use a typedef function pointer */
-typedef int (*myFuncDef)(int, int);
+// But it's much nicer to use a typedef function pointer
+typedef int (*myFuncDef)(int, int);  // myFuncDef is the name to replace
 
 myFuncDef functionFactory(int n) // only the parameter and func name is retained
 { 
@@ -67,13 +62,11 @@ myFuncDef functionFactory(int n) // only the parameter and func name is retained
 #### typedef
 
 ```c
-typedef struct S { 
-} S;
+// better this way
+typedef struct S {} S;
 
-// equivalent below
-
-struct S { 
-};
+// equivalent
+struct S {};
 typedef struct S S;
 ```
 
@@ -112,21 +105,6 @@ perror("My error string") // Just use perror(), much easier
                 printf(" in %s at line: %d\r\n", __FILE__, __LINE__); \
                 __sys_term(); \
             }
-```
-
-#### Common variables
-
-###### continue statement
-```c
-   //do loop execution
-   do {
-      if (a == 15) {
-         a = a + 1;
-         continue;
-      }
-      printf("value of a: %d\n", a);
-      a++;
-   } while (a < 20 );
 ```
 
 ###### C types
