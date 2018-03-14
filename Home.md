@@ -1,50 +1,48 @@
-### Exiting VIM
+#### Exiting VIM
 
 `:wq` or `:x`
 
-### Ternary operator in C
+The only commands you need to know - then switch to Emacs.
 
-```c
-int x = (true) ? 1 : 2; // boolean_expr ? true : false;  
-((i < 3) ? i : j) = 7;  // more fucked up example
-```
-
-### Generate sha-256
+#### Random commands that are sometimes useful
 
 ```bash
-sha256sum file | diff - shafile
+sha256sum file | diff - shafile             # generate sha-256
+export PATH=$PATH:~/opt/bin:~/opt/node/bin  # export PATH
+history -c                                  # reset history
+reset
 ```
 
-### Export PATH in .bashrc
+#### time
 
-`export PATH=$PATH:~/opt/bin:~/opt/node/bin`
+```bash
+time a.out
+# real 0m0.003s  # user + system: often 'stopwatch'
+                 # not 'accurate' - fork(), program might
+                 # not be running at all
+# user 0m0.000s  # in userland
+# sys  0m0.001s  # kernel time e.g. syscalls, interrupts
 
-### Adding user to another group
+```
+
+#### Adding user to another group
 
 `usermod -aG additional_groups username`
+
 * Be sure you don't omit the `-a` flag, otherwise it will also remove the user from groups not in `additional_groups`
 * List of groups in `/etc/groups`
 
-### Making scripts
+#### Adding your scripts to PATH
 
 * Create your `~/bin` directory
 * In your `.bashrc`, add it to your `PATH=$PATH:~/bin`
 * Add a shebang `#!/bin/bash` to your script 
-    * Better to use `#!/usr/bin/env bash`?
+    * Better to use `#!/usr/bin/env bash`
 * Give it exec permissions: `chmod +x script`
 
-### Clear the terminal's search history
 
-`history -c` or `reset`
 
-### Time command: real, user, sys
-
-* **User**: for loops etc. no syscalls
-* **System**: time spend in syscalls: read/write/fork etc.
-* **Real**: User + System
-    * Sometimes not exact; `fork()`, the program might not be "executing" at all
-
-### Redirection
+#### Redirection
 
 `./somescript >/dev/null 2>&1`
 
@@ -56,7 +54,7 @@ To break it up:
   * Now we already have `>/dev/null` at the end of the script which means **all** `STDOUT` will be written to `/dev/null`. 
   * Since `STDERR` is now going to `STDOUT` (because of `2>&1`) both `STDERR` **and** `STDOUT` go to `/dev/null`.
 
-### File handlers
+#### File handlers
 
 |Integer value    | Name 	    | `<unistd.h>` symbolic constant | `<stdio.h>` file stream |
 | --------------  | ----------------|------------------------------  |-----------------------  |
