@@ -12,6 +12,10 @@ char *p1 = "String";
 char p2[] = "String";
 char p3[7] = "String"; // NULL terminated
 
+// length of an array
+int arr[4] = {1, 2, 3};
+int num_elements = sizeof(arr)/sizeof(arr[0]);  // total_size/element_size
+
 strncpy(p3, p2, sizeof(p1)-1); // strncpy doesn't auto NULL terminate
 
 // ternary operator
