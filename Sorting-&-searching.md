@@ -68,7 +68,6 @@ Amortized analysis from [Wikipedia](https://en.wikipedia.org/wiki/Amortized_anal
 
 >The **potential** method is a form of the accounting method where the saved credit is computed as a function (the "potential") of the state of the data structure. The amortized cost is the immediate cost plus the change in potential.
 
-    * [Informed searches](#informed-searches)
 
 ## Sorts
 
@@ -88,8 +87,8 @@ Amortized analysis from [Wikipedia](https://en.wikipedia.org/wiki/Amortized_anal
 ## Searching
 
 Two different types:
-* **Uninformed** search can only distinguish goal states from non-goal states.
-* **Informed** search strategies use heuristics to try to get 'closer' to the goal using a heuristic.
+* [Uninformed searches](#uninformed-searches) can only distinguish goal states from non-goal states.
+* [Informed searches](#informed-searches) search strategies use heuristics to try to get 'closer' to the goal using a heuristic.
 
 Time and space complexity are measured in terms of:
 * `b` – maximum branching factor of the search tree
