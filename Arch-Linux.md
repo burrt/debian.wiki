@@ -62,12 +62,13 @@ gtk-font-name = DejaVu Sans 11
 - Not all the steps, it you're using `i3` as a WM, use its `bindsym` features to adjust `sys/proc`
   - Using `i3`, you can use their `bindsym`
 - Actually the latest updates seems to have fixed the brightness keys!!
+- `xbacklight` can be used to adjust them manually
 
 ### Autologin
 
 - Create a new service file similar to `getty@.service` by copying it to `/etc/systemd/system/`
   - `cp /usr/lib/systemd/system/getty@.service /etc/systemd/system/autologin@.service`
-- You will then have to symlink that autologin@.service to the getty service for the tty on which 
+- You will then have to symlink that `autologin@.service` to the getty service for the tty on which 
   you want to autologin, for examply for tty1:
   - `ln -s /etc/systemd/system/autologin@.service /etc/systemd/system/getty.target.wants/getty@tty1.service`
 - Modify `autologin@.service` and reload daemon files, start service
@@ -114,7 +115,17 @@ WPAConfigSection=(
 ```
 sudo wifi-menu -o  
 # generate profile to /etc/netctl
+# and hash the password
 ```
+
+### xrandr
+
+```
+xrandr --output HDMI1 --mode 1920x1080_60.00
+xrandr --output HDMI1 --mode 1920x1080 --rate 60
+# don't attempt to turn off a laptop screen...
+```
+
 
 ### dotfiles
 
