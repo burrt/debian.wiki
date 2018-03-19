@@ -1,5 +1,10 @@
 # Contents
 
+* [Basics](#basics)
+    * [printf](#printf)
+    * [static](#static)
+    * [enum](#enum)
+* [Stack & heap](#stack-and-heap)
 * [Operator precedence](#operator-precedence)
 
 ## Basics
@@ -8,7 +13,7 @@
 // arrays
 char buf[2] = "";      // same as: char buf[10] = {0, 0};
 
-char *p1 = "String";
+char *p1 = "String";  // NOTE: this is read-only
 char p2[] = "String";
 char p3[7] = "String"; // NULL terminated
 
@@ -24,6 +29,8 @@ int x = (true)
         ? 1 
         : 2;
 ((i < 3) ? i : j) = 7;  // more confusing example up example
+(false) ? printf("Always false!\n")
+        : printf("Won't reach here ever..\n");
 ```
 
 ### printf
@@ -36,22 +43,20 @@ int x = (true)
 * `%-10s`: prints the string, but prints at least 10 characters. If the string is smaller “whitespace” is added at the end.
 
 
-### Static
+### static
 
 - A `static` variable **inside** a function keeps its value between invocations.
 - A `static` **global** variable or a function is "seen" only in the file it's declared in
 
 ```c
-void foo()
-{
+void foo() {
     int a = 10; static int sa = 10;
     a += 5;
     sa += 5;
     printf("a = %d, sa = %d\n", a, sa);
 }
 
-int main()
-{
+int main() {
     int i;
     for (i = 0; i < 10; ++i)
         foo();
@@ -67,14 +72,59 @@ int var1;         // has global scope and static allocation
 static int var2;  // has file scope and static allocation
 ```
 
+### enum
+
+```c
+// default values are 0, 1..
+// to get a string representation, you need to have an
+// array of strings for each index - or macro hacks
+// the elements must be unique in its scope - can't have
+// two 'MON', even if different enums
+// UPPERCASE_UNDERSCORE is standard
+typedef enum weekday {
+    MON, TUES, WED, THURS, FRI, SAT, SUN
+} weekday;  // so we don't need to do this: enum weekday day = Mon;
+
+typedef enum boolean {
+    TRUE = 1,  // we can assign them values instead
+    FALSE = 0  // and they can have the same values
+} boolean;
+
+boolean t_f = FALSE;
+
+```
+
 ## Stack and Heap
 
 ```c
-  char *ptr;                // Nothing allocated except sizeof(ptr)
-  bool b = true;            // Allocated on the stack.
-  char buffer[500];         // Create 500 bytes on the stack
-  ptr = new char[500];       // Create 500 bytes on the heap - calls malloc
-  delete pBuffer;           // void free(void *ptr);
+void *foo(int **second_array) {
+    // malloc int array[10] in heap like normal
+    int *ptr = (int *)malloc(sizeof(int)*10);
+
+    // malloc a second array using the reference passed in
+    // note: de-referencing  will point to the original pointer!
+    *second_array = (int *)malloc(sizeof(int)*10); 
+
+    // casting as (void *) can be useful for allocating
+    // memory for 'generic' types
+    // you need to remember to free this pointer!
+    return (void *)ptr;
+}
+
+int main(int argc, char **argv) {
+    // your normal stack variables
+    // generally there's a stack size limit hence you normally
+    // don't declare super large variables here
+    // also malloc'ing memory allows it to survive the life cycle
+    // of this function - useful for nested functions
+    int stack_var = 10;               
+
+    int *reference_pointer;  // we want to obtain a array of ints
+    foo(&reference_pointer); // so we pass by reference
+    free(reference_pointer);
+
+    return 0;
+}
 ```
 
 ## Prefix and Postfix operands
