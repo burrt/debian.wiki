@@ -7,6 +7,17 @@
 * [Stack & heap](#stack-and-heap)
 * [Operator precedence](#operator-precedence)
 
+## Style guide
+
+[I agreed with most of what was said here](https://users.ece.cmu.edu/~eno/coding/CCodingStandard.html#formatting)
+
+Summary:
+* 79 column rule
+* `_` delimiter
+* `g_` prefix for globals
+* UPPERCASE for `enum`, `#define`
+
+
 ## Basics
 
 ```c
