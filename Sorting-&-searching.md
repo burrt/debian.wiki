@@ -80,9 +80,12 @@ Amortized analysis from [Wikipedia](https://en.wikipedia.org/wiki/Amortized_anal
 |Selection   | O(n<sup>2</sup>)    | * Non-adaptive <br> * Stability depends   <br> * In-place  |[Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
 |Merge       | O(nlog(n))          | * Non-adaptive <br> * Unstable   <br> * In-place         ||* Splits the array into sub-arrays, then recursively sorts and merges the sub-arrays.|
 |Heap        | O(nlog(n))          | * Non-adaptive <br> * Unstable   <br> * In-place         |||
-|Quick       | O(nlog(n))          | * Adaptive     <br> * Stability depends                  ||* Makes use of pivots and applies divide and conquer strategy to sort.|
+|Quick       | O(nlog(n))          | * Adaptive     <br> * Stability depends                  |[Wikipedia](https://en.wikipedia.org/wiki/Quicksort)|* Makes use of pivots and applies divide and conquer strategy to sort.|
 
+### Quick sort
 
+A few useful links:
+* [Partition comparison](https://cs.stackexchange.com/questions/11458/quicksort-partitioning-hoare-vs-lomuto)
 
 ## Searching
 
