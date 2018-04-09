@@ -287,13 +287,3 @@ function heuristic(node) =
 
 Basically when the search needs to decide upon two or more paths to search but they are both **equal** cost, we can introduce a bias in the path cost algorithm. This may break a heuristic being admissible - read the link for further explanation.
 
-
-# Binary trees
-
-**This section needs a complete overhaul...**
-- k=2; each node has 2 children (left, right)
-- n node Binary tree has:
-    - degenerate: n-1 levels (this is not the same as "un-balanced")
-    - balanced: log<sub>2</sub>(n)
-- recursive search for insertion of node
-- Breadth/Depth traversals
