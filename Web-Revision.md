@@ -1,6 +1,16 @@
+# Contents
+
+* [HTTP Codes](#http-codes)
+* [HTML Basics](#html)
+* [CSS Basics](#css)
+
 ## HTTP Codes
 
 * [Complete List](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
+* [2XX Success](#2xx-success)
+* [3XX Redirection](#3xx-redirection)
+* [4XX Client errors](#4xx-client-errors)
+* [5XX Server errors](#5xx-server-errors)
 
 ### 2XX Success
 
@@ -60,20 +70,82 @@
 
 ## HTML
 
+Quick examples:
 ```html
 <!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>My test page</title>
+  </head>
+  <body>
+    <p>This is my page</p>
+  </body>
+</html>
+```
 
-<html> ... </html>
-<head> <title> head only contains the title of the page
-<body> ... contains everything else
-<h1> <h2> ... headings
+Different elements:
+```html
+<head></head>
+<!-- 
+    Acts as a container for everything that you DON'T want to show on the page - metadata.
+    e.g. description, CSS, char set declarations, title
+-->
+
+<meta charset="utf-8">
+<!--
+    Sets the char set to UTF-8
+-->
+
+<meta name="author" content="Geoff">
+<!--
+    Useful for setting author, descriptions etc. for search engines (key words), web scrappers 
+-->
+
+<title></title>
+<!--
+    Sets the title of the page.
+-->
+
+<link rel="stylesheet" href="my-css-file.css">
+
+<script src="my-js-file.js"></script>
+<!--
+    Usually, placing this at the end before </body> is better since
+    the JS may attempt to access an element that doesn't exist yet
+    in the HTML content.
+-->
+
+<h1><h2>...<h6>
 <p>paragraphs</p>
-<br>
-<ul>Unordered lists</ul>
-  <li>Item one</li>
-<ol>Ordered lists</ol>
+<br></br>
+
+<ul><!-- Unordered list -->
+    <li>List item</li>
+</ul>
+
+<ol><!-- Ordered lists -->
+    <li>1. First</li>
+</ol>
+
+<!-- 
+Strong importance and emphasis - contextual.
+
+This affects e-readers where the word is read louder/tone.
+Emphasis or strong importance elements are automatically
+converted to italics and bold but shouldn't be used for
+these purposes since they're contextual.
+-->
+<em>Emphasis - italics</em>
+<strong>Strong importance</strong>
+
+<i>Italics - foreign words, technical terms, thought..</i>
+<b>Bold - start of a list item, product name, key words</b>
+<u>Underlined - proper name, misspelling..</u>
+
+
 <a> href="url.com" <img> src"url.com"</> </a>
-<br line break/> 
+
 
 <!-- comment -->
 <link href="/style.css" type="css">
