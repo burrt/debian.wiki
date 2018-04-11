@@ -19,4 +19,8 @@ Shift + F6                # Refactor/rename
 Ctrl + Y                  # Delete current line
 Ctrl + Shift + F          # Search everywhere
 Ctrl + Shift + Z          # Redo
+Ctrl + Shift + U          # Upper/lower case toggle
+
+Ctrl + Shift + F12        # Show editor page only
+Alt + Left/Right          # Move left/right between tabs
 ```
