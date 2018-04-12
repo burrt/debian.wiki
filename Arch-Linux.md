@@ -1,3 +1,16 @@
+
+## Useful packages
+
+* [archey3](https://wiki.archlinux.org/index.php/Archey3) - say no more
+* [i3/i3status/i3lock](https://wiki.archlinux.org/index.php/i3) - personal preference, I like the window tiling
+* [feh](https://wiki.archlinux.org/index.php/feh) - image viewer
+* [gnome-screenshot](https://wiki.archlinux.org/index.php/taking_a_screenshot) - basic screenshot (no gnome dependencies)
+* [foxitreader](https://aur.archlinux.org/packages/foxitreader/) - only use it for annotating pdf files, should use an alternative
+* [screen](https://wiki.archlinux.org/index.php/GNU_Screen) - switch between terminal screens, like tabbing but better. Stop using haha.
+
+Many more but sometimes I forget about these packages so I listed them here.
+
+
 ## Fonts
 
 * Arch Linux gives me so much pain with fonts - especially with your configuration changes due to 'something'.
