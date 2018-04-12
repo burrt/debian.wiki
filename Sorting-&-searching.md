@@ -1,6 +1,6 @@
 # Contents
 
-* [Time complexity](#big-o)
+* [Time complexity](#time-complexity)
 * [Sorts](#sorts)
 * [Searching](#searching)
     * [Uniformed searches](#uninformed-searches)
@@ -25,7 +25,16 @@ Searching:
 * **Optimality**: does it always find a least-cost solution?
 * **Frontier**: nodes in queue to be explored.
 
-## Big-O
+## Time complexity
+
+To be populated.
+
+* Big-O (n)
+* Theta (n)
+* Small-O (n)
+* Omega (n)
+
+### Big-O
 
 * Represents the asymptotic **worst case** (unless stated otherwise) time complexity
 * Big-O expressions do **not** have constants or low-order terms as when **n** gets larger these do not matter
@@ -34,15 +43,15 @@ Searching:
   * i.e. O(log<sub>2</sub>(n)) = O(log<sub>3</sub>(n)) as log<sub>b</sub>(a) * log<sub>a</sub>(n) = log<sub>b</sub>(n)
 
 
-|O(n)      | Explanation                                                                  |
-|----------|------------------------------------------------------------------------------|
-|O(1)      | Instructions in the program are executed a fixed number of times, **independent** of the `n` |
-|O(log(n)) | Some divide & conquer algorithms with trivial splitting and combining operations |
-|O(n)      | Every element of the input has to be processed, usually in a straight forward way.|
-|O(nlog(n))| Divide & conquer algorithms where splitting/combining operation is proportional to the input. <br> e.g. merge, heap, quick |
-|O(n<sup>2</sup>)| Slgorithms which have to compare each input value with every other input value. <br> e.g. bubble, insertion, selection |
-|O(n<sup>3</sup>)| Only feasible for very small problem sizes |
-|O(2<sup>n</sup>)| Of almost no practical use|
+|Big-O      | Term | Explanation                                                                  |
+|----------|------|-----------------------------------------------------------------------|
+|O(1)      | Constant|Instructions in the program are executed a fixed number of times, **independent** of the `n` |
+|O(log(n)) | Logarithmic| Some divide & conquer algorithms with trivial splitting and combining operations. e.g. binary search |
+|O(n)      | Linear| Every element of the input has to be processed, usually in a straight forward way. e.g. linear search|
+|O(nlog(n))| Logarithmic| Divide & conquer algorithms where splitting/combining operation is proportional to the input. <br> e.g. merge, heap, quick |
+|O(n<sup>2</sup>)| Quadratic| Algorithms which have to compare each input value with every other input value. <br> e.g. bubble, insertion, selection |
+|O(n<sup>3</sup>)| - |Only feasible for very small problem sizes |
+|O(2<sup>n</sup>)| Exponential| Of almost no practical use|
 
 Example of why time complexity matters:
 
