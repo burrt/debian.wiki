@@ -27,12 +27,25 @@ Searching:
 
 ## Time complexity
 
+Useful links:
+* [Easy mode intro](https://discrete.gr/complexity/)
+* [Different complexities from Hackerrank](https://www.hackerearth.com/practice/basic-programming/complexity-analysis/time-and-space-complexity/tutorial/)
+
 To be populated.
 
-* Big-O (n)
-* Theta (n)
-* Small-O (n)
-* Omega (n)
+We basically only care about O(n) since it is more practical and easier to calculate compared to Θ(n). Remember we only care about asymptotic behaviour hence the removal of constants and only caring about the most dominant n.
+
+|Asymptotic comparison operator| Explanation|
+|------------------------------|--------------------------------------------------------------|
+|o(n) - Small-O of n     | Asymptotic 'loose' upper bound - if we know a O(n) is **not** a tight bound, we can denote a o(n)|
+|O(n) - Big-O of n       | Asymptotic upper bound - can't be worse than this but can be *better*|
+|Θ(n) - Theta n          | Asymptotic tight bound - exactly the behaviour|
+|Ω(n) - Big-Omega of n   | Asymptotic lower bound|
+|ω(n) - Small-Omega of n | Asymptotic 'loose' lower bound - similar to small-o of n|
+
+To determine if a bound is tight, we have to compare O(n) and Θ(n). If O(n) > Θ(n), then we say the **bound is not tight** and can generally speaking, replace O(n) with o(n).
+
+For example, we have Θ(n) and O(n<sup>2</sup>) for a given algorithm, we can determine that the bound is not tight and can denote o(n<sup>2</sup>).
 
 ### Big-O
 
