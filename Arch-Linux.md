@@ -7,8 +7,13 @@
 * [gnome-screenshot](https://wiki.archlinux.org/index.php/taking_a_screenshot) - basic screenshot (no gnome dependencies)
 * [foxitreader](https://aur.archlinux.org/packages/foxitreader/) - only use it for annotating pdf files, should use an alternative
 * [screen](https://wiki.archlinux.org/index.php/GNU_Screen) - switch between terminal screens, like tabbing but better. Stop using haha.
+* [bash-completion](https://wiki.archlinux.org/index.php/Bash#Tab_completion) - attempts to complete bash commands!
+* [pkgfile](https://wiki.archlinux.org/index.php/pkgfile) - attempts to find the command/package if `Command not found` - combine with the `bashrc` to be useful
 
 Many more but sometimes I forget about these packages so I listed them here.
+
+Other things:
+* [Bashrc customization](https://wiki.archlinux.org/index.php/User:Grufo/Color_System's_Bash_Prompt)
 
 
 ## Fonts
