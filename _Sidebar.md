@@ -6,3 +6,4 @@
 * [C Revision](https://github.com/burrt/debian/wiki/C-Revision)
 * [Bash](https://github.com/burrt/debian/wiki/Bash)
 * [Cool commands](https://github.com/burrt/debian/wiki/Cool-commands)
+* [ASCII table](https://github.com/burrt/debian/wiki/ASCII-table)
