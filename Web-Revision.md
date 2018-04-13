@@ -84,37 +84,39 @@ Quick examples:
 </html>
 ```
 
-Different elements:
+### Basics
+
 ```html
-<head></head>
 <!-- 
     Acts as a container for everything that you DON'T want to show on the page - metadata.
     e.g. description, CSS, char set declarations, title
 -->
+<head></head>
 
-<meta charset="utf-8">
 <!--
     Sets the char set to UTF-8
 -->
+<meta charset="utf-8">
 
-<meta name="author" content="Geoff">
 <!--
-    Useful for setting author, descriptions etc. for search engines (key words), web scrappers 
+    Useful for setting author, descriptions etc. 
+    for search engines (key words), web scrappers 
 -->
+<meta name="author" content="Geoff">
 
-<title></title>
 <!--
     Sets the title of the page.
 -->
+<title></title>
 
 <link rel="stylesheet" href="my-css-file.css">
 
-<script src="my-js-file.js"></script>
 <!--
     Usually, placing this at the end before </body> is better since
     the JS may attempt to access an element that doesn't exist yet
     in the HTML content.
 -->
+<script src="my-js-file.js"></script>
 
 <h1><h2>...<h6>
 <p>paragraphs</p>
@@ -126,10 +128,10 @@ Different elements:
 
 <ol><!-- Ordered lists -->
     <li>1. First</li>
+    <li>2. Second</li>
 </ol>
 
-<!-- 
-Strong importance and emphasis - contextual.
+<!-- Strong importance and emphasis - contextual.
 
 This affects e-readers where the word is read louder/tone.
 Emphasis or strong importance elements are automatically
@@ -143,8 +145,63 @@ these purposes since they're contextual.
 <b>Bold - start of a list item, product name, key words</b>
 <u>Underlined - proper name, misspelling..</u>
 
+<!-- Hyperlinks
 
-<a> href="url.com" <img> src"url.com"</> </a>
+You can also hyperlink images or anything else.
+The title attribute for hover over.
+The target attribute can also be used for opening
+in new tab/window behaviour.
+The download attribute to supply a default file name on save.
+The mailto: attribute uses the default email application
+to mail to the specified email address.
+
+You can also use the id attribute to use as anchors.
+-->
+<a href="url.com"
+   title="Facebook sucks">
+   Inline text here.
+</a>
+<a href="url.com" 
+    <img> src"url.com"</img> 
+</a>
+<a href="...download.url.com"
+   download="firefox-39-installer.exe">
+  Download Firefox 39 for Windows
+</a>
+<a href="mailto:nowhere@mozilla.org">
+    Send email to nowhere
+</a>
+<a href="mailto:nowhere@mozilla.org?
+    cc=name2@rapidtables.com&
+    bcc=name3@rapidtables.com&
+    subject=The%20subject%20of%20the%20email&
+    body=The%20body%20of%20the%20email">
+    Send mail with cc, bcc, subject and body
+</a>
+
+<!-- Anchoring -->
+<h1 id="Heading_link">Contents</h1>
+<a href="index.html#Heading_link">link to heading</a>
+
+
+<!-- Description lists
+
+heading
+    Paragraph description...
+-->
+<dl>
+  <dt>soliloquy</dt>
+  <dd>In drama, where a character speaks to themselves, representing their 
+      inner thoughts or feelings and in the process relaying them to 
+      the audience (but not to other characters.)</dd>
+  <dt>monologue</dt>
+  <dd>In drama, where a character speaks their thoughts out loud to share 
+      them with the audience and any other characters present.</dd>
+  <dt>aside</dt>
+  <dd>In drama, where a character shares a comment only with the audience 
+      for humorous or dramatic effect. This is usually a feeling, thought, 
+      or piece of additional background information.</dd>
+</dl>
 
 
 <!-- comment -->
@@ -156,6 +213,31 @@ these purposes since they're contextual.
 </div>
 <div class="somegroupname two">
 </div>
+
+```
+
+#### Quotations
+
+```html
+<blockquote>Stuff inside here will automatically render as an indented paragraph.</blockquote>
+
+<!-- You would probably like to cite sources in the hyperlinks -->
+<p>
+    <blockquote>
+        <a href="url.com"><cite>The docs say that: (italics)</cite></a>
+        Stuff inside here will automatically render as an indented paragraph.
+    </blockquote>
+</p>
+
+<!-- If you want an inline quote (without rendering a paragraph) -->
+<p>
+    <q>
+        Stuff inside here will automatically render as an inline quote.
+        It will also be wrapped with double quotes!
+    </q>
+    -- <a href="url.com"><cite>The docs say that: (italics)</cite></a>
+</p>
+
 
 ```
 
