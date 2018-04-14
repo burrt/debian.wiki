@@ -1,7 +1,7 @@
 ## ASCII table
 ```
 Dec Hex Char                           Dec Hex Char     Dec Hex Char     Dec Hex Char
-------------                          ------------    ------------    ------------
+------------                           ------------     ------------     ------------
   0  0   NUL (null)                     32  20  SPACE    64  40  @        96  60  `
   1  1   SOH (start of heading)         33  21  !        65  41  A        97  61  a
   2  2   STX (start of text)            34  22  "        66  42  B        98  62  b
