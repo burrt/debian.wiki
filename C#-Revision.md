@@ -209,8 +209,6 @@ static void UsingStatement(string[] args)
 
 #### Accessibility
 
-Remember that static methods **cannot** access instance methods while instance methods can access both.
-
 * `public`
     * Access not limited
 * `protected`
@@ -316,3 +314,18 @@ args[1] = y;
 args[2] = z;
 Console.WriteLine(s, args);
 ```
+
+#### Methods
+
+Remember that `static` methods **cannot** access instance methods while instance methods can access both since `static` methods belong to the class.
+
+* Virtual
+    * `virtual` modifier
+    * *run-time* type of instance is determines the actual method implementation
+* Non-virtual
+    * default method types
+    * *compile-time* type of instance is determines the actual method implementation
+* Abstract
+    * they are `virtual` methods with **no** implementation and can only belong in an `abstract` class
+    * they **must** be overridden in a non-abstract derived class
+
