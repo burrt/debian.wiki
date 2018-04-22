@@ -209,6 +209,7 @@ static void UsingStatement(string[] args)
 
 #### Accessibility
 
+Remember that static methods **cannot** access instance methods while instance methods can access both.
 
 * `public`
     * Access not limited
@@ -216,10 +217,102 @@ static void UsingStatement(string[] args)
     * Access limited to this class or classes derived from this class
 * `internal`
     * Access limited to the current assembly (.exe, .dll, etc.)
-* `protected internal
+* `protected internal`
     * Access limited to the containing class or classes derived from the containing class
 * `private`
     * Access limited to this class
 * `private protected`
     * Access limited to the containing class or classes derived from the containing type within the same assembly
 
+#### Base classes
+
+```c#
+
+public class Point
+{
+    public int x, y;
+    public Point(int x, int y) 
+    {
+        this.x = x;
+        this.y = y;
+    }
+}
+public class Point3D: Point
+{
+    public int z;
+    public Point3D(int x, int y, int z) : 
+        base(x, y) 
+    {
+        this.z = z;
+    }
+}
+
+// up-casting works as intended
+Point a = new Point(10, 20);
+Point b = new Point3D(10, 20, 30);
+```
+
+#### Parameters
+
+Like D, it supports both **value and reference parameters**. Value parameters means that the arguments are initialised as local variables, reference parameters `ref` are not!
+
+##### Reference parameter
+
+```c#
+using System;
+class RefExample
+{
+    static void Swap(ref int x, ref int y) 
+    {
+        int temp = x;
+        x = y;
+        y = temp;
+    }
+    public static void SwapExample() 
+    {
+        int i = 1, j = 2;
+        Swap(ref i, ref j);
+        Console.WriteLine($"{i} {j}");    // Outputs "2 1"
+    }
+}
+```
+
+##### Out parameter
+
+```c#
+using System;
+    class OutExample
+    {
+        static void Divide(int x, int y, out int result, out int remainder) 
+        {
+            result = x / y;
+            remainder = x % y;
+        }
+        public static void OutUsage() 
+        {
+            Divide(10, 3, out int res, out int rem);
+            Console.WriteLine("{0} {1}", res, rem);	// Outputs "3 1"
+        }
+    }
+}
+```
+
+##### Parameter array
+
+```c#
+public class Console
+{
+    public static void Write(string fmt, params object[] args) { }
+    public static void WriteLine(string fmt, params object[] args) { }
+    // ...
+}
+
+Console.WriteLine("x={0} y={1} z={2}", x, y, z);
+// equivalent
+string s = "x={0} y={1} z={2}";
+object[] args = new object[3];
+args[0] = x;
+args[1] = y;
+args[2] = z;
+Console.WriteLine(s, args);
+```
