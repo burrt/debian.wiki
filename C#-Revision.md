@@ -322,10 +322,57 @@ Remember that `static` methods **cannot** access instance methods while instance
 * Virtual
     * `virtual` modifier
     * *run-time* type of instance is determines the actual method implementation
+    * these methods **can** be modified in a derived class
+    * you **cannot** use these modifiers with virtual methods: `static`, `abstract, `override`
 * Non-virtual
     * default method types
     * *compile-time* type of instance is determines the actual method implementation
 * Abstract
     * they are `virtual` methods with **no** implementation and can only belong in an `abstract` class
     * they **must** be overridden in a non-abstract derived class
+
+A basic use case:
+
+```c#
+using System;
+using System.Collections.Generic;
+public abstract class Expression
+{
+    public abstract double Evaluate(Dictionary<string,object> vars);
+}
+
+public class Constant: Expression
+{
+    double value;
+    public Constant(double value) 
+    {
+        this.value = value;
+    }
+    // overriding abstract methods in a derived class is mandatory
+    public override double Evaluate(Dictionary<string,object> vars) 
+    {
+        return value;
+    }
+}
+```
+
+Example of virtual and non-virtual:
+
+```c#
+public class Base
+{
+    public virtual void Foo()
+    {
+        Console.WriteLine("base");
+    }
+}
+
+public class Derived
+{
+    public virtual void Foo()
+    {
+        Console.WriteLine("derived");
+    }
+}
+```
 
