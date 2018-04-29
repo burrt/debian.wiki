@@ -9,6 +9,7 @@
 * [Expressions](#expressions)
 * [Misc examples](#misc-examples)
 * [Classes](#classes)
+    * [Accessibility](#accessibility)
 
 
 ### Types
