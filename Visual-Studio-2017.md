@@ -1,8 +1,17 @@
 ## Hotkeys
 
 ```
+F5                  # start debugging, Shift + F5 to stop
+F10                 # step over line, skip over function calls
+F11                 # step into functions, initializations as well
+F12                 # go to definition
+
+Ctrl + F5           # start without debugging and set bp at end of main
+Ctrl + Shift + B    # build solution
+
 Ctrl + K, Ctrl + C  # comment out code block
 Ctrl + C, Ctrl + V  # duplicate current line if nothing selected
+Ctrl + .            # expand help/warning/error
 
 Ctrl + K, Ctrl + F  # reformat selected
 Ctrl + K, Ctrl + D  # reformat whole document
@@ -14,7 +23,14 @@ Ctrl + K, Ctrl + D  # reformat whole document
 Abbreviations can be completed by typing then pressing Tab.
 
 ```
-cw  # Console.WriteLine
+cw  # generate Console.WriteLine, remove first paren for other method overloads
 ctor  # generate a default constructor
 testm  # generate a default test method
+prop  # generate properties
+for  # for loop with int i intializer etc.
 ```
+
+## Misc
+
+* Holding down `Alt` and dragging the cursor will allow box select
+    * The cursor will also be spawned at the start of the cursor as well
