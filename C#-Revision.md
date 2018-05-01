@@ -7,6 +7,8 @@
 
 * [Types](#types)
 * [Expressions](#expressions)
+* [Delegates](#delegates)
+* [Exceptions](#exceptions)
 * [Misc examples](#misc-examples)
 * [Classes](#classes)
     * [Accessibility](#accessibility)
@@ -65,6 +67,74 @@ Some interesting ones:
 * `x ?? y`: Evaluates to `y` if `x` is `null`, to `x` otherwise
 * `x ? y : z`: Evaluates `y` if `x` is `true`, `z` if `x` is `false`
 * `(T x) => y`: Anonymous function (lambda expression)
+
+### Delegates
+
+* These are basically function pointer equivalent
+
+```c#
+// declare this is in some namespace
+public delegate int DelegateName(int firstArg, int secondArg);
+
+// now you can instantiate the delegate function in some constructor for example
+public class bar
+{
+    DelegateName FunctionPtr;
+    public bar()
+    {
+        FunctionPtr = new DelegateName(foo);
+        // alternatively you can do this?
+        // FunctionPtr = foo;
+        // we can call/(de)attach multiple delegates - can no longer reset FunctionPtr
+        // FunctionPtr += foo2
+        // FunctionPtr -= foo2
+    }
+
+    // here's a function
+    public int foo(int x, y)
+    {
+        return x + y;
+    }
+
+    // now we can run the delegate in a property for example
+    private int _sum = 0;
+    public int PropertyNameSum
+    { 
+        get
+        {
+            return _sum;
+        }
+        set
+        {
+            _sum = FunctionPtr(foo);
+        }
+    }
+}
+```
+
+### Exceptions
+
+```c#
+try
+{
+    int x = 10 / 0;
+}
+catch (DivideByZero ex)
+{
+    Console.WriteLine("Trying to divide by zero");
+}
+```
+
+For files or streams, we can use the `using` like `with` in Python:
+
+```c#
+using System.IO;
+using (StreamWriter f = File.CreateText("test_file.txt"))
+{
+    f.WriteLine("Write this line to file");
+}
+```
+
 
 ### Misc examples
 
