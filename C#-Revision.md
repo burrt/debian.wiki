@@ -12,6 +12,7 @@
 * [Misc examples](#misc-examples)
 * [Classes](#classes)
     * [Accessibility](#accessibility)
+    * [Abstract](#abstract)
 
 
 ### Types
@@ -106,7 +107,7 @@ public class bar
         }
         set
         {
-            _sum = FunctionPtr(foo);
+            _sum = FunctionPtr(0, value);
         }
     }
 }
@@ -122,16 +123,6 @@ try
 catch (DivideByZero ex)
 {
     Console.WriteLine("Trying to divide by zero");
-}
-```
-
-For files or streams, we can use the `using` like `with` in Python:
-
-```c#
-using System.IO;
-using (StreamWriter f = File.CreateText("test_file.txt"))
-{
-    f.WriteLine("Write this line to file");
 }
 ```
 
@@ -446,4 +437,17 @@ public class Derived
     }
 }
 ```
+
+#### Abstract
+
+* Can contain partial implementations of a class - thus **cannot** be instantiated
+* Often paired with `override` and `virtual`
+* Remember; an `abstract` method has **no** implementation but an `abstract` class can have virtual or non-virtual methods
+* If a class derives from an `abstract` class, check permissions e.g. `private` -> `protected`
+
+#### Interface
+
+* Can **only** contain `abstract` methods
+* **All** methods are not implemented
+* If you are inheriting a base class and also implementing an interface, inheritance comes first
 
