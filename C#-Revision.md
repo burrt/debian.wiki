@@ -4,6 +4,12 @@
 
 ## Style guide
 
+Use `PascalCasing` for all identifies **except** parameters which use `CamelCasing`. Also `_privateMemberCamelCase`.
+
+#### Do Not's
+
+* Avoid underscores
+* Avoid abbreviations and acronyms
 
 ## Basics
 
@@ -18,7 +24,7 @@
     * [Accessibility](#accessibility)
     * [Abstract](#abstract)
     * [Interface](#interface)
-
+    * [Partial](#partial)
 
 ### Types
 
@@ -86,7 +92,7 @@ private static void Main()
     {
         Console.WriteLine("Delegate & lambda function");
         Console.WriteLine("Exiting delegate & lambda function");
-    };
+    }
     f();
 }
 ```
@@ -354,7 +360,7 @@ An interesting keyword is `sealed`:
 ```c#
 public class D : C
 {
-    public sealed override void DoWork() { };
+    public sealed override void DoWork() { }
 }
 ```
 
@@ -515,7 +521,8 @@ public class Derived : Base
 #### Abstract
 
 * Can contain partial implementations of a class - thus **cannot** be instantiated
-* Often paired with `override` and `virtual`
+* An `abstract` class **must** provide implementation for all interface members
+* Often paired with `override` and `virtual` - actually abstract methods implicitly virtual
 * Remember; an `abstract` method has **no** implementation but an `abstract` class can have virtual or non-virtual methods
 * `abstract` methods can only exist in `abstract` classes
 * If a class derives from an `abstract` class, check permissions e.g. `private` -> `protected`
@@ -551,4 +558,41 @@ public class F : E
 * If you are inheriting a base class and also implementing an interface, inheritance comes first
 * They can contain:  methods, properties, events, indexers
 * They cannot contain: constants, fields, operators, instance constructors, finalizers, or types
-* Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static` 
+* Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static`
+
+#### Partial
+
+You can split class implementations using `partial` but they must be in the same `namespace`. 
+Good thing namespaces can be split across multiple files as well. 
+It is also applicable to `struct` and `interface` which is a bit more relevant.
+
+```c#
+// Foo.cs
+namescape ns
+{
+    public partial PartClass
+    {
+        public void Foo() {}
+    }
+}
+
+// Bar.cs
+namescape ns
+{
+    public partial PartClass
+    {
+        public void Bar() {}
+    }
+}
+
+partial struct S1
+{
+    void Struct_Test() { }
+}
+
+partial struct S1
+{
+    void Struct_Test2() { }
+}
+```
+
