@@ -1,18 +1,23 @@
-
 ## Links
 
 [MS C# Guide](https://docs.microsoft.com/en-us/dotnet/csharp/index)
+
+## Style guide
+
 
 ## Basics
 
 * [Types](#types)
 * [Expressions](#expressions)
+    * [Lambda expressions](#lambda-expressions)
+* [Operators](#operators)
 * [Delegates](#delegates)
 * [Exceptions](#exceptions)
 * [Misc examples](#misc-examples)
 * [Classes](#classes)
     * [Accessibility](#accessibility)
     * [Abstract](#abstract)
+    * [Interface](#interface)
 
 
 ### Types
@@ -68,6 +73,64 @@ Some interesting ones:
 * `x ?? y`: Evaluates to `y` if `x` is `null`, to `x` otherwise
 * `x ? y : z`: Evaluates `y` if `x` is `true`, `z` if `x` is `false`
 * `(T x) => y`: Anonymous function (lambda expression)
+
+#### Lambda expressions
+
+A horrible way to do nothing:
+
+```c#
+delegate void delegateFunc();
+private static void Main()
+{
+    delegateFunc f = () => 
+    {
+        Console.WriteLine("Delegate & lambda function");
+        Console.WriteLine("Exiting delegate & lambda function");
+    };
+    f();
+}
+```
+
+Other maybe more useful e.g. in LINQ:
+
+```c#
+// Say in a Class
+public override string ToString() => $"{fname} {lname}".Trim();
+public Point Move(int dx, int dy) => new Point(x + dx, y + dy);   
+
+// The Enumerable.Where has two methods overloads
+var shortDigits = digits.Where((digit, index) => digit.Length < index);
+IEnumerable<string> query = fruits.Where(fruit => fruit.Length < 6);
+```
+
+### Operators
+
+[Full list from MS docs](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/).
+
+#### Some interesting ones
+
+* `??`: returns the left-hand operand if the operand is not `null`; otherwise it returns the right hand operand. 
+* `?.` or `?[]`: used to test for null before performing a member access `?.` or index `?[]` operation
+```c#
+int? length = customers?.Length; // null if customers is null   
+Customer first = customers?[0];  // null if customers is null  
+int? count = customers?[0]?.Orders?.Count();  // null if customers, the first customer, or Orders is null  
+```
+* `?:`: ternary operator
+```c#
+condition ? first_expression : second_expression;  // right-associative
+```
+* `^`: bitwise XOR
+* `|`: bitwise OR
+* `~`: bitwise NOT
+
+Other:
+
+```c#
+int? x = null;  // x is nullable otherwise you will be a compiler error
+```
+Surprisingly, you can also use pointers (dereferencing etc.) by wrapping it with `unsafe` but clearly not ideal.
+
 
 ### Delegates
 
@@ -284,6 +347,17 @@ static void UsingStatement(string[] args)
 * `private protected`
     * Access limited to the containing class or classes derived from the containing type within the same assembly
 
+An interesting keyword is `sealed`:
+* They cannot be used as a base class - prevents derivation and therefore cannot be an `abstract` class
+* You can use this on a `virtual` method to negate the virtual aspect of a member for any further derived class
+
+```c#
+public class D : C
+{
+    public sealed override void DoWork() { };
+}
+```
+
 #### Base classes
 
 ```c#
@@ -418,7 +492,7 @@ public class Constant: Expression
 }
 ```
 
-Example of virtual and non-virtual:
+Example of overriding a virtual method:
 
 ```c#
 public class Base
@@ -429,9 +503,9 @@ public class Base
     }
 }
 
-public class Derived
+public class Derived : Base
 {
-    public virtual void Foo()
+    public override void Foo()
     {
         Console.WriteLine("derived");
     }
@@ -443,11 +517,38 @@ public class Derived
 * Can contain partial implementations of a class - thus **cannot** be instantiated
 * Often paired with `override` and `virtual`
 * Remember; an `abstract` method has **no** implementation but an `abstract` class can have virtual or non-virtual methods
+* `abstract` methods can only exist in `abstract` classes
 * If a class derives from an `abstract` class, check permissions e.g. `private` -> `protected`
+
+For `abstract` methods, you can couple this with `override` in a derived class to override a `virtual` method with an `abstract` method.
+
+```c#
+public class D
+{
+    public virtual void DoWork(int i)
+    {
+        // Original implementation.
+    }
+}
+
+public abstract class E : D
+{
+    public abstract override void DoWork(int i);
+}
+
+public class F : E
+{
+    public override void DoWork(int i)
+    {
+        // New implementation.
+    }
+}
+```
 
 #### Interface
 
-* Can **only** contain `abstract` methods
-* **All** methods are not implemented
+* Can **only** contain `abstract` methods and are **all not implemented**
 * If you are inheriting a base class and also implementing an interface, inheritance comes first
-
+* They can contain:  methods, properties, events, indexers
+* They cannot contain: constants, fields, operators, instance constructors, finalizers, or types
+* Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static` 
