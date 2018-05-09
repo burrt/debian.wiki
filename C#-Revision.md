@@ -14,6 +14,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 ## Basics
 
 * [Types](#types)
+    * [Struct](#struct)
 * [Expressions](#expressions)
     * [Lambda expressions](#lambda-expressions)
 * [Operators](#operators)
@@ -25,6 +26,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
     * [Abstract](#abstract)
     * [Interface](#interface)
     * [Partial](#partial)
+    * [Property](#property)
 
 ### Types
 
@@ -59,6 +61,9 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
     * Single- and multi-dimensional, for example, `int[]` and `int[,]`
 * Delegate types
     * User-defined types of the form delegate `int D(...)`
+
+#### Struct
+
 
 ### Expressions
 
@@ -596,3 +601,24 @@ partial struct S1
 }
 ```
 
+#### Property
+
+These are members that are special methods called accessors. They can be either or both `get` and `set` accessors 
+
+```c#
+class TimePeriod
+{
+    // We can use a default property
+    public int Day {get; set; }
+    public double Hours
+    {
+        // We can use lambda expressions
+        get => return seconds / 3600;
+        set
+        {
+            if (value < 0 || value > 24)
+                throw new ArgumentOutOfRangeException($"
+        }
+    }
+}
+```
