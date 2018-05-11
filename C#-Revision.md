@@ -27,6 +27,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
     * [Interface](#interface)
     * [Partial](#partial)
     * [Property](#property)
+    * [Inheritance & Polymorphism](#inheritance-and-polymorphism)
 
 ### Types
 
@@ -617,8 +618,75 @@ class TimePeriod
         set
         {
             if (value < 0 || value > 24)
-                throw new ArgumentOutOfRangeException($"
+                throw new ArgumentOutOfRangeException($"Invalid value");
         }
     }
 }
 ```
+
+#### Inheritance and Polymorphism
+
+You can use the usual `virtual` and `override` for inheritance and Polymorphism like normal however even if you upcast, the method being called will be from the derived class.
+
+You can avoid using `virtual` by using `new` instead but it will **no** longer call the derived method when upcasting.
+
+```c#
+public class BaseClass
+{
+    public void DoWork()
+    {
+        Console.WriteLine("In BaseClass do work");
+    }
+
+    // Can be overridden multiple times with inheritance
+    public virtual void DoWorkNormal()
+    {
+        Console.WriteLine("In Derived do work");
+    }
+}
+
+public class Derived : BaseClass
+{
+    // If you upcast for example:
+    // D d = D();
+    // B b = (B)d;
+    // b.DoWork()  // "In BaseClass do work"
+    public new void DoWork()
+    {
+        Console.WriteLine("In Derived do work");
+    }
+
+    // You normal upcast with polymorphism
+    // b.DoWork()  // "In BaseClass do work"
+    public override void DoWorkNormal()
+    {
+        // You can also access base class methods
+        // base.DoWorkNormal();
+        Console.WriteLine("In Derived do work");
+    }
+}
+```
+
+Using the `new` keyword tells the compiler that your definition hides the definition that is contained in the base class. This is the **default** behavior. 
+
+Method override and selection can get a little more confusing when you have method overloading. For example:
+
+```c# 
+public class Derived : Base
+{
+    public override void DoWork(int param) { }
+    public void DoWork(double param) { }
+}
+
+Derived d = new Derived();
+
+d.DoWork(val);  // Calls DoWork(double)
+((Base)d).DoWork(val);  // Calls DoWork(int) on Derived.
+```
+
+Reasoning:
+* Because the variable `val` can be converted to a `double` implicitly, the C# compiler calls `DoWork(double)` instead of `DoWork(int)`.
+* Also because the `DoWork(int)` is an overridden method, it **isn't** considered as declared on a class - they are new implementations of a method declared on a base class. Thus the compiler will first try to make the call on methods compatible with the versions of `DoWork` originally declared in `Derived`.
+* There are two ways to avoid this. 
+    * First, avoid declaring new methods with the same name as virtual methods. 
+    * Second, you can instruct the C# compiler to call the virtual method by making it search the base class method list by casting the instance of `Derived` to `Base`. Because the method is virtual, the implementation of `DoWork(int)` on `Derived` will be called.
