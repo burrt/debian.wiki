@@ -68,6 +68,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * Fields can't be initialised on declaration unless `static` or `const`
 * Generally less expensive then classes and used for small objects/entities
 
+```c#
 public struct CoOrds
 {
     public int x, y;
