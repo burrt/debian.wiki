@@ -31,9 +31,6 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 
 ### Types
 
-* Value types
-* Reference types
-
 #### Value types
 
 * Simple:
@@ -59,12 +56,37 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * Interface types
     * User-defined types of the form `interface I {...}`
 * Array types
-    * Single- and multi-dimensional, for example, `int[]` and `int[,]`
+    * Single and multi-dimensional, for example, `int[]` and `int[,]`
 * Delegate types
     * User-defined types of the form delegate `int D(...)`
 
 #### Struct
 
+* They are value types 
+* Can implement interfaces, can be used as a nullable type and assigned `null`
+* Does not support `protected` since it cannot inherit classes etc.
+* Fields can't be initialised on declaration unless `static` or `const`
+* Generally less expensive then classes and used for small objects/entities
+
+public struct CoOrds
+{
+    public int x, y;
+    // You can't have an empty constructor, all fields must be initialised
+    public CoOrds(int p1, int p2)
+    {
+        x = p1;
+        y = p2;
+    }
+}
+
+CoOrds point = new CoOrds();
+// You can omit the new keyword since structs are value types
+// All fields must be initialised before using
+CoOrds point = new CoOrds(1, 1);
+CoOrds point;
+point.x = 1;
+point.y = 1;
+```
 
 ### Expressions
 
@@ -353,11 +375,28 @@ static void UsingStatement(string[] args)
 * `internal`
     * Access limited to the current assembly (.exe, .dll, etc.)
 * `protected internal`
-    * Access limited to the containing class or classes derived from the containing class
+    * Access limited to the containing class **or** classes derived from the containing class
 * `private`
     * Access limited to this class
 * `private protected`
-    * Access limited to the containing class or classes derived from the containing type within the same assembly
+    * Access limited to the containing class **or** classes derived from the containing type within the same assembly
+
+##### Defaults
+
+* `private`
+    * `class` members
+    * `struct` members
+    * `delegate` within a nested namespace
+* `internal`
+    * `class`
+    * `struct`
+    * `interfaces` 
+    * `delegate` within a namespace
+* `private`
+    * `interface` members
+
+
+##### Sealed
 
 An interesting keyword is `sealed`:
 * They cannot be used as a base class - prevents derivation and therefore cannot be an `abstract` class
