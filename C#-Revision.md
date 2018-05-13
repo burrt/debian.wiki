@@ -15,6 +15,8 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 
 * [Types](#types)
     * [Struct](#struct)
+    * [Constant](#constant)
+    * [Enum](#enum)
 * [Expressions](#expressions)
     * [Lambda expressions](#lambda-expressions)
 * [Operators](#operators)
@@ -88,6 +90,36 @@ CoOrds point;
 point.x = 1;
 point.y = 1;
 ```
+
+Remember that you can override the `ToString()` method since everything inherits `object`.
+
+#### Constants
+
+* Immutable values known at compile time and do not change
+
+```c#
+// They must be declared and initialised
+const string ConstString = "Constant string";
+
+// They are access as if they were static members
+// Some place all constants in a static class for this reason
+string temp = Class.ConstString;
+```
+
+#### Enum
+
+They are converted to numeric literals at compile time hence if you refer to enums or constants from external sources, this may cause potential issues.
+They can be of the following types: `byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `long`, or `ulong`.
+
+```c#
+enum Day : byte {Sat=1, Sun, Mon, Tue, Wed, Thu, Fri};  
+int y = (int)Day.Fri;  // Explicit cast is necessary
+
+enum Range : long { Max = 2147483648L, Min = 255L };
+```
+
+You can do more interesting things to print the string value and combinations of enums with [System.FlagsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute?view=netframework-4.7.2).
+
 
 ### Expressions
 
@@ -593,7 +625,7 @@ public class F : E
 {
     public override void DoWork(int i)
     {
-        // New implementation.
+        // Force new implementation.
     }
 }
 ```
@@ -601,9 +633,10 @@ public class F : E
 #### Interface
 
 * Can **only** contain `abstract` methods and are **all not implemented**
+* Can contain: methods, properties, events, indexers
+    * Methods are default `public` but can be `abstract`
+* Cannot contain: constants, fields, operators, instance constructors, finalizers, or types
 * If you are inheriting a base class and also implementing an interface, inheritance comes first
-* They can contain:  methods, properties, events, indexers
-* They cannot contain: constants, fields, operators, instance constructors, finalizers, or types
 * Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static`
 
 #### Partial
@@ -654,12 +687,54 @@ class TimePeriod
     public double Hours
     {
         // We can use lambda expressions
+        // We are implicitly setting as read-write
         get => return seconds / 3600;
         set
         {
             if (value < 0 || value > 24)
                 throw new ArgumentOutOfRangeException($"Invalid value");
         }
+    }
+}
+```
+
+Other misc.
+```c#
+// abstract modifier forces the derived class to implement it
+public abstract int MyIntProperty
+{
+    get;  // Read-only since isn't declared
+}
+
+// Restrict access to the set accessor
+// When inheriting or interface implementation, access level
+// must be consistent and respected
+public override int TestProperty
+{
+    protected set
+    {
+        name = value;
+    }
+}
+```
+
+We can also use explicit interface implementation if a class were to implement multiple interfaces with name collisions e.g.
+
+```c#
+public interface IEmployee
+{
+    string Name {get; set;}
+}
+
+// If it were to implement IMedicalRecord as well
+// We can also implement IMedicalRecord.Name
+public class Employee : IEmployee
+{
+    private string _name;
+    string IEmployee.Name
+    {
+        get => _name;
+        set => _name = value;
     }
 }
 ```
@@ -730,3 +805,4 @@ Reasoning:
 * There are two ways to avoid this. 
     * First, avoid declaring new methods with the same name as virtual methods. 
     * Second, you can instruct the C# compiler to call the virtual method by making it search the base class method list by casting the instance of `Derived` to `Base`. Because the method is virtual, the implementation of `DoWork(int)` on `Derived` will be called.
+* This behaviour for the `new` modifier is applicable to properties as well
