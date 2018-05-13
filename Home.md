@@ -1,10 +1,10 @@
-#### Exiting VIM
+### Exiting VIM
 
 `:wq` or `:x`
 
 The only commands you need to know - then switch to Emacs.
 
-#### Random commands that are sometimes useful
+### Random commands that are sometimes useful
 
 ```bash
 sha256sum file | diff - shafile             # generate sha-256
@@ -13,7 +13,7 @@ history -c                                  # reset history
 reset
 ```
 
-#### time
+### time
 
 ```bash
 time a.out
@@ -22,17 +22,46 @@ time a.out
                  # not be running at all
 # user 0m0.000s  # in userland
 # sys  0m0.001s  # kernel time e.g. syscalls, interrupts
-
 ```
 
-#### Adding user to another group
+### Acronyms
+
+#### ACID
+
+* Atomic
+    * "All or nothing" - no partial failure and state unchanged if fails
+* Consistency
+    * Changes to one valid state to another - must satisfy any defined consistency fules
+* Isolation
+    * Concurrent execution of transactions are isolated
+* Durability
+    * Once committed, remain so even if power loss, crashes etc.
+
+#### CAP
+
+CAP theorem that states it is impossible for distributed data store to simultaneously rpovide **more than two** out of the thee guarantees:
+
+* Consistency
+* Availability
+* Partition tolerance
+
+#### SOLID
+
+* Single responsibility principle (SRP)
+* Open closed principle (OCP)
+* Liskov substitution principle (LSP)
+* Interface segregation principle (ISP)
+* Dependency injection principle (DIP)
+
+
+### Adding user to another group
 
 `usermod -aG additional_groups username`
 
 * Be sure you don't omit the `-a` flag, otherwise it will also remove the user from groups not in `additional_groups`
 * List of groups in `/etc/groups`
 
-#### Adding your scripts to PATH
+### Adding your scripts to PATH
 
 * Create your `~/bin` directory
 * In your `.bashrc`, add it to your `PATH=$PATH:~/bin`
@@ -41,8 +70,7 @@ time a.out
 * Give it exec permissions: `chmod +x script`
 
 
-
-#### Redirection
+### Redirection
 
 `./somescript >/dev/null 2>&1`
 
@@ -54,11 +82,10 @@ To break it up:
   * Now we already have `>/dev/null` at the end of the script which means **all** `STDOUT` will be written to `/dev/null`. 
   * Since `STDERR` is now going to `STDOUT` (because of `2>&1`) both `STDERR` **and** `STDOUT` go to `/dev/null`.
 
-#### File handlers
+### File handlers
 
 |Integer value    | Name 	    | `<unistd.h>` symbolic constant | `<stdio.h>` file stream |
 | --------------  | ----------------|------------------------------  |-----------------------  |
 |0 	          | Standard input  |	STDIN_FILENO                 | stdin                   | 
 |1 	          | Standard output |	STDOUT_FILENO                | stdout                  |
 |2 	          | Standard error  |	STDERR_FILENO                | stderr                  |
-
