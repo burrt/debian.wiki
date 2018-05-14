@@ -15,7 +15,6 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 
 * [Types](#types)
     * [Struct](#struct)
-    * [Constant](#constant)
     * [Enum](#enum)
 * [Expressions](#expressions)
     * [Lambda expressions](#lambda-expressions)
@@ -31,6 +30,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
     * [Partial](#partial)
     * [Property](#property)
     * [Inheritance & Polymorphism](#inheritance-and-polymorphism)
+    * [Constructors](#constructors)
 * [Static](#static)
 
 ### Types
@@ -94,19 +94,6 @@ point.y = 1;
 ```
 
 Remember that you can override the `ToString()` method since everything inherits `object`.
-
-#### Constants
-
-* Immutable values known at compile time and do not change
-
-```c#
-// They must be declared and initialised
-const string ConstString = "Constant string";
-
-// They are access as if they were static members
-// Some place all constants in a static class for this reason
-string temp = Class.ConstString;
-```
 
 #### Enum
 
@@ -880,12 +867,54 @@ public class Derived : BaseClass
 
 You can have `private` constructors and this is common to restrict default constructors. This doesn't prevent you from declaring additional public constructors. It can be used to enforce a particular pattern, singleton etc.
 
-We can use `static` constructors to initialise static objects e.g. `readonly` members at compile time and is only run at most once. They also run before any instance constructors and the user cannot access it directly nor control when they are run.
+We can also have something called "copy" constructors where you copy all the state of an instance to generate a new instance based off it. This simply saves writing a separate function for getting and setting state.
 
+```c#
+class Person
+{
+    // Copy constructor
+    public Person(Person previousPerson)
+    {
+        Name = previousPerson.Name;
+        Age = previousPerson.Age;
+    }
+    ...
+}
+
+// Trivial example but the state could be must more complicated
+// and tedious, hence is applicability
+Person person1 = new Person("George", 40);
+Person person2 = new Person(person1);
+person2.Name = "New Person's name";
+```
+
+#### Finalises
+
+You can cleanup objects or resources by using:
+* `Dispose`
+* `finally`
+* `using`
+
+```c#
+// They are not inherited and are called automatically
+// They are put in the Finalize queue for the garbage collector
+// And derived classes they are recursively cleaned up
+public class Car
+{
+    ~Car()
+    {
+        Console.WriteLine("Destructor, can only have one per class");
+    }
+}
+```
+
+You don't want to use the `Dispose` method unless you know what you're doing. Read more about it:
+* [Cleaning Up Unmanaged Resources](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/unmanaged)
+* [Garbage Collection](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/)
 
 ### Static
 
-For constructors, you can have the instance constructor and static constructor:
+We can use `static` constructors to initialise static objects e.g. `readonly` members at compile time and is only run at most once. They also run before any instance constructors and the user cannot access it directly nor control when they are run.
 
 ```c#
 public class Adult : Person
