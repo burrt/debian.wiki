@@ -25,11 +25,13 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * [Misc examples](#misc-examples)
 * [Classes](#classes)
     * [Accessibility](#accessibility)
+    * [Parameters](#parameters)
     * [Abstract](#abstract)
     * [Interface](#interface)
     * [Partial](#partial)
     * [Property](#property)
     * [Inheritance & Polymorphism](#inheritance-and-polymorphism)
+* [Static](#static)
 
 ### Types
 
@@ -64,11 +66,11 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 
 #### Struct
 
-* They are value types 
+* They are value types - pass by value to methods hence field changes don't persist
 * Can implement interfaces, can be used as a nullable type and assigned `null`
 * Does not support `protected` since it cannot inherit classes etc.
 * Fields can't be initialised on declaration unless `static` or `const`
-* Generally less expensive then classes and used for small objects/entities
+* Generally less expensive than classes and used for small objects/entities
 
 ```c#
 public struct CoOrds
@@ -120,6 +122,34 @@ enum Range : long { Max = 2147483648L, Min = 255L };
 
 You can do more interesting things to print the string value and combinations of enums with [System.FlagsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute?view=netframework-4.7.2).
 
+#### Implicit types
+
+* Make the compiler infer the type from the RHS expression using `var`
+* Can only be used when a local variable is declared and initialised in the same statement; the variable cannot be initialised to null, or to a method group or an anonymous function
+* Cannot be used on fields at class scope
+
+```c#
+// a is compiled as int[]
+var a = new[] { 0, 1, 2 };
+
+// anon is compiled as an anonymous type
+var anon = new { Name = "Terry", Age = 34 };
+anon.Name;
+
+foreach(var item in list){...}
+
+// More interesting with LINQ
+var words = new[] { "aPPLE", "BlUeBeRrY", "cHeRry" };
+var upperLowerWords =
+    from w in words
+    select new { Upper = w.ToUpper(), Lower = w.ToLower() };
+
+// Execute the query
+foreach (var ul in upperLowerWords)
+{
+    Console.WriteLine("Uppercase: {0}, Lowercase: {1}", ul.Upper, ul.Lower);
+}
+```
 
 ### Expressions
 
@@ -535,6 +565,20 @@ args[2] = z;
 Console.WriteLine(s, args);
 ```
 
+### Arguments
+
+```c#
+// Named arguments can be used for convenience and order doesn't matter
+// but positional arguments must be first
+PrintOrderDetails(orderNum: 31, productName: "Red Mug", sellerName: "Gift Shop");
+
+static void PrintOrderDetails(string sellerName, int orderNum, string productName)
+
+// Optional arguments
+public void ExampleMethod(int required, string optionalstr = "default string",
+    int optionalint = 10, int optionintagaon = default(int))
+```
+
 #### Methods
 
 Remember that `static` methods **cannot** access instance methods while instance methods can access both since `static` methods belong to the class.
@@ -806,3 +850,68 @@ Reasoning:
     * First, avoid declaring new methods with the same name as virtual methods. 
     * Second, you can instruct the C# compiler to call the virtual method by making it search the base class method list by casting the instance of `Derived` to `Base`. Because the method is virtual, the implementation of `DoWork(int)` on `Derived` will be called.
 * This behaviour for the `new` modifier is applicable to properties as well
+
+#### Constructors
+
+You can control the base class constructor when the derived class constructor is called. This can be useful for constructor reuse. You can also call multiple constructors of `this` and avoid duplication.
+
+```c#
+public class BaseClass
+{
+    // BaseClass requires an integer argument
+    public BaseClass(int i) {}
+}
+
+public class Derived : BaseClass
+{
+    // Here you need to pass an integer to the BaseClass constructor
+    // otherwise you will have a compile error
+    // public Derived() : base(10)
+    // { }
+
+    // Instead of the above, you can do constructor reuse
+    // And have more flexibility
+    public Derived() : this(10)
+    { }
+    public Derived(int i) : base(i)
+    { }
+}
+```
+
+You can have `private` constructors and this is common to restrict default constructors. This doesn't prevent you from declaring additional public constructors. It can be used to enforce a particular pattern, singleton etc.
+
+We can use `static` constructors to initialise static objects e.g. `readonly` members at compile time and is only run at most once. They also run before any instance constructors and the user cannot access it directly nor control when they are run.
+
+
+### Static
+
+For constructors, you can have the instance constructor and static constructor:
+
+```c#
+public class Adult : Person
+{
+   private static int minimumAge;
+   
+   public Adult(string lastName, string firstName) : base(lastName, firstName)
+   { }
+
+   // You can use a lambda expression here
+   static Adult()
+   {
+      minimumAge = 18;
+   }
+
+   // Remaining implementation of Adult class.
+}
+```
+
+You can have static classes which can be useful to contain just `static` or `const` members like the `Math` class.
+
+```c#
+public static class TemperatureConverter
+{
+    // Have some useful methods that doesn't need to belong to an instance
+    public static double CelsiusToFahrenheit(string temperatureCelsius) {}
+    public static double FahrenheitToCelsius(string temperatureFahrenheit) {}
+}
+```
