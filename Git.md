@@ -78,7 +78,7 @@ git config core.autocrlf true
 ### Grep
 
 ```bash
-git grep -iE '(events).*'
-
+git grep -iE '(events).*'  # ignore case, extended regex
+git grep -iIE '(events)[a-z]*' -- '*.cs'  # only include .cs files
 ```
 
