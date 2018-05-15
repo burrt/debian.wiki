@@ -16,6 +16,8 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * [Types](#types)
     * [Struct](#struct)
     * [Enum](#enum)
+    * [Implicit types](#implicit-types)
+    * [Dynamic](#dynamic)
 * [Expressions](#expressions)
     * [Lambda expressions](#lambda-expressions)
 * [Operators](#operators)
@@ -32,6 +34,8 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
     * [Inheritance & Polymorphism](#inheritance-and-polymorphism)
     * [Constructors](#constructors)
 * [Static](#static)
+* [Enumerating](#enumerating)
+* [Indexers](#indexers)
 
 ### Types
 
@@ -138,6 +142,11 @@ foreach (var ul in upperLowerWords)
 }
 ```
 
+#### Dynamic
+
+These are reference types that are **not** checked at compile time so expressions have limited validity checks. Dynamic also behaves like `object` in cases like `somevar is dynamic` will always return `true` unless `somevar` is `null`.
+
+
 ### Expressions
 
 [More here](https://docs.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/expressions).
@@ -153,7 +162,9 @@ Some interesting ones:
 * `default(T)`: Obtain default value of type T
 * `delegate {...}`: Anonymous function (anonymous method)
 * `x is T`: Return `true` if `x` is a `T`, `false` otherwise
+    * Checks for inheritance of objects - e.g. downcasting isn't valid unless polymorphism
 * `x as T`: Return `x` typed as `T`, or `null` if `x` is not a `T`
+    * Same as casting but doesn't throw an exception if invalid, returns `null` instead
 * `x ?? y`: Evaluates to `y` if `x` is `null`, to `x` otherwise
 * `x ? y : z`: Evaluates `y` if `x` is `true`, `z` if `x` is `false`
 * `(T x) => y`: Anonymous function (lambda expression)
@@ -706,6 +717,8 @@ partial struct S1
 }
 ```
 
+This is also applicable to methods where the method can be implemented in a different file. This is quite confusing and it's better to use interfaces or abstract classes.
+
 #### Property
 
 These are members that are special methods called accessors. They can be either or both `get` and `set` accessors 
@@ -944,3 +957,47 @@ public static class TemperatureConverter
     public static double FahrenheitToCelsius(string temperatureFahrenheit) {}
 }
 ```
+
+### Enumerating
+
+If you want an object e.g. your class to be enumerable, you can derive a class that implements the `IEnumerable` or implemented the following methods:
+* `public IEnumerator GetEnumerator()`
+* `public bool MoveNext()`
+* `public void Reset()`
+* `public object Current` - if you don't implement the interface, you can return a more specific object
+
+### Indexers
+
+This allows you to index an object without creating an array of objects. They can be overloaded and have more than one parameter e.g. multi-dimensional arrays. The indexer doesn't even need to contain an internal array, you could use it to compute some value based on the index. There are some differences with properties that the [MS docs describe](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/indexers/comparison-between-properties-and-indexers).
+
+```c#
+// We can optionally declare an indexer in an interface
+// much like properties
+interface IIndexer<TType>
+{
+    TType this[int i] { get; set; }
+}
+
+class IndexedClass<TType> : IIndexer
+{
+    private TType[] InternalArray;
+    public IndexedClass(int arraySize = 10)
+    {
+        InternalArray = new TType[arraySize];
+    }
+
+    // Indexes are similar to properties
+    public TType this[int i]
+    {
+        get { return this.InternalArray[i]; }
+
+        // You can have a read-only indexer as well and control the conditions
+        // in the new method
+        set => this.InternalArray[i] = value;
+    }
+}
+```
+
+### Events
+
+They are a way of support subscribers and publishers model.
