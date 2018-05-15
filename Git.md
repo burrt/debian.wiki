@@ -1,3 +1,8 @@
+## Contents
+
+* [Line endings](#annoying-line-ending-differences)
+* [Grep](#Grep)
+
 ### Generating SSH keys (copy paste from Github)
 
 ```shell
@@ -69,3 +74,11 @@ If you **don't** do this, you will get all `^M` on the end of the lines - as if 
 ```
 git config core.autocrlf true
 ```
+
+### Grep
+
+```bash
+git grep -iE '(events).*'
+
+```
+
