@@ -38,6 +38,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * [Enumerating](#enumerating)
 * [Indexers](#indexers)
 * [Generics](#generics)
+* [LINQ](#linq)
 
 ### Terms
 
@@ -1050,21 +1051,34 @@ Language-Integrated Query is to have a common query expression that is compatibl
 * `in`
 * Read more from [the MS docs Query Keywords](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/query-keywords)
 
+It's important to know that you can use either **query expression** and **method-based query** for the same result. However, some queries must be method-based so it is important that you are familiar with both options. You can also use `var` to let the compiler infer types however it is generally better to explicitly define types for clarity. 
+
+Queries can also return anonymous types e.g. `... select new { name =  cust.Name, phone = cut.Phone};`, here the use of `var` is imperative.
+
 ```c#
-// Specify the data source.
-int[] scores = new int[] { 97, 92, 81, 60 };
+int[] numbers = { 5, 10, 8, 3, 6, 12};
 
-// Define the query expression.
-IEnumerable<int> scoreQuery =
-    from score in scores
-    where score > 80 && score < 100
-    select score;
+// Query syntax:
+IEnumerable<int> numQuery1 = 
+    from num in numbers
+    where num % 2 == 0
+    orderby num
+    select num;
 
-// Execute the query.
-foreach (int i in scoreQuery)
+// Method syntax:
+IEnumerable<int> numQuery2 = numbers.Where(num => num % 2 == 0).OrderBy(n => n);
+
+foreach (int i in numQuery1)
 {
-    Console.Write(i + " ");  // Output: 97 92 81
+    Console.Write(i + " ");
+}
+Console.WriteLine(System.Environment.NewLine);
+foreach (int i in numQuery2)
+{
+    Console.Write(i + " ");
 }
 ```
+
+The `List<int> numbers` now has the `Where` method due to method extensions from LINQ.
 
 
