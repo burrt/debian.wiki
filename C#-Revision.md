@@ -13,6 +13,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 
 ## Basics
 
+* [Terms](#terms)
 * [Types](#types)
     * [Struct](#struct)
     * [Enum](#enum)
@@ -36,6 +37,23 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * [Static](#static)
 * [Enumerating](#enumerating)
 * [Indexers](#indexers)
+* [Generics](#generics)
+
+### Terms
+
+#### Covariance
+
+Allows interface methods to have more derived **return** types that that defined by the generic type parameters.
+
+#### Contravariance
+
+Contravariance allows interface methods to have argument types that are less derived than that specified by the generic parameters.
+
+#### Variant
+
+A generic interface that has covariant or contravariant generic type parameters is called variant. 
+
+
 
 ### Types
 
@@ -965,6 +983,10 @@ If you want an object e.g. your class to be enumerable, you can derive a class t
 * `public bool MoveNext()`
 * `public void Reset()`
 * `public object Current` - if you don't implement the interface, you can return a more specific object
+* You need to at least implement the `GetEnumerator` method, the others will be automatically generated
+
+You can also define a method that returns an `IEnumerable` and contains the `yield return` keywords.
+
 
 ### Indexers
 
@@ -1001,3 +1023,48 @@ class IndexedClass<TType> : IIndexer
 ### Events
 
 They are a way of support subscribers and publishers model.
+
+### Generics
+
+Too much to cover about generics, [see the MS docs for information](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/)
+
+```c#
+
+```
+
+Generics at run time are actually optimised so there is instance reuse for reference classes (references have the same value - pointers). This is slightly less optimised for value types as a specialised version of the class is initialised per value type and then reused.
+
+
+### LINQ
+
+Language-Integrated Query is to have a common query expression that is compatible with common data sources or even structures. The query itself doesn't load the data (filtered/unfiltered) into memory, it just stores the query for deferred execution - this is similar to generators in Python. It has many keywords that are very SQL like:
+* `from`, `where`, `select` - called in this order
+* `group`
+* `into`
+* `orderby`, `ascending`, `descending`
+* `join`
+* `let` - used for sub-expression/queries
+* `on`
+* `equals`
+* `by`
+* `in`
+* Read more from [the MS docs Query Keywords](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/query-keywords)
+
+```c#
+// Specify the data source.
+int[] scores = new int[] { 97, 92, 81, 60 };
+
+// Define the query expression.
+IEnumerable<int> scoreQuery =
+    from score in scores
+    where score > 80 && score < 100
+    select score;
+
+// Execute the query.
+foreach (int i in scoreQuery)
+{
+    Console.Write(i + " ");  // Output: 97 92 81
+}
+```
+
+
