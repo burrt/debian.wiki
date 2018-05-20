@@ -4,7 +4,7 @@
 F5                  # start debugging, Shift + F5 to stop
 F10                 # step over line, skip over function calls
 F11                 # step into functions, initialisations as well
-F12                 # go to definition
+F12                 # go to definition, Shift + F12 will display results
 
 Ctrl + F5           # start without debugging and set bp at end of main
 Ctrl + Shift + B    # build solution
@@ -16,9 +16,15 @@ Ctrl + .            # expand help/warning/error
 Ctrl + K, Ctrl + F  # reformat selected
 Ctrl + K, Ctrl + D  # reformat whole document
 
+Ctrl + U            # lowercase
+Ctrl + .            # show smart-tag menu - basically fix up popup
+
+Ctrl + Shift + F    # displays find in files dialog
+Ctrl + H            # replace
+
 ```
 
-## Autocompletes
+## Auto-complete
 
 Abbreviations can be completed by typing then pressing Tab.
 
