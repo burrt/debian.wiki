@@ -3,7 +3,7 @@
 ```
 F5                  # start debugging, Shift + F5 to stop
 F10                 # step over line, skip over function calls
-F11                 # step into functions, initializations as well
+F11                 # step into functions, initialisations as well
 F12                 # go to definition
 
 Ctrl + F5           # start without debugging and set bp at end of main
