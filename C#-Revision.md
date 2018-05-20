@@ -1040,8 +1040,9 @@ Generics at run time are actually optimised so there is instance reuse for refer
 
 Language-Integrated Query is to have a common query expression that is compatible with common data sources or even structures. The query itself doesn't load the data (filtered/unfiltered) into memory, it just stores the query for deferred execution - this is similar to generators in Python. It has many keywords that are very SQL like:
 * `from`, `where`, `select` - called in this order
-* `group`
-* `into`
+* `group` - `group student by student.Last[0]`
+    * You can use this to create groups and iterate over these groups of `IGrouping<>`
+* `into` - use as an alias for a `group` for example
 * `orderby`, `ascending`, `descending`
 * `join`
 * `let` - used for sub-expression/queries
@@ -1077,6 +1078,14 @@ foreach (int i in numQuery2)
 {
     Console.Write(i + " ");
 }
+
+// Something more interesting
+var studentQuery8 =
+    from student in students
+    let x = student.Scores[0] + student.Scores[1] +
+        student.Scores[2] + student.Scores[3]
+    where x > averageScore
+    select new { id = student.ID, score = x };
 ```
 
 The `List<int> numbers` now has the `Where` method due to method extensions from LINQ.
