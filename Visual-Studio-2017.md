@@ -11,7 +11,6 @@ Ctrl + Shift + B    # build solution
 
 Ctrl + K, Ctrl + C  # comment out code block
 Ctrl + C, Ctrl + V  # duplicate current line if nothing selected
-Ctrl + .            # expand help/warning/error
 
 Ctrl + K, Ctrl + F  # reformat selected
 Ctrl + K, Ctrl + D  # reformat whole document
@@ -21,6 +20,7 @@ Ctrl + .            # show smart-tag menu - basically fix up popup
 
 Ctrl + Shift + F    # displays find in files dialog
 Ctrl + H            # replace
+Ctrl + ,            # find file by name
 
 ```
 
