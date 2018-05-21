@@ -39,6 +39,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * [Indexers](#indexers)
 * [Generics](#generics)
 * [LINQ](#linq)
+* [Namespaces](#namescapes)
 
 ### Terms
 
@@ -165,6 +166,27 @@ foreach (var ul in upperLowerWords)
 
 These are reference types that are **not** checked at compile time so expressions have limited validity checks. Dynamic also behaves like `object` in cases like `somevar is dynamic` will always return `true` unless `somevar` is `null`.
 
+#### Nested types
+
+This is more seen as nested classes. You can have a nested class which can access all the members of the parent class.
+
+```c#
+public class Container
+{
+    public class Nested
+    {
+        private Container parent;  // needs to be initialised
+
+        // default constructor
+        public Nested()
+        {}
+        public Nested(Container parent)
+        {
+            this.parent = parent;
+        }
+    }
+}
+```
 
 ### Expressions
 
@@ -1091,3 +1113,36 @@ var studentQuery8 =
 The `List<int> numbers` now has the `Where` method due to method extensions from LINQ.
 
 
+### Namespaces
+
+* They organize large code projects.
+* They are delimited by using the `.` operator.
+* The `using directive` obviates the requirement to specify the name of the namespace for every class.
+* The `global` namespace is the "root" namespace: `global::System` will always refer to the .NET Framework namespace `
+`System`.
+* If there is any ambiguity if you import two namespaces with name collisions, you will get a compile error. 
+
+```c#
+namespace N1     // N1
+{
+    class C1      // N1.C1
+    {
+        class C2   // N1.C1.C2
+        {}
+    }
+    namespace N2  // N1.N2
+    {
+        class C2   // N1.N2.C2
+        {}
+    }
+}
+
+// Can also use aliases
+using colAlias = System.Collections;
+
+namespace System
+{
+    colAlias::Hashtable test = new colAlias::Hashtable();
+    global::System.Console.WriteLine(name + " " + test[name]);
+}
+```
