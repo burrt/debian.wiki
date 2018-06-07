@@ -2,6 +2,7 @@
 
 * [Line endings](#annoying-line-ending-differences)
 * [Grep](#Grep)
+* [Your own gitignore](#your-own-gitignore)
 
 ### Generating SSH keys (copy paste from Github)
 
@@ -82,3 +83,19 @@ git grep -iE '(events).*'  # ignore case, extended regex
 git grep -iIE '(events)[a-z]*' -- '*.cs'  # only include .cs files
 ```
 
+### Your own gitignore
+
+To create a user `.gitignore` and **not** global, do:
+
+```bash
+cd <your-repo>/.git                                  # go to your repo .git folder
+nano .user_gitignore                                 # populate with your files/folders
+git config core.excludesfile .git/.user_gitignore    # add it to your config
+git config -l                                        # you can see it is added
+```
+
+To create a **global** `.gitignore`, do:
+
+```bash
+git config --global core.excludesfile ~/.global_gitignore   # or where desired
+```
