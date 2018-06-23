@@ -20,6 +20,8 @@ attrib  # file attributes
 comp  # compare file contents
 copy/xcopy  # copy files
 del  # 
+rmdir /q /s # remove dir recursively and silent
+tree # show directories graphically 
 ```
 
 ## Network
