@@ -3,6 +3,7 @@
 * [Line endings](#annoying-line-ending-differences)
 * [Grep](#Grep)
 * [Your own gitignore](#your-own-gitignore)
+* [Using Head^ and HEAD~](#using-head-and-head)
 
 ### Generating SSH keys (copy paste from Github)
 
@@ -66,7 +67,7 @@ git push origin tag_name
 
 ```
 
-## Annoying line-ending differences
+### Annoying line-ending differences
 
 Set `git config` to automatically resolve line-ending differences for different OS 
 e.g. Unix (LF) and Windows (CRLF).
@@ -88,14 +89,42 @@ git grep -iIE '(events)[a-z]*' -- '*.cs'  # only include .cs files
 To create a user `.gitignore` and **not** global, do:
 
 ```bash
-cd <your-repo>/.git                                  # go to your repo .git folder
-nano .user_gitignore                                 # populate with your files/folders
-git config core.excludesfile .git/.user_gitignore    # add it to your config
-git config -l                                        # you can see it is added
+cd <your-repo>/.git                                # go to your repo .git folder
+nano .user_gitignore                               # populate with your files/folders
+git config core.excludesfile .git/.user_gitignore  # add it to your config
+git config -l                                      # you can see it is added
 ```
 
 To create a **global** `.gitignore`, do:
 
 ```bash
 git config --global core.excludesfile ~/.global_gitignore   # or where desired
+```
+
+### Using HEAD^ and HEAD~
+
+Basically `HEAD^` is doing a BFS traversal while `HEAD~` only recognises the first parent but can select the leaves using the caret e.g. `H = A^^^2 = A~2^2`
+
+```
+G   H   I   J
+ \ /     \ /
+  D   E   F
+   \  |  / \
+    \ | /   |
+     \|/    |
+      B     C
+       \   /
+        \ /
+         A
+
+A =      = A^0
+B = A^   = A^1     = A~1
+C = A^2  = A^2
+D = A^^  = A^1^1   = A~2
+E = B^2  = A^^2
+F = B^3  = A^^3
+G = A^^^ = A^1^1^1 = A~3
+H = D^2  = B^^2    = A^^^2  = A~2^2
+I = F^   = B^3^    = A^^3^
+J = F^2  = B^3^2   = A^^3^2
 ```
