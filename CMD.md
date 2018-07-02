@@ -37,7 +37,22 @@ tracert
 Overview of some basic functionality you can use:
 * `"%~dp0`: path of the batchfile script (regardless of where the batchfile is ran)
   * This also handles paths with spaces
+* `%cd%`: refers to the current working directory (variable)
+* `%~dpnx0`: refers to the full path to the batch directory and file name (static)
 * `ECHO OFF` don't print commands to console
 * `%~1`: argument
 * `^`: use this for 'line-wrapping' for long commands
 * `IF /I "%~1" == "/quiet" set verbosity=quiet`: case insensitive match, there is no else-if
+
+```cmd
+IF %F%==1 IF %C%==1 (
+    ::copying the file c to d
+    copy "%sourceFile%" "%destinationFile%"
+    )
+
+IF NOT EXIST "temp.txt" ECHO not found
+
+:: Check for errors
+ls
+if %ERRORLEVEL% neq 0 exit /b %ERRORLEVEL%
+```
