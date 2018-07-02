@@ -32,5 +32,12 @@ nslookup  # query DNS
 telnet
 tracert
 ```
+## Batchfiles
 
-
+Overview of some basic functionality you can use:
+* `"%~dp0`: path of the batchfile script (regardless of where the batchfile is ran)
+  * This also handles paths with spaces
+* `ECHO OFF` don't print commands to console
+* `%~1`: argument
+* `^`: use this for 'line-wrapping' for long commands
+* `IF /I "%~1" == "/quiet" set verbosity=quiet`: case insensitive match, there is no else-if
