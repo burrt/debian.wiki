@@ -1,13 +1,12 @@
 # Contents
-
-#### Links
-
-* [A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/#Java)
-* [Java 8 tutorial](https://docs.oracle.com/javase/tutorial/java)
-
-#### Sections
-
 * [Basics](#basics)
+* [Streams](#streams)
+* [ArrayList vs LinkedList](#arraylist-vs-linkedlist)
+* [Regex](#regex)
+* [String manipulation](#string-manipulation)
+* [Annotations](#annotations)
+* [Multi-threading](#multi-threading)
+* [Encapsulation](#encapsulation)
 * [Static methods](#methods)
 * [UML](#uml)
 * [Overloading](#overloading)
@@ -18,6 +17,12 @@
   * [Inheritance](#inheritance)
   * [Polymorphism](#polymorphism)
   * [Abstract classes and interfaces](#abstract-classes--interfaces)
+
+## Links
+
+* [A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/#Java)
+* [Java 8 tutorial](https://docs.oracle.com/javase/tutorial/java)
+
 
 ## Basics
 
@@ -85,6 +90,39 @@ class Hello {
 }
 ```
 
+### Streams
+
+A few streams that you should be aware of:
+* `Input/OutputStream`
+    * `ByteArrayInput/OutputStream`
+    * `PipedInput/OutputStream`
+    * `FileInput/OutputStream`
+* `Reader/Writer`
+    * `CharArrayReader/Writer`
+    * `StringReader/Writer`
+    * `PiperReader/Writer`
+    * `InputStreamReader/Writer`
+
+
+```java
+// This is similar to with() in Python
+// We don't have do to a finally {f.close()}
+try (Reader reader = Helper.openReader("foo.txt")
+     Writer writer = Helper.openWriter("bar.txt")) {
+         // Do something
+// Will caputre the exception in the try {}
+// To access additional exceptions thrown by the f.close()
+// They exist in the ex.getSuppressed()
+} catch (IOException ex) {
+    // This captures the exceptions from f.close() but
+    // e.g. if reader in the try{} 
+}
+```
+
+You can also use `BufferedReader/Writer` for optimisations with line-endings and buffering data from file IO.
+
+Actually, what you should use is the `java.nio.file` packages that provide additional features and optimisations. Basically prefix everything with `new`.
+
 ### ArrayList vs LinkedList
 
 ```java
@@ -109,6 +147,200 @@ Iterator.remove()           // O(n)
 ListIterator.add(E element) // O(n)
 ```
 
+## String manipulation
+
+```java
+// Joining strings
+// {foo, bar}
+// for [foo, bar] use  StringJoiner("], [", "[", "]")
+StringJoiner str = new StringJoiner(", ", "{", "}");
+str.setEmptyValue("deadbeef"); // delimters and start/end make a difference
+str.add("foo");
+str.add("bar");
+String joinedStr = str.toString();
+
+// Formatting strings
+// % [arguement index][flags][width][precision] conversion
+String formattedStr = String.format("Hi, I'm %s and I'm %d years old",
+                                   "Geoff", 23);
+formattedStr = String.format("Pi = %.2f", Math.PI);
+formattedStr = String.format("Hex: %.#x", 16); // "Hex: 0x10
+formattedStr = String.format("%$1d, %$2f, %$1d", 1, 2.0); // "Hex: 0x10
+
+```
+
+## Collections
+
+
+## Annotations
+
+```java
+public @interface myAnnotation {
+    boolean useThreadPool;
+}
+```
+
+## Multi-threading
+
+### Thread
+
+You can manually control the threading with the `Thread` class:
+
+```java
+// Adder.java
+public class Adder implements Runnable {
+    public void doAdd() throws IOException {}
+
+    // Implement the run method
+    public void run() {
+        try {
+            doAdd();
+        } catch(IOException ex) {
+            // Used if your adding is reading files etc.
+        }
+    }
+}
+
+// ThreadedAdder.java
+for (int i = 0; i < 10; i++) {
+    Adder a = new Adder();
+    Thread t = new Thread(a);
+    t.start();
+}
+```
+
+### ThreadPool
+
+Like Python, you can use a `ThreadPool` so you can have a dynamic sized pool of threads do automatically do manage your threads of work. Much better than do this yourself with `Thread` - high error-prone. 
+
+The example below is using the `Runnable` interface which is very simple.
+
+```java
+// ThreadedPoolAdder.java
+private static final int NUM_WORKER_THREADS = 3;
+ExecutorService executorService = Executors.newFixedThreadPool(NUM_WORKER_THREADS);
+
+// Submit the tasks to the worker threads
+for (int i = 0; i < 10; i++) {
+    Adder a = new Adder();
+    executorService.submit(a);
+}
+
+// Clean-up and wait for the work threads to complete
+try {
+    bool shutdownTimedOut = !executorService.shutdown();
+    executorService.awaitTermination(60, TimeUnit.SECONDS);
+} catch (InterruptedException ex) {
+    // If interrupted while waiting
+} finally {
+    if (shutdownTimedOut)
+        System.out.println("Timeout elapsed before termination");
+}
+```
+
+#### Callable
+
+An even more robust solution provided by Java is using the `Callable` interface which allows the threads to return a result type **and** any exceptions!
+
+```java
+// Adder.java
+public class Adder implements Callable<Integer> {
+    // Do a dumb total but you see where this is going
+    public int doAdd() {
+        int total = 0;
+        return total;
+    }
+
+    // Implement the call method and we can throw exceptions
+    // and let the parent/process handle the execeptions
+    public Integer call() throws IOException {
+        return doAdd();
+    }
+}
+
+// ThreadedPoolAdder.java
+private static final int NUM_WORKER_THREADS = 3;
+private static final int NUM_TASKS = 10;
+ExecutorService executorService = Executors.newFixedThreadPool(NUM_WORKER_THREADS);
+
+// Keep an array of the results 
+Future<Integer>[] results = new Future[NUM_TASKS];
+
+// Submit the tasks to the worker threads
+for (int i = 0; i < NUM_TASKS; i++) {
+    Adder a = new Adder();
+    results[i] = executorService.submit(a);
+}
+
+// Results and exception handling
+for(Future<Integer> result: results) {
+    try {
+        result.get(60, TimeUnit.SECONDS); // Blocking until return result is available
+    } catch (ExecutionException ex) {
+        Throwable adderEx = ex.getCause();
+        // This can be the IOException that we throw in Adder()
+    } catch (TimeoutException ex) {
+        System.out.println("Timeout waiting for thread");
+    }
+}
+```
+
+#### Concurrency
+
+You can synchronize at the method level if you want which enables mutually exclusive access on the class instance - no other thread can access the object.
+
+```java
+public synchronized foo() {
+    balance++;
+}
+```
+
+**You need to be aware of the limitations of synchronized methods because you can introduce race conditions if you are not careful**
+
+An example of this is if, in a non-synchronized method you call 2 synchronized methods, if the thread is yielded on another thread in between the invocations - you now have a race condition!
+
+```java
+// Method level sychronization
+public void run() {
+    int b = getBalance();
+    
+    // Even if both methods were synchronized, if the thread
+    // has yielded here - race condition
+    setBalance(++b);
+}
+
+// Manual sychronization
+public void run() {
+
+    // Synchronize the object reference and now getBalance and SetBalance
+    // doesn't have to be synchronized
+    synchronized (account) {
+        int b = getBalance();
+        // More complex stuff here can be added too
+        setBalance(++b);
+    }
+}
+
+```
+
+## Logging
+
+It's important to understand how you can take advantage of the hierachial logging you can configure in Java i.e. you can have a parent logging configuration and have the childs inherit this.
+
+```java
+// com.parent.package
+
+// com.parent.package.child.Main
+
+```
+
+
+## Regex
+
+|Symbol   |Description|
+|---------|----------------------------------------------------------------|
+|`\w`     |match word - letter, digit, underscore |
+|`\b`     |word break/space |
 
 ## Encapsulation
 
