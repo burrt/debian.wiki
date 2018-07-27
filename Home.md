@@ -11,6 +11,10 @@ sha256sum file | diff - shafile             # generate sha-256
 export PATH=$PATH:~/opt/bin:~/opt/node/bin  # export PATH
 history -c                                  # reset history
 reset
+
+# scp
+scp /file/to/send username@remote:/where/to/put
+scp username@remote:/file/to/send /where/to/put
 ```
 
 ### time
