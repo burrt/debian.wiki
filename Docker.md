@@ -1,3 +1,7 @@
+## Links
+
+* [Docker Machine](#https://docs.docker.com/machine/get-started/#use-machine-to-run-docker-containers)
+
 ## Basics
 
 ```
@@ -5,6 +9,8 @@ docker ps  # show running
 
 # get IP address of container
 docker inspect -f "{{ .NetworkSettings.IPAddress }}" <containerNameOrId>
+# run commands
+docker exec -it <mycontainer> bash
 ```
 
 ## Postgres
