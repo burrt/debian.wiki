@@ -22,6 +22,9 @@ Ctrl + Shift + F    # displays find in files dialog
 Ctrl + H            # replace
 Ctrl + ,            # find file by name
 
+Ctrl + M + O        # collapse all code sections
+Ctrl + M + L        # expand all code sections
+
 ```
 
 ## Auto-complete
