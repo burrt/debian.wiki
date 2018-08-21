@@ -25,8 +25,6 @@ git checkout other-branch the/path/to/yourfile
 git diff yourbranch otherbranch -- file
 git merge --reset
 
-git tag tag_name
-git push origin tag_name
 ```
 
 ### Cloning a public repo and pushing your own repo
@@ -61,21 +59,28 @@ git push origin
 
 ### Tags
 
+Annotated (with message) and light-weight (no message).
 ```
 git tag
 git push origin tag_name
-
+git show tag_name
+git log -1 tag_name
 ```
 
 ### Annoying line-ending differences
 
-Set `git config` to automatically resolve line-ending differences for different OS 
-e.g. Unix (LF) and Windows (CRLF).
+1. **Checkout Windows-style, commit Unix-style**
 
-If you **don't** do this, you will get all `^M` on the end of the lines - as if you've modified all your files.
-```
-git config core.autocrlf true
-```
+Git will convert LF to CRLF when checking out text files. When committing text files, CRLF will be converted to LF. For cross-platform projects, this is the recommended setting on **Windows** `git config core.autocrlf true`.
+
+2. **Checkout as-is, commit Unix-style**
+
+Git will **not** perform any conversion when checking out text files. When committing text files, `CRLF` will be converted to `LF`. For cross-platform projects this is the recommended setting on **Unix** `git config core.autocrlf input`.
+
+3. **Checkout as-is, commit as-is**
+
+Git will **not** perform any conversions when checking out or committing text files. Choosing this option is **not** recommended for cross-platform projects `git config core.autocrlf false`.
+
 
 ### Grep
 
