@@ -4,7 +4,7 @@
 
 ## Style guide
 
-Use `PascalCasing` for all identifies **except** parameters which use `CamelCasing`. Also `_privateMemberCamelCase`.
+Use `PascalCasing` for all identifies **except** parameters which use `camelCasing`. Also `_privateMemberCamelCase`.
 
 #### Do Not's
 
@@ -297,11 +297,13 @@ However, sometimes you want to have a custom definition of equality for your ref
     * This usually just calls your type-specific implementation
 
 ```c#
+// Generic Object equality
 public override bool Equals(object obj)
 {
     return this.Equals(obj as TwoDPoint);
 }
 
+// Type-specific equality
 public bool Equals(TwoDPoint p)
 {
     // If parameter is null, return false.
