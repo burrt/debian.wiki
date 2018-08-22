@@ -22,12 +22,14 @@ Use `PascalCasing` for all identifies **except** parameters which use `CamelCasi
 * [Expressions](#expressions)
     * [Lambda expressions](#lambda-expressions)
 * [Operators](#operators)
+* [Equality](#equality)
 * [Delegates](#delegates)
 * [Exceptions](#exceptions)
 * [Misc examples](#misc-examples)
 * [Classes](#classes)
     * [Accessibility](#accessibility)
     * [Parameters](#parameters)
+    * [Methods](#methods)
     * [Abstract](#abstract)
     * [Interface](#interface)
     * [Partial](#partial)
@@ -267,6 +269,65 @@ int? x = null;  // x is nullable otherwise you will be a compiler error
 ```
 Surprisingly, you can also use pointers (dereferencing etc.) by wrapping it with `unsafe` but clearly not ideal.
 
+### Equality
+
+Make sure you understand that you have **value** and **reference** types for equality.
+
+#### ReferenceEquals
+
+If you only want to compare if the two instances are equal or point to the same instance, use the `static` method `ReferenceEquals`. Remember, because it is a static method, you cannot override it like virtual methods.
+
+```c#
+using System;
+Test a = new Test() { Num = 1, Str = "Hi" };
+Test b = new Test() { Num = 1, Str = "Hi" };
+
+// False
+System.Console.WriteLine("ReferenceEquals(a, b) = {0}", System.Object.ReferenceEquals(a, b));
+b = a;
+// True
+System.Console.WriteLine("ReferenceEquals(a, b) = {0}", System.Object.ReferenceEquals(a, b));
+```
+
+#### Custom
+
+However, sometimes you want to have a custom definition of equality for your reference types.
+1. Implement the interface `System.IEquatable<T>` which provides **type-specific** equality!
+2. Override the virtual method of `Object.Equals(Object)` - **no** type safety here
+    * This usually just calls your type-specific implementation
+
+```c#
+public override bool Equals(object obj)
+{
+    return this.Equals(obj as TwoDPoint);
+}
+
+public bool Equals(TwoDPoint p)
+{
+    // If parameter is null, return false.
+    if (Object.ReferenceEquals(p, null))
+    {
+        return false;
+    }
+
+    // Optimization for a common success case.
+    if (Object.ReferenceEquals(this, p))
+    {
+        return true;
+    }
+
+    // If run-time types are not exactly the same, return false.
+    if (this.GetType() != p.GetType())
+    {
+        return false;
+    }
+
+    // Return true if the fields match.
+    // Note that the base class is not invoked because it is
+    // System.Object, which defines Equals as reference equality.
+    return (X == p.X) && (Y == p.Y);
+}
+```
 
 ### Delegates
 
@@ -604,7 +665,7 @@ args[2] = z;
 Console.WriteLine(s, args);
 ```
 
-### Arguments
+#### Arguments
 
 ```c#
 // Named arguments can be used for convenience and order doesn't matter
