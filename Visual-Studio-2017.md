@@ -6,6 +6,8 @@ F10                 # step over line, skip over function calls
 F11                 # step into functions, initialisations as well
 F12                 # go to definition, Shift + F12 will display results
 
+Ctrl + -            # navigate backwards (previous position)
+
 Ctrl + F5           # start without debugging and set bp at end of main
 Ctrl + Shift + B    # build solution
 
@@ -21,6 +23,9 @@ Ctrl + .            # show smart-tag menu - basically fix up popup
 Ctrl + Shift + F    # displays find in files dialog
 Ctrl + H            # replace
 Ctrl + ,            # find file by name
+
+Ctrl + M + O        # collapse all code sections
+Ctrl + M + L        # expand all code sections
 
 ```
 
