@@ -273,6 +273,18 @@ Surprisingly, you can also use pointers (dereferencing etc.) by wrapping it with
 
 Make sure you understand that you have **value** and **reference** types for equality.
 
+#### == Operator
+
+Most commonly used for equality but doesn't always behave as expected e.g. for reference types, it will default to reference equality if an overloaded `==` operator method is not found for the type.
+
+```c#
+// overload operator *
+public static Fraction operator *(Fraction a, Fraction b)
+{
+    return new Fraction(a.num * b.num, a.den * b.den);
+}
+```
+
 #### ReferenceEquals
 
 If you only want to compare if the two instances are equal or point to the same instance, use the `static` method `ReferenceEquals`. Remember, because it is a static method, you cannot override it like virtual methods.
