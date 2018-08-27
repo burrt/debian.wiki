@@ -6,7 +6,7 @@
 
 Use `PascalCasing` for all identifies **except** parameters which use `camelCasing`. Also `_privateMemberCamelCase`.
 
-#### Do Not's
+### Do Not's
 
 * Avoid underscores
 * Avoid abbreviations and acronyms
@@ -31,17 +31,18 @@ Use `PascalCasing` for all identifies **except** parameters which use `camelCasi
     * [Parameters](#parameters)
     * [Methods](#methods)
     * [Abstract](#abstract)
-    * [Interface](#interface)
     * [Partial](#partial)
     * [Property](#property)
     * [Inheritance & Polymorphism](#inheritance-and-polymorphism)
     * [Constructors](#constructors)
+* [Interfaces](#interfaces)
 * [Static](#static)
 * [Enumerating](#enumerating)
 * [Indexers](#indexers)
 * [Generics](#generics)
 * [LINQ](#linq)
 * [Namespaces](#namescapes)
+* [Null](#Null)
 
 ### Terms
 
@@ -98,7 +99,7 @@ A generic interface that has covariant or contravariant generic type parameters 
 * Fields can't be initialised on declaration unless `static` or `const`
 * Generally less expensive than classes and used for small objects/entities
 
-```c#
+```cs
 public struct CoOrds
 {
     public int x, y;
@@ -126,7 +127,7 @@ Remember that you can override the `ToString()` method since everything inherits
 They are converted to numeric literals at compile time hence if you refer to enums or constants from external sources, this may cause potential issues.
 They can be of the following types: `byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `long`, or `ulong`.
 
-```c#
+```cs
 enum Day : byte {Sat=1, Sun, Mon, Tue, Wed, Thu, Fri};  
 int y = (int)Day.Fri;  // Explicit cast is necessary
 
@@ -141,7 +142,7 @@ You can do more interesting things to print the string value and combinations of
 * Can only be used when a local variable is declared and initialised in the same statement; the variable cannot be initialised to null, or to a method group or an anonymous function
 * Cannot be used on fields at class scope
 
-```c#
+```cs
 // a is compiled as int[]
 var a = new[] { 0, 1, 2 };
 
@@ -172,7 +173,7 @@ These are reference types that are **not** checked at compile time so expression
 
 This is more seen as nested classes. You can have a nested class which can access all the members of the parent class.
 
-```c#
+```cs
 public class Container
 {
     public class Nested
@@ -216,7 +217,7 @@ Some interesting ones:
 
 A horrible way to do nothing:
 
-```c#
+```cs
 delegate void delegateFunc();
 private static void Main()
 {
@@ -231,7 +232,7 @@ private static void Main()
 
 Other maybe more useful e.g. in LINQ:
 
-```c#
+```cs
 // Say in a Class
 public override string ToString() => $"{fname} {lname}".Trim();
 public Point Move(int dx, int dy) => new Point(x + dx, y + dy);   
@@ -249,13 +250,13 @@ IEnumerable<string> query = fruits.Where(fruit => fruit.Length < 6);
 
 * `??`: returns the left-hand operand if the operand is not `null`; otherwise it returns the right hand operand. 
 * `?.` or `?[]`: used to test for null before performing a member access `?.` or index `?[]` operation
-```c#
+```cs
 int? length = customers?.Length; // null if customers is null   
 Customer first = customers?[0];  // null if customers is null  
 int? count = customers?[0]?.Orders?.Count();  // null if customers, the first customer, or Orders is null  
 ```
 * `?:`: ternary operator
-```c#
+```cs
 condition ? first_expression : second_expression;  // right-associative
 ```
 * `^`: bitwise XOR
@@ -264,7 +265,7 @@ condition ? first_expression : second_expression;  // right-associative
 
 Other:
 
-```c#
+```cs
 int? x = null;  // x is nullable otherwise you will be a compiler error
 ```
 Surprisingly, you can also use pointers (dereferencing etc.) by wrapping it with `unsafe` but clearly not ideal.
@@ -277,7 +278,7 @@ Make sure you understand that you have **value** and **reference** types for equ
 
 Most commonly used for equality but doesn't always behave as expected e.g. for reference types, it will default to reference equality if an overloaded `==` operator method is not found for the type.
 
-```c#
+```cs
 // overload operator *
 public static Fraction operator *(Fraction a, Fraction b)
 {
@@ -289,7 +290,7 @@ public static Fraction operator *(Fraction a, Fraction b)
 
 If you only want to compare if the two instances are equal or point to the same instance, use the `static` method `ReferenceEquals`. Remember, because it is a static method, you cannot override it like virtual methods.
 
-```c#
+```cs
 using System;
 Test a = new Test() { Num = 1, Str = "Hi" };
 Test b = new Test() { Num = 1, Str = "Hi" };
@@ -301,14 +302,16 @@ b = a;
 System.Console.WriteLine("ReferenceEquals(a, b) = {0}", System.Object.ReferenceEquals(a, b));
 ```
 
-#### Custom
+#### Value types
 
-However, sometimes you want to have a custom definition of equality for your reference types.
+However, sometimes you want to have a custom definition of equality for your **value** types e.g. `struct`
 1. Implement the interface `System.IEquatable<T>` which provides **type-specific** equality!
 2. Override the virtual method of `Object.Equals(Object)` - **no** type safety here
     * This usually just calls your type-specific implementation
+3. Implement the `==` and `!=` operator methods (call type-specific equality)
+4. Implement `GetHashCode()` method
 
-```c#
+```cs
 // Generic Object equality
 public override bool Equals(object obj)
 {
@@ -343,11 +346,30 @@ public bool Equals(TwoDPoint p)
 }
 ```
 
+#### Reference types
+
+You have to care about inheritance when dealing with reference types i.e. in your **base** class, you perform the standard checks, and then in your **derived** class, you call the base class check and then call any additional checks as necessary.
+
+Remember that the static `object.Equals(object lhs, object rhs)` method for reference types will call any overriden virtual method of `object.Equals(object obj)`.
+
+
+**Note**
+
+```cs
+// The == operator will never call your overriden virtual method
+// of object.Equal() so it will always do a reference check
+public CheckIfEqual(object o1, object o2)
+{
+    return o1 == o2;
+}
+```
+
+
 ### Delegates
 
 * These are basically function pointer equivalent
 
-```c#
+```cs
 // declare this is in some namespace
 public delegate int DelegateName(int firstArg, int secondArg);
 
@@ -389,7 +411,7 @@ public class bar
 
 ### Exceptions
 
-```c#
+```cs
 try
 {
     int x = 10 / 0;
@@ -403,7 +425,7 @@ catch (DivideByZero ex)
 
 ### Misc examples
 
-```c#
+```cs
 // foreach
 static void ForEachStatement(string[] args)
 {
@@ -579,7 +601,7 @@ An interesting keyword is `sealed`:
 * They cannot be used as a base class - prevents derivation and therefore cannot be an `abstract` class
 * You can use this on a `virtual` method to negate the virtual aspect of a member for any further derived class
 
-```c#
+```cs
 public class D : C
 {
     public sealed override void DoWork() { }
@@ -588,7 +610,7 @@ public class D : C
 
 #### Base classes
 
-```c#
+```cs
 
 public class Point
 {
@@ -620,7 +642,7 @@ Like D, it supports both **value and reference parameters**. Value parameters me
 
 ##### Reference parameter
 
-```c#
+```cs
 using System;
 class RefExample
 {
@@ -641,7 +663,7 @@ class RefExample
 
 ##### Out parameter
 
-```c#
+```cs
 using System;
     class OutExample
     {
@@ -661,7 +683,7 @@ using System;
 
 ##### Parameter array
 
-```c#
+```cs
 public class Console
 {
     public static void Write(string fmt, params object[] args) { }
@@ -681,7 +703,7 @@ Console.WriteLine(s, args);
 
 #### Arguments
 
-```c#
+```cs
 // Named arguments can be used for convenience and order doesn't matter
 // but positional arguments must be first
 PrintOrderDetails(orderNum: 31, productName: "Red Mug", sellerName: "Gift Shop");
@@ -711,7 +733,7 @@ Remember that `static` methods **cannot** access instance methods while instance
 
 A basic use case:
 
-```c#
+```cs
 using System;
 using System.Collections.Generic;
 public abstract class Expression
@@ -736,7 +758,7 @@ public class Constant: Expression
 
 Example of overriding a virtual method:
 
-```c#
+```cs
 public class Base
 {
     public virtual void Foo()
@@ -762,10 +784,11 @@ public class Derived : Base
 * Remember; an `abstract` method has **no** implementation but an `abstract` class can have virtual or non-virtual methods
 * `abstract` methods can only exist in `abstract` classes
 * If a class derives from an `abstract` class, check permissions e.g. `private` -> `protected`
+* **You can only inherit from a single `abstract` class**
 
 For `abstract` methods, you can couple this with `override` in a derived class to override a `virtual` method with an `abstract` method.
 
-```c#
+```cs
 public class D
 {
     public virtual void DoWork(int i)
@@ -788,14 +811,6 @@ public class F : E
 }
 ```
 
-#### Interface
-
-* Can **only** contain `abstract` methods and are **all not implemented**
-* Can contain: methods, properties, events, indexers
-    * Methods are default `public` but can be `abstract`
-* Cannot contain: constants, fields, operators, instance constructors, finalizers, or types
-* If you are inheriting a base class and also implementing an interface, inheritance comes first
-* Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static`
 
 #### Partial
 
@@ -803,7 +818,7 @@ You can split class implementations using `partial` but they must be in the same
 Good thing namespaces can be split across multiple files as well. 
 It is also applicable to `struct` and `interface` which is a bit more relevant.
 
-```c#
+```cs
 // Foo.cs
 namescape ns
 {
@@ -839,7 +854,7 @@ This is also applicable to methods where the method can be implemented in a diff
 
 These are members that are special methods called accessors. They can be either or both `get` and `set` accessors 
 
-```c#
+```cs
 class TimePeriod
 {
     // We can use a default property
@@ -859,7 +874,7 @@ class TimePeriod
 ```
 
 Other misc.
-```c#
+```cs
 // abstract modifier forces the derived class to implement it
 public abstract int MyIntProperty
 {
@@ -880,7 +895,7 @@ public override int TestProperty
 
 We can also use explicit interface implementation if a class were to implement multiple interfaces with name collisions e.g.
 
-```c#
+```cs
 public interface IEmployee
 {
     string Name {get; set;}
@@ -905,7 +920,7 @@ You can use the usual `virtual` and `override` for inheritance and Polymorphism 
 
 You can avoid using `virtual` by using `new` instead but it will **no** longer call the derived method when upcasting.
 
-```c#
+```cs
 public class BaseClass
 {
     public void DoWork()
@@ -946,7 +961,7 @@ Using the `new` keyword tells the compiler that your definition hides the defini
 
 Method override and selection can get a little more confusing when you have method overloading. For example:
 
-```c# 
+```cs 
 public class Derived : Base
 {
     public override void DoWork(int param) { }
@@ -971,7 +986,7 @@ Reasoning:
 
 You can control the base class constructor when the derived class constructor is called. This can be useful for constructor reuse. You can also call multiple constructors of `this` and avoid duplication.
 
-```c#
+```cs
 public class BaseClass
 {
     // BaseClass requires an integer argument
@@ -998,7 +1013,7 @@ You can have `private` constructors and this is common to restrict default const
 
 We can also have something called "copy" constructors where you copy all the state of an instance to generate a new instance based off it. This simply saves writing a separate function for getting and setting state.
 
-```c#
+```cs
 class Person
 {
     // Copy constructor
@@ -1024,7 +1039,7 @@ You can cleanup objects or resources by using:
 * `finally`
 * `using`
 
-```c#
+```cs
 // They are not inherited and are called automatically
 // They are put in the Finalize queue for the garbage collector
 // And derived classes they are recursively cleaned up
@@ -1041,11 +1056,47 @@ You don't want to use the `Dispose` method unless you know what you're doing. Re
 * [Cleaning Up Unmanaged Resources](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/unmanaged)
 * [Garbage Collection](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/)
 
+### Interfaces
+
+* Can **only** contain `abstract` methods and are **all not implemented**
+* Can contain: methods, properties, events, indexers
+    * Methods are default `public` but can be `abstract`
+* Cannot contain: constants, fields, operators, instance constructors, finalizers, or types
+* If you are inheriting a base class and also implementing an interface, inheritance comes first
+* Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static`
+
+#### Explicit interface
+
+You can have an **explicit** method in an interface where the method is only called if we are **programming against the interface**. For example:
+
+```cs
+interface FooInterface
+{
+
+    string FooInterface.save()
+    {
+        Console.WriteLine("FooInterface save()");
+    }
+}
+
+public class BarClass : FooInterface
+{
+}
+
+// Somewhere else
+BarClass bar = new BarClass();
+bar.save()  // COMPILE ERROR
+
+FooInterface bar = new BarClass();
+bar.save()  // "FooInterface save()"
+```
+
+
 ### Static
 
 We can use `static` constructors to initialise static objects e.g. `readonly` members at compile time and is only run at most once. They also run before any instance constructors and the user cannot access it directly nor control when they are run.
 
-```c#
+```cs
 public class Adult : Person
 {
    private static int minimumAge;
@@ -1065,7 +1116,7 @@ public class Adult : Person
 
 You can have static classes which can be useful to contain just `static` or `const` members like the `Math` class.
 
-```c#
+```cs
 public static class TemperatureConverter
 {
     // Have some useful methods that doesn't need to belong to an instance
@@ -1090,7 +1141,7 @@ You can also define a method that returns an `IEnumerable` and contains the `yie
 
 This allows you to index an object without creating an array of objects. They can be overloaded and have more than one parameter e.g. multi-dimensional arrays. The indexer doesn't even need to contain an internal array, you could use it to compute some value based on the index. There are some differences with properties that the [MS docs describe](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/indexers/comparison-between-properties-and-indexers).
 
-```c#
+```cs
 // We can optionally declare an indexer in an interface
 // much like properties
 interface IIndexer<TType>
@@ -1126,7 +1177,7 @@ They are a way of support subscribers and publishers model.
 
 Too much to cover about generics, [see the MS docs for information](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/)
 
-```c#
+```cs
 
 ```
 
@@ -1153,7 +1204,7 @@ It's important to know that you can use either **query expression** and **method
 
 Queries can also return anonymous types e.g. `... select new { name =  cust.Name, phone = cut.Phone};`, here the use of `var` is imperative.
 
-```c#
+```cs
 int[] numbers = { 5, 10, 8, 3, 6, 12};
 
 // Query syntax:
@@ -1197,7 +1248,7 @@ The `List<int> numbers` now has the `Where` method due to method extensions from
 `System`.
 * If there is any ambiguity if you import two namespaces with name collisions, you will get a compile error. 
 
-```c#
+```cs
 namespace N1     // N1
 {
     class C1      // N1.C1
@@ -1221,3 +1272,62 @@ namespace System
     global::System.Console.WriteLine(name + " " + test[name]);
 }
 ```
+
+### Null
+
+There's a whole bunch of stuff dealing with `null` - basically C# attempts to provide helper functions and features to avoid magic numbers and redundant code.
+
+C# operators:
+* `??` - null coalescing operator
+* `?.` - null conditional operator
+* `?:` - normal ternary operator
+
+C# methods:
+* `HasValue`: same as `!= null` but use either consistently - use this with casting nullable types to non-nullable
+
+
+```cs
+// Using t
+Person p = null;
+
+// Normal use of ternary operator although it is limiting
+// and can be quite cluttered
+int nonNullableInt = (p != null) ? 0 
+                                 : -1;
+
+// Null conditional operator which only evalutes further if
+// the right hand side is not null else returns null
+int? nullableInt = p?.Age;
+
+// Null coalescing operator which evalutes to the left hand
+// expression if not null else right hand expression
+p = new Person();
+int? nullableInt = p.Age ?? -1;
+
+// Combining null conditional and null coalescing is
+// a common practice since they complement each other
+p = null;
+int? nullableInt = p.?Age ?? -1;
+
+// Arrays with null conditional
+Person[] people = new Person[3]
+{
+    new Person(1), // Age = 1
+    new Person(),  // Age = null
+    null           // Person is null
+}
+int p1  = people?[0].Age;  // 1
+int? p2 = people?[1].Age;  // null
+int? p3 = people?[2].Age;  // null
+
+// A horrible way of nullable types
+Nullable<int> nullableInt;
+```
+
+#### Helpers for strings
+
+C# methods:
+* `isNullOrEmpty`
+* `isNullOrWhiteSpace`: this will **also** check if the string is empty
+
+
