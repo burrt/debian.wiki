@@ -4,6 +4,7 @@
 * [Grep](#Grep)
 * [Your own gitignore](#your-own-gitignore)
 * [Using Head^ and HEAD~](#using-head-and-head)
+* [Using multiple SSH keys](#using-multiple-ssh-keys)
 
 ### Generating SSH keys (copy paste from Github)
 
@@ -132,4 +133,36 @@ G = A^^^ = A^1^1^1 = A~3
 H = D^2  = B^^2    = A^^^2  = A~2^2
 I = F^   = B^3^    = A^^3^
 J = F^2  = B^3^2   = A^^3^2
+```
+
+### Using multiple SSH keys
+
+Useful if you have bitbucket, github etc. and want to use different ssh keys instead of sharing them - for ~~security~~
+ inconvenience reasons
+
+1. Generate a ssh key and add it to your account e.g. bitbucket_rsa
+2. Edit your `~/.ssh/config`:
+```
+# Github
+Host github-foobar
+        HostName github.com
+        User git
+        IdentityFile ~/.ssh/id_rsa
+
+# Bitbucket
+Host bitbucket-deadbeef
+        HostName bitbucket.com
+        User git
+        IdentityFile ~/.ssh/bitbucket_rsa
+
+```
+3. Now you can add a new `remote` that uses your new ssh key
+```
+# git remote add <remote_name> git@<new_host>:<username>/<repo>.git
+git remote add bitbucket git@bitbucket-deadbeef:deadbeef/some-repo.git
+```
+4. Now we can push to our new remote with our new ssh key!
+```
+git fetch bitbucket master
+git push bitbucket master
 ```
