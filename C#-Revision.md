@@ -11,7 +11,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `camelCasi
 * Avoid underscores
 * Avoid abbreviations and acronyms
 
-## Basics
+## Contents
 
 * [Terms](#terms)
 * [Types](#types)
@@ -42,9 +42,10 @@ Use `PascalCasing` for all identifies **except** parameters which use `camelCasi
 * [Generics](#generics)
 * [LINQ](#linq)
 * [Namespaces](#namescapes)
-* [Null](#Null)
+* [Null](#null)
+* [Asyn]
 
-### Terms
+## Terms
 
 #### Covariance
 
@@ -60,9 +61,9 @@ A generic interface that has covariant or contravariant generic type parameters 
 
 
 
-### Types
+## Types
 
-#### Value types
+### Value types
 
 * Simple:
     * `sbyte`, `short`, `int`, `long`
@@ -78,7 +79,7 @@ A generic interface that has covariant or contravariant generic type parameters 
 * Nullable value types
     Extensions of all other value types with a `null` value
 
-#### Reference types
+### Reference types
 
 * Class types
     * Ultimate base class of all other types: `object`
@@ -91,9 +92,9 @@ A generic interface that has covariant or contravariant generic type parameters 
 * Delegate types
     * User-defined types of the form delegate `int D(...)`
 
-#### Struct
+### Struct
 
-* They are value types - pass by value to methods hence field changes don't persist
+* They are **value** types - pass by value to methods hence field changes don't persist
 * Can implement interfaces, can be used as a nullable type and assigned `null`
 * Does not support `protected` since it cannot inherit classes etc.
 * Fields can't be initialised on declaration unless `static` or `const`
@@ -122,7 +123,7 @@ point.y = 1;
 
 Remember that you can override the `ToString()` method since everything inherits `object`.
 
-#### Enum
+### Enum
 
 They are converted to numeric literals at compile time hence if you refer to enums or constants from external sources, this may cause potential issues.
 They can be of the following types: `byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `long`, or `ulong`.
@@ -136,7 +137,7 @@ enum Range : long { Max = 2147483648L, Min = 255L };
 
 You can do more interesting things to print the string value and combinations of enums with [System.FlagsAttribute](https://docs.microsoft.com/en-us/dotnet/api/system.flagsattribute?view=netframework-4.7.2).
 
-#### Implicit types
+### Implicit types
 
 * Make the compiler infer the type from the RHS expression using `var`
 * Can only be used when a local variable is declared and initialised in the same statement; the variable cannot be initialised to null, or to a method group or an anonymous function
@@ -165,11 +166,11 @@ foreach (var ul in upperLowerWords)
 }
 ```
 
-#### Dynamic
+### Dynamic
 
 These are reference types that are **not** checked at compile time so expressions have limited validity checks. Dynamic also behaves like `object` in cases like `somevar is dynamic` will always return `true` unless `somevar` is `null`.
 
-#### Nested types
+### Nested types
 
 This is more seen as nested classes. You can have a nested class which can access all the members of the parent class.
 
@@ -191,7 +192,7 @@ public class Container
 }
 ```
 
-### Expressions
+## Expressions
 
 [More here](https://docs.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/expressions).
 
@@ -213,7 +214,7 @@ Some interesting ones:
 * `x ? y : z`: Evaluates `y` if `x` is `true`, `z` if `x` is `false`
 * `(T x) => y`: Anonymous function (lambda expression)
 
-#### Lambda expressions
+### Lambda expressions
 
 A horrible way to do nothing:
 
@@ -242,39 +243,58 @@ var shortDigits = digits.Where((digit, index) => digit.Length < index);
 IEnumerable<string> query = fruits.Where(fruit => fruit.Length < 6);
 ```
 
-### Operators
+## Operators
 
 [Full list from MS docs](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/).
 
-#### Some interesting ones
+## Some interesting ones
 
-* `??`: returns the left-hand operand if the operand is not `null`; otherwise it returns the right hand operand. 
-* `?.` or `?[]`: used to test for null before performing a member access `?.` or index `?[]` operation
+### Null coalescing
+
 ```cs
+// returns the left-hand operand if the operand is not null
+// otherwise it returns the right hand operand. 
+Person p = FooBar ?? DeadBeef;
+```
+
+### Null conditional
+
+
+```cs
+// used to test for null before performing a member access
 int? length = customers?.Length; // null if customers is null   
 Customer first = customers?[0];  // null if customers is null  
 int? count = customers?[0]?.Orders?.Count();  // null if customers, the first customer, or Orders is null  
 ```
-* `?:`: ternary operator
+
+### Ternary operator
+
 ```cs
 condition ? first_expression : second_expression;  // right-associative
+int x = (1 == 1) ? 2 : 3;
 ```
-* `^`: bitwise XOR
-* `|`: bitwise OR
-* `~`: bitwise NOT
 
-Other:
+### Bit operations
+
+```cs
+// Bitwise XOR
+int x = 1 ^ 0;  // XOR
+int x = 1 | 0;  // OR
+int x = ~1;     // NOT
+```
+
+### Other
 
 ```cs
 int? x = null;  // x is nullable otherwise you will be a compiler error
 ```
 Surprisingly, you can also use pointers (dereferencing etc.) by wrapping it with `unsafe` but clearly not ideal.
 
-### Equality
+## Equality
 
 Make sure you understand that you have **value** and **reference** types for equality.
 
-#### == Operator
+### == Operator
 
 Most commonly used for equality but doesn't always behave as expected e.g. for reference types, it will default to reference equality if an overloaded `==` operator method is not found for the type.
 
@@ -286,7 +306,7 @@ public static Fraction operator *(Fraction a, Fraction b)
 }
 ```
 
-#### ReferenceEquals
+### ReferenceEquals
 
 If you only want to compare if the two instances are equal or point to the same instance, use the `static` method `ReferenceEquals`. Remember, because it is a static method, you cannot override it like virtual methods.
 
@@ -302,7 +322,7 @@ b = a;
 System.Console.WriteLine("ReferenceEquals(a, b) = {0}", System.Object.ReferenceEquals(a, b));
 ```
 
-#### Value types
+### Value types
 
 However, sometimes you want to have a custom definition of equality for your **value** types e.g. `struct`
 1. Implement the interface `System.IEquatable<T>` which provides **type-specific** equality!
@@ -346,7 +366,7 @@ public bool Equals(TwoDPoint p)
 }
 ```
 
-#### Reference types
+### Reference types
 
 You have to care about inheritance when dealing with reference types i.e. in your **base** class, you perform the standard checks, and then in your **derived** class, you call the base class check and then call any additional checks as necessary.
 
@@ -365,7 +385,7 @@ public CheckIfEqual(object o1, object o2)
 ```
 
 
-### Delegates
+## Delegates
 
 * These are basically function pointer equivalent
 
@@ -409,7 +429,7 @@ public class bar
 }
 ```
 
-### Exceptions
+## Exceptions
 
 ```cs
 try
@@ -537,7 +557,7 @@ static void UsingStatement(string[] args)
 }
 ```
 
-### Classes
+## Classes
 
 **Members** of a class can be `static` or `instance` members. These include:
 
@@ -565,7 +585,7 @@ static void UsingStatement(string[] args)
 * Types
     * Nested types declared by the class
 
-#### Accessibility
+### Accessibility
 
 * `public`
     * Access not limited
@@ -580,7 +600,7 @@ static void UsingStatement(string[] args)
 * `private protected`
     * Access limited to the containing class **or** classes derived from the containing type within the same assembly
 
-##### Defaults
+#### Defaults
 
 * `private`
     * `class` members
@@ -595,7 +615,7 @@ static void UsingStatement(string[] args)
     * `interface` members
 
 
-##### Sealed
+#### Sealed
 
 An interesting keyword is `sealed`:
 * They cannot be used as a base class - prevents derivation and therefore cannot be an `abstract` class
@@ -608,7 +628,7 @@ public class D : C
 }
 ```
 
-#### Base classes
+### Base classes
 
 ```cs
 
@@ -636,11 +656,11 @@ Point a = new Point(10, 20);
 Point b = new Point3D(10, 20, 30);
 ```
 
-#### Parameters
+### Parameters
 
 Like D, it supports both **value and reference parameters**. Value parameters means that the arguments are initialised as local variables, reference parameters `ref` are not!
 
-##### Reference parameter
+#### Reference parameter
 
 ```cs
 using System;
@@ -661,7 +681,7 @@ class RefExample
 }
 ```
 
-##### Out parameter
+#### Out parameter
 
 ```cs
 using System;
@@ -681,7 +701,9 @@ using System;
 }
 ```
 
-##### Parameter array
+#### Parameter array
+
+This is the equivalent of `args*` in Python. You can use this to pass an optional number of arguments to a funciton.
 
 ```cs
 public class Console
@@ -701,7 +723,7 @@ args[2] = z;
 Console.WriteLine(s, args);
 ```
 
-#### Arguments
+### Arguments
 
 ```cs
 // Named arguments can be used for convenience and order doesn't matter
@@ -715,7 +737,7 @@ public void ExampleMethod(int required, string optionalstr = "default string",
     int optionalint = 10, int optionintagaon = default(int))
 ```
 
-#### Methods
+### Methods
 
 Remember that `static` methods **cannot** access instance methods while instance methods can access both since `static` methods belong to the class.
 
@@ -776,7 +798,7 @@ public class Derived : Base
 }
 ```
 
-#### Abstract
+### Abstract
 
 * Can contain partial implementations of a class - thus **cannot** be instantiated
 * An `abstract` class **must** provide implementation for all interface members
@@ -812,7 +834,7 @@ public class F : E
 ```
 
 
-#### Partial
+### Partial
 
 You can split class implementations using `partial` but they must be in the same `namespace`. 
 Good thing namespaces can be split across multiple files as well. 
@@ -850,7 +872,7 @@ partial struct S1
 
 This is also applicable to methods where the method can be implemented in a different file. This is quite confusing and it's better to use interfaces or abstract classes.
 
-#### Property
+### Property
 
 These are members that are special methods called accessors. They can be either or both `get` and `set` accessors 
 
@@ -914,7 +936,7 @@ public class Employee : IEmployee
 }
 ```
 
-#### Inheritance and Polymorphism
+### Inheritance and Polymorphism
 
 You can use the usual `virtual` and `override` for inheritance and Polymorphism like normal however even if you upcast, the method being called will be from the derived class.
 
@@ -982,7 +1004,7 @@ Reasoning:
     * Second, you can instruct the C# compiler to call the virtual method by making it search the base class method list by casting the instance of `Derived` to `Base`. Because the method is virtual, the implementation of `DoWork(int)` on `Derived` will be called.
 * This behaviour for the `new` modifier is applicable to properties as well
 
-#### Constructors
+### Constructors
 
 You can control the base class constructor when the derived class constructor is called. This can be useful for constructor reuse. You can also call multiple constructors of `this` and avoid duplication.
 
@@ -1032,7 +1054,7 @@ Person person2 = new Person(person1);
 person2.Name = "New Person's name";
 ```
 
-#### Finalises
+### Finalises
 
 You can cleanup objects or resources by using:
 * `Dispose`
@@ -1056,7 +1078,7 @@ You don't want to use the `Dispose` method unless you know what you're doing. Re
 * [Cleaning Up Unmanaged Resources](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/unmanaged)
 * [Garbage Collection](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/)
 
-### Interfaces
+## Interfaces
 
 * Can **only** contain `abstract` methods and are **all not implemented**
 * Can contain: methods, properties, events, indexers
@@ -1065,7 +1087,7 @@ You don't want to use the `Dispose` method unless you know what you're doing. Re
 * If you are inheriting a base class and also implementing an interface, inheritance comes first
 * Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static`
 
-#### Explicit interface
+### Explicit interface
 
 You can have an **explicit** method in an interface where the method is only called if we are **programming against the interface**. For example:
 
@@ -1092,7 +1114,7 @@ bar.save()  // "FooInterface save()"
 ```
 
 
-### Static
+## Static
 
 We can use `static` constructors to initialise static objects e.g. `readonly` members at compile time and is only run at most once. They also run before any instance constructors and the user cannot access it directly nor control when they are run.
 
@@ -1125,7 +1147,7 @@ public static class TemperatureConverter
 }
 ```
 
-### Enumerating
+## Enumerating
 
 If you want an object e.g. your class to be enumerable, you can derive a class that implements the `IEnumerable` or implemented the following methods:
 * `public IEnumerator GetEnumerator()`
@@ -1137,7 +1159,7 @@ If you want an object e.g. your class to be enumerable, you can derive a class t
 You can also define a method that returns an `IEnumerable` and contains the `yield return` keywords.
 
 
-### Indexers
+## Indexers
 
 This allows you to index an object without creating an array of objects. They can be overloaded and have more than one parameter e.g. multi-dimensional arrays. The indexer doesn't even need to contain an internal array, you could use it to compute some value based on the index. There are some differences with properties that the [MS docs describe](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/indexers/comparison-between-properties-and-indexers).
 
@@ -1169,24 +1191,25 @@ class IndexedClass<TType> : IIndexer
 }
 ```
 
-### Events
+## Events
 
 They are a way of support subscribers and publishers model.
 
-### Generics
+## Generics
 
 Too much to cover about generics, [see the MS docs for information](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/)
 
-```cs
-
-```
 
 Generics at run time are actually optimised so there is instance reuse for reference classes (references have the same value - pointers). This is slightly less optimised for value types as a specialised version of the class is initialised per value type and then reused.
 
 
-### LINQ
+## LINQ
 
-Language-Integrated Query is to have a common query expression that is compatible with common data sources or even structures. The query itself doesn't load the data (filtered/unfiltered) into memory, it just stores the query for deferred execution - this is similar to generators in Python. It has many keywords that are very SQL like:
+Language-Integrated Query is to have a common query expression that is compatible with common data sources or even structures. 
+
+The query itself doesn't load the data (filtered/unfiltered) into memory, it just stores the query for **deferred/lazy execution** - this is similar to generators in Python. 
+
+It has many keywords that are very SQL like:
 * `from`, `where`, `select` - called in this order
 * `group` - `group student by student.Last[0]`
     * You can use this to create groups and iterate over these groups of `IGrouping<>`
@@ -1215,7 +1238,9 @@ IEnumerable<int> numQuery1 =
     select num;
 
 // Method syntax:
-IEnumerable<int> numQuery2 = numbers.Where(num => num % 2 == 0).OrderBy(n => n);
+IEnumerable<int> numQuery2 = numbers
+    .Where(num => num % 2 == 0)
+    .OrderBy(n => n);
 
 foreach (int i in numQuery1)
 {
@@ -1239,7 +1264,7 @@ var studentQuery8 =
 The `List<int> numbers` now has the `Where` method due to method extensions from LINQ.
 
 
-### Namespaces
+## Namespaces
 
 * They organize large code projects.
 * They are delimited by using the `.` operator.
@@ -1273,7 +1298,7 @@ namespace System
 }
 ```
 
-### Null
+## Null
 
 There's a whole bunch of stuff dealing with `null` - basically C# attempts to provide helper functions and features to avoid magic numbers and redundant code.
 
@@ -1309,7 +1334,7 @@ int? nullableInt = p.Age ?? -1;
 p = null;
 int? nullableInt = p.?Age ?? -1;
 
-// Arrays with null conditional
+// Arrays with null con ditional
 Person[] people = new Person[3]
 {
     new Person(1), // Age = 1
@@ -1324,7 +1349,7 @@ int? p3 = people?[2].Age;  // null
 Nullable<int> nullableInt;
 ```
 
-#### Helpers for strings
+### Helpers for strings
 
 C# methods:
 * `isNullOrEmpty`
