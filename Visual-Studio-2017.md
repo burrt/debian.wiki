@@ -29,6 +29,12 @@ Ctrl + M + L        # expand all code sections
 
 ```
 
+### Debugging
+
+```
+Shift + F9  # opens QuickWatch
+```
+
 ## Auto-complete
 
 Abbreviations can be completed by typing then pressing Tab.
