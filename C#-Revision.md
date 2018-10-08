@@ -43,7 +43,7 @@ Use `PascalCasing` for all identifies **except** parameters which use `camelCasi
 * [LINQ](#linq)
 * [Namespaces](#namescapes)
 * [Null](#null)
-* [Asyn]
+* [Async](#async)
 
 ## Terms
 
@@ -259,7 +259,6 @@ Person p = FooBar ?? DeadBeef;
 
 ### Null conditional
 
-
 ```cs
 // used to test for null before performing a member access
 int? length = customers?.Length; // null if customers is null   
@@ -440,7 +439,23 @@ catch (DivideByZero ex)
 {
     Console.WriteLine("Trying to divide by zero");
 }
+catch (InvalidOperation ex)
+{
+
+}
 ```
+
+```cs
+try
+{
+    int x = 10 / 0;
+}
+catch (Exception ex) when (ex is InvalidOperation || ex is NullPointerException)
+{
+    Console.WriteLine($"Hit exception {nameof(ex)}");
+}
+```
+
 
 
 ### Misc examples
@@ -1356,3 +1371,72 @@ C# methods:
 * `isNullOrWhiteSpace`: this will **also** check if the string is empty
 
 
+## Async
+
+C# has asynchronous support built-in to its language and Microsoft encourages the use of it to alleviate the complexity of concurrency, mulit-threading, locking etc.
+
+With async programming, firstly, you must identify the following situations:
+* Is my work IO bound?
+* Is my work CPU bound?
+* Is my work worth having async?
+
+Think of `await` as an "asynchronous wait" i.e. it **blocks the method** (if necessary) but **not the thread**.
+
+### CPU bound
+
+Because it's CPU bound, you ideally want to move this work onto a **new thread** without making the main thread wait.
+
+You want to use:
+
+```cs
+await Task.Run(() => Func());
+```
+
+Make sure to yield control back to the main thread!
+
+### IO Bound
+
+You **don't** want a new thread or queue an IO bound task to the Threadpool because  a **new thread** dedicated to just wait for return request is costly when the thread could be doing more meaningful work!
+
+What you want is to **delegate** the work to the OS which in turn delegates the work asynchronously - this is important so that when your HTTP request finally responds - it is bubbled back to the caller via interrupts and in a non-blocking fashion.
+
+You want to use:
+```cs
+await SomeFuncAsync();
+```
+
+
+
+```cs
+public async Task DoMixedWork()
+{
+    // Queues the specified work to run on the thread pool 
+    // and returns a Task object that represents that work.
+    // Don't block the main/current thread
+    Task cpuTask Task.Run(() => Prime95());
+
+    // IO bound work which does not require a new thread
+    // The task is immediately fired
+    Task ioTask = SomeIoBoundAsync();
+
+    // Do synchronous code that doesn't rely on the above
+    // return values/work
+    DoSomeUnRelatedCode();
+
+    // Now we need the results
+    int age = await cpuTask;
+    int name = await ioTask;
+}
+
+public async Task<string> SomeIoBoundAsync()
+{
+    // Fetch some database or HTTP requests
+    // ...
+}
+
+public async Task<int> Prime95()
+{
+    // Do lots of very long calculations
+    return 1*1;
+}
+```

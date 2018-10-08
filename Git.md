@@ -1,7 +1,7 @@
 ## Contents
 
 * [Line endings](#annoying-line-ending-differences)
-* [Grep](#Grep)
+* [Grep](#grep)
 * [Your own gitignore](#your-own-gitignore)
 * [Using Head^ and HEAD~](#using-head-and-head)
 * [Using multiple SSH keys](#using-multiple-ssh-keys)
