@@ -1,3 +1,5 @@
+A bunch of random useful notes.
+
 ### Exiting VIM
 
 `:wq` or `:x`
