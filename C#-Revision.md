@@ -47,6 +47,9 @@ Use `PascalCasing` for all identifies **except** parameters which use `camelCasi
 
 ## Terms
 
+### Variance 
+
+See more [here from the MS Docs](https://docs.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance).
 #### Covariance
 
 Allows interface methods to have more derived **return** types that that defined by the generic type parameters.
@@ -166,9 +169,46 @@ foreach (var ul in upperLowerWords)
 }
 ```
 
+### Boxing
+
+Boxing is the process of converting a value type to the type `object` or to any interface type implemented by this value type. When the CLR boxes a value type, it wraps the value inside a `System.Object` and stores it on the managed **heap**. Unboxing extracts the value type from the object. Boxing is implicit; unboxing is explicit. This comes at a large performance cost at runtime.
+
+```cs
+int i = 123;
+// The following line boxes i.
+object o = i;  
+
+//The object o can then be unboxed and assigned to integer variable i:
+o = 123;
+i = (int)o;  // unboxing
+```
+
+
 ### Dynamic
 
 These are reference types that are **not** checked at compile time so expressions have limited validity checks. Dynamic also behaves like `object` in cases like `somevar is dynamic` will always return `true` unless `somevar` is `null`.
+
+```cs
+static void Main(string[] args)
+{
+    ExampleClass ec = new ExampleClass();
+    // The following call to exampleMethod1 causes a compiler error 
+    // if exampleMethod1 has only one parameter. Uncomment the line
+    // to see the error.
+    //ec.exampleMethod1(10, 4);
+
+    dynamic dynamic_ec = new ExampleClass();
+    // The following line is not identified as an error by the
+    // compiler, but it causes a run-time exception.
+    dynamic_ec.exampleMethod1(10, 4);
+
+    // The following calls also do not cause compiler errors, whether 
+    // appropriate methods exist or not.
+    dynamic_ec.someMethod("some argument", 7, null);
+    dynamic_ec.nonexistentMethod();
+}
+```
+
 
 ### Nested types
 
@@ -371,7 +411,6 @@ You have to care about inheritance when dealing with reference types i.e. in you
 
 Remember that the static `object.Equals(object lhs, object rhs)` method for reference types will call any overriden virtual method of `object.Equals(object obj)`.
 
-
 **Note**
 
 ```cs
@@ -382,6 +421,13 @@ public CheckIfEqual(object o1, object o2)
     return o1 == o2;
 }
 ```
+
+#### String equality
+
+* Use `StringComparison.Ordinal` or `StringComparison.OrdinalIgnoreCase` for comparisons as your safe default for culture-agnostic string matching.
+* Use comparisons with `StringComparison.Ordinal` or `StringComparison.OrdinalIgnoreCase` for better performance.
+* Use the non-linguistic `StringComparison.Ordinal` or `StringComparison.OrdinalIgnoreCase` values instead of string operations based on `CultureInfo.InvariantCulture` when the comparison is linguistically irrelevant (symbolic, for example).
+* Do **not** use string operations based on StringComparison.InvariantCulture in most cases. One of the few exceptions is when you are persisting linguistically meaningful but culturally agnostic data.
 
 
 ## Delegates
@@ -428,6 +474,80 @@ public class bar
 }
 ```
 
+Another form is the `Func<T, TResult> Delegate`, you can have up to 16 input types e.g. `Func<T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15,T16,TResult>` and an example usuage of this with lambda expression:
+
+```cs
+// Declare a Func variable and assign a lambda expression to the variable.
+Func<string, string> selector = str => str.ToUpper();
+
+// Create an array of strings.
+string[] words = { "orange", "apple", "Article", "elephant" };
+// Query the array and select strings according to the selector method.
+IEnumerable<String> aWords = words.Select(selector);
+```
+
+### Expression lambdas
+
+```cs
+// (input-parameters) => expression
+
+// (int x, string s) => s.Length > x
+// () => Console.WriteLine("Empty parameter list"
+
+// You can also use method decorators
+// async (innerCancellationToken) => await ExecuteAsync(innerCancellationToken)
+```
+
+### Statement lambdas
+
+You can have statements in the lambdas but do restrict the number.
+
+```cs
+delegate bool EqualityComparator(string s1, string s2);
+
+EqualityComparator = (s1, s2) => 
+{
+    if (s1 == null)
+        throw ArgumentNullException(nameof(s1));
+    if (s2 == null)
+        throw ArgumentNullException(nameof(s2));
+    return string.Equals(s1, s2);
+}
+```
+
+
+### Closure
+
+A closure is basically a block of code (lambda/anonymous function) that can be executed at a later time but maintains the environment which it was first created. This allows it to continue reference and hold state of those variables in the containing method. 
+
+Basically the C# compiler will recognize the closure being created and will promote the local variables into a compiler generated class which the delegate can be invoked and maintain and use the local variables. This means if you were to create a closure on a **disposable** or **mutatable** object, you can easily hit non-deterministic behaviour with `NullException`.
+
+
+```cs
+static void Main(string[] args)
+{
+    var inc = GetAFunc();
+    Console.WriteLine(inc(5));
+    Console.WriteLine(inc(6));
+}
+
+public static Func<int,int> GetAFunc()
+{
+    var myVar = 1;
+    Func<int, int> inc = delegate(int var1)
+    {
+        myVar = myVar + 1;
+        return var1 + myVar;
+    };
+
+    return inc;
+}
+
+// 7
+// 9
+```
+
+
 ## Exceptions
 
 ```cs
@@ -456,9 +576,37 @@ catch (Exception ex) when (ex is InvalidOperation || ex is NullPointerException)
 }
 ```
 
+### Creating your own exceptions
 
+It's important to implement all constructors when creating your exception. The [MS Docs](#https://docs.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions) have a bit more information you can read as well.
 
-### Misc examples
+```cs
+[Serializable]
+public class ToolNotSupportedException : Exception
+{
+    public ToolNotSupportedException()
+        : base()
+    {
+    }
+
+    public ToolNotSupportedException(string message)
+        : base(message)
+    {
+    }
+
+    public ToolNotSupportedException(string message, Exception inner)
+        : base(message, inner)
+    {
+    }
+
+    protected ToolNotSupportedException(SerializationInfo info, StreamingContext context)
+        : base(info, context)
+    {
+    }
+}
+```
+
+## Misc examples
 
 ```cs
 // foreach
@@ -562,13 +710,10 @@ class Account
 }
 
 // using - auto garbage collection like with in Python
-static void UsingStatement(string[] args) 
+using (TextWriter w = File.CreateText("test.txt")) 
 {
-    using (TextWriter w = File.CreateText("test.txt")) 
-    {
-        w.WriteLine("Line one");
-        w.WriteLine("Line two");
-    }
+    w.WriteLine("Line one");
+    w.WriteLine("Line two");
 }
 ```
 

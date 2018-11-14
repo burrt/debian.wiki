@@ -4,7 +4,8 @@
 * [Open Closed Principle](#open-closed-principle)
 * [Liskov Substitution Principle](#liskov-substitution-principle)
 * [Interface Segregation Principle](#interface-segregation-principle)
-* [Dependency Injection Principle](#dependency-injection-principle)
+* [Dependency Inversion Principle](#dependency-inversion-principle)
+* [Dependency Injection](#dependency-injection])
 
 ## Single Responsibility Principle
 
@@ -30,8 +31,8 @@ class MessageService
     }
 }
 
-
 // Refactored
+//
 interface IEmailSender
 {
     public void SendEmail(Email email);
@@ -68,7 +69,7 @@ Basically clients shouldn't be forced to implement interfaces that they don't us
 * Many `NotImplementedException`
 
 
-## Dependency Injection Principle
+## Dependency Inversion Principle
 
 > Depend on abstractions, not on concretions.
 
@@ -88,6 +89,11 @@ High level modules/classes shouldn't depend on low-level modules/classes.
 ### Class dependencies
 
 The idea is that classes should be **honest** with their dependencies so that they are *explicit*. Having hidden or implicit dependencies makes it very hard to unit test and change/extended functionality.
+
+
+## Dependency Injection
+
+> Is a set of software desgin principles and patterns that enable us to develop loosely coupled code.
 
 ### Constructor Injection
 
@@ -132,4 +138,8 @@ Dependencies are passed in via a method parameter. Consider if one method has th
 * Breaks method signature
 * Can result in many parameters (design smell)
 
+
+### Don't Repeat Yourself Principle
+
+> Repetition in logic calls for abstraction. Repetition in process calls for automation.
 
