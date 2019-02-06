@@ -69,10 +69,10 @@ leave_region:
 ### Semaphores
 
 * Dijkstra 1965 legend
-* `P()`: wait
-* `V()`: signal
+* `P()`: wait/acquire
+* `V()`: signal/release
 * primitives are atmoic
-* simple and awesome but if you program them incorrectly (e.g. without matching wait(), signal()), good luck debugging
+* simple and awesome but if you program them incorrectly (e.g. without matching `wait()`, `signal()`), good luck debugging
 
 ```c
 typedef struct {
@@ -164,7 +164,7 @@ mutex = 1;  // allow one thread access only
 
 producer() {
     while (true) {
-        item = produce()
+        item = produce();
         wait(empty);      // check if buffer is full - sleep
                           // critical region is entered
         wait(mutex);      // obtain lock
@@ -183,7 +183,7 @@ consumer() {
         remove_item();    // remove item from shared data structure
         signal(mutex);
 
-        signal(empty);     // empty++ && wake producer if empty <= 0
+        signal(empty);    // empty++ && wake producer if empty <= 0
     }
 }
 ```

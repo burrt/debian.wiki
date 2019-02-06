@@ -474,6 +474,8 @@ public class bar
 }
 ```
 
+### Func
+
 Another form is the `Func<T, TResult> Delegate`, you can have up to 16 input types e.g. `Func<T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12,T13,T14,T15,T16,TResult>` and an example usuage of this with lambda expression:
 
 ```cs
@@ -483,7 +485,19 @@ Func<string, string> selector = str => str.ToUpper();
 // Create an array of strings.
 string[] words = { "orange", "apple", "Article", "elephant" };
 // Query the array and select strings according to the selector method.
-IEnumerable<String> aWords = words.Select(selector);
+IEnumerable<string> aWords = words.Select(selector);
+```
+
+This is useful since you can pass it in as a method parameter without declaring a custom delegate.
+
+```cs
+// They can also be assigned to an expression/statement lambdas
+Func<string, string, int> callback = (s1, s2) => return 1;
+
+int (Func<string, string, int> callbackasparam)
+{
+    return callback("Foo", "Bar");
+}
 ```
 
 ### Expression lambdas
@@ -491,11 +505,11 @@ IEnumerable<String> aWords = words.Select(selector);
 ```cs
 // (input-parameters) => expression
 
-// (int x, string s) => s.Length > x
-// () => Console.WriteLine("Empty parameter list"
+(int x, string s) => s.Length > x;
+() => Console.WriteLine("Empty parameter list");
 
 // You can also use method decorators
-// async (innerCancellationToken) => await ExecuteAsync(innerCancellationToken)
+async innerCancellationToken => await ExecuteAsync(innerCancellationToken);
 ```
 
 ### Statement lambdas
@@ -515,12 +529,20 @@ EqualityComparator = (s1, s2) =>
 }
 ```
 
+### Action
+
+If the delegate has no return value i.e. `void`, you can use `Action<T>`
+
+```cs
+Action<string> print = Console.WriteLine;
+Action<string, string> concat = (s1, s2) => Console.WriteLine(${s1}{s2});
+```
 
 ### Closure
 
 A closure is basically a block of code (lambda/anonymous function) that can be executed at a later time but maintains the environment which it was first created. This allows it to continue reference and hold state of those variables in the containing method. 
 
-Basically the C# compiler will recognize the closure being created and will promote the local variables into a compiler generated class which the delegate can be invoked and maintain and use the local variables. This means if you were to create a closure on a **disposable** or **mutatable** object, you can easily hit non-deterministic behaviour with `NullException`.
+Basically the C# compiler will recognize the closure being created and will promote the local variables into a compiler generated class which the delegate can be invoked and maintain and use the local variables. This means if you were to create a closure on a **disposable** or **mutatable** object, you can easily hit non-deterministic behaviour with `NullReferenceException`.
 
 
 ```cs
