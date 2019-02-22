@@ -27,12 +27,14 @@
 ## Basics
 
 Definitions:
+
 * Object: is a software bundle of related state and behaviour.
 * Class: is a blueprint or prototype from which objects are created.
 * Interface: is a contract between a class and the outside world.
 * Package: is a namespace for organizing classes and interfaces in a logical manner.
 
 The four main OOP Java concepts:
+
 * Encapsulation
 * Inheritance
 * Polymorphism
@@ -49,7 +51,7 @@ class Hello {
         int[] myIntArray2 = {1,2,3};
         int[] myIntArray3 = new int[]{1,2,3};
         int num[][] = new int[5][2];  // 2-D arrays
- 
+
         // iterate
         for (int x: myIntArray1) {
             System.out.println(x);
@@ -58,7 +60,7 @@ class Hello {
         // copy arrays
         // public static void arraycopy(Object src, int srcPos,
         //                     Object dest, int destPos, int length)
-        System.arraycopy(myIntArray2, 0, 
+        System.arraycopy(myIntArray2, 0,
                          myIntArray1, 0, 3);
         myIntArray3 = java.util.Arrays.copyOfRange(copyFrom, 0, 3);
 
@@ -80,7 +82,7 @@ class Hello {
                     if (j == 1)
                         // this usually defaults to inner
                         // continue outer;
-                        break outer;  
+                        break outer;
                 }
             }
 
@@ -115,7 +117,7 @@ try (Reader reader = Helper.openReader("foo.txt")
 // They exist in the ex.getSuppressed()
 } catch (IOException ex) {
     // This captures the exceptions from f.close() but
-    // e.g. if reader in the try{} 
+    // e.g. if reader in the try{}
 }
 ```
 
@@ -132,14 +134,14 @@ get(int index)              // O(n)
 add(E element)              // O(1)
 add(int index, E element)   // O(n)
 remove(int index)           // O(n)
-Iterator.remove()           // O(1) 
+Iterator.remove()           // O(1)
 ListIterator.add(E element) // O(n)
 
 // ArrayList<E>
 
 get(int index)              // O(1)
 add(E element)              // O(1) amortized
-                            // O(n) worst-case since the array 
+                            // O(n) worst-case since the array
                             //      must be resized and copied
 add(int index, E element)   // O(n)
 remove(int index)           // O(n)
@@ -211,7 +213,7 @@ for (int i = 0; i < 10; i++) {
 
 ### ThreadPool
 
-Like Python, you can use a `ThreadPool` so you can have a dynamic sized pool of threads do automatically do manage your threads of work. Much better than do this yourself with `Thread` - high error-prone. 
+Like Python, you can use a `ThreadPool` so you can have a dynamic sized pool of threads do automatically do manage your threads of work. Much better than do this yourself with `Thread` - high error-prone.
 
 The example below is using the `Runnable` interface which is very simple.
 
@@ -263,7 +265,7 @@ private static final int NUM_WORKER_THREADS = 3;
 private static final int NUM_TASKS = 10;
 ExecutorService executorService = Executors.newFixedThreadPool(NUM_WORKER_THREADS);
 
-// Keep an array of the results 
+// Keep an array of the results
 Future<Integer>[] results = new Future[NUM_TASKS];
 
 // Submit the tasks to the worker threads
@@ -303,7 +305,7 @@ An example of this is if, in a non-synchronized method you call 2 synchronized m
 // Method level sychronization
 public void run() {
     int b = getBalance();
-    
+
     // Even if both methods were synchronized, if the thread
     // has yielded here - race condition
     setBalance(++b);
@@ -344,7 +346,7 @@ It's important to understand how you can take advantage of the hierachial loggin
 
 ## Encapsulation
 
-> Encapsulation in Java is a mechanism of wrapping the data (variables) and code acting on the data (methods) together as a *single unit.* 
+> Encapsulation in Java is a mechanism of wrapping the data (variables) and code acting on the data (methods) together as a *single unit.*
 
 > In encapsulation, the variables of a class will be hidden from other classes, and can be accessed *only* through the methods of their current class. Therefore, it is also known as **data hiding**.
 
@@ -402,7 +404,7 @@ class Hello {
     public Hello() {
         // li is not longer an instance variable
         // so any changes are reflected at the Class level
-        li.add(1000);    
+        li.add(1000);
     }
 }
 
@@ -433,7 +435,7 @@ Explanation:
 * Instance methods: can access **instance** variables and **instance** methods directly.
 * Instance methods: can access **class** variables and **class** methods directly.
 * Class methods: can access **class** variables and **class** methods directly.
-* Class methods: **cannot** access **instance variables or instance methods** directly - they must use an object reference. 
+* Class methods: **cannot** access **instance variables or instance methods** directly - they must use an object reference.
     * Also, class methods **cannot** use the `this` keyword as there is **no** instance for `this` to refer to.
 
 You can also have a **static block**:
@@ -448,7 +450,7 @@ class Example {
     static {
         staticString = "Static block example - initialised before main!";
     }
-}       
+}
 ```
 
 ## UML
@@ -502,10 +504,10 @@ public class TestMethodOverloading {
       System.out.println(average(1.0, 2.0)); // vB
 
       // vB - int(2) implicitly casted to double(2.0)
-      System.out.println(average(1.0, 2));   
+      System.out.println(average(1.0, 2));
 
       // Compilation Error - No matching method
-      // average(1, 2, 3, 4);                
+      // average(1, 2, 3, 4);
    }
 }
 ```
@@ -563,7 +565,7 @@ Note that you can declare the following in anonymous classes:
 
 ```java
 public class Hello {
-    
+
     public static void main(String[] args) {
 
         World helloWorld = new World() {
@@ -607,10 +609,10 @@ public class Book {
 
 ### Inheritance
 
-* In OOP, we often organize classes in hierarchy to avoid duplication and reduce redundancy. 
-* The classes in the **lower hierarchy inherit** all the variables (`static` attributes) and methods (dynamic behaviors) from the higher hierarchies. 
-* A class in the lower hierarchy is called a subclass (or **derived**, child, extended class). A class in the upper hierarchy is called a superclass (or base, parent class). 
-* By pulling out all the **common** variables and methods into the superclasses, and leave the **specialized** variables and methods in the subclasses, redundancy can be greatly reduced or eliminated as these common variables and methods do not need to be repeated in all the subclasses. 
+* In OOP, we often organize classes in hierarchy to avoid duplication and reduce redundancy.
+* The classes in the **lower hierarchy inherit** all the variables (`static` attributes) and methods (dynamic behaviors) from the higher hierarchies.
+* A class in the lower hierarchy is called a subclass (or **derived**, child, extended class). A class in the upper hierarchy is called a superclass (or base, parent class).
+* By pulling out all the **common** variables and methods into the superclasses, and leave the **specialized** variables and methods in the subclasses, redundancy can be greatly reduced or eliminated as these common variables and methods do not need to be repeated in all the subclasses.
 
 For example:
 ```
@@ -633,7 +635,7 @@ class Goalkeeper extends SoccerPlayer {......}
 public class Cylinder extends Circle {
 
    private double height;    // private instance
-   
+
    // Constructors - overloading!
    public Cylinder() {
       super();               // invoke superclass' constructor Circle()
@@ -680,20 +682,20 @@ public class Cylinder extends Circle {
 #### super
 
 * `super` refers to the superclass, which could be the immediate **parent** or its **ancestor**.
-* It allows the subclass to access superclass' methods and variables within the subclass' definition. 
+* It allows the subclass to access superclass' methods and variables within the subclass' definition.
 
 For example:
 
-* `super()` and `super(argumentList)` can be used invoke the superclass’ constructor. 
-* If the subclass overrides a method inherited from its superclass, says `getArea()`, you can use `super.getArea()` to invoke the **superclass' version** within the subclass definition. 
+* `super()` and `super(argumentList)` can be used invoke the superclass’ constructor.
+* If the subclass overrides a method inherited from its superclass, says `getArea()`, you can use `super.getArea()` to invoke the **superclass' version** within the subclass definition.
 * Similarly, if your subclass **hides** one of the superclass' variable, you can use `super.varName` to refer to the hidden variable within the subclass definition.
 
 #### Constructors
 
   Recall that the subclass inherits **all** the variables and methods from its superclasses. Nonetheless, the subclass **does not inherit the constructors** of its superclasses. Each class in Java defines its own constructors.
 
-  In the body of a constructor, you can use `super(args)` to invoke a constructor of its immediate superclass. Note that super(args), if it is used, must be the **first statement in the subclass' constructor**. 
-  
+  In the body of a constructor, you can use `super(args)` to invoke a constructor of its immediate superclass. Note that super(args), if it is used, must be the **first statement in the subclass' constructor**.
+
   If it is **not** used in the constructor, Java compiler automatically insert a `super()` statement to invoke the no-arg constructor of its immediate superclass. This follows the fact that the *parent must be born before the child* can be born. You need to properly construct the superclasses before you can construct the subclass.
 
 
@@ -702,10 +704,10 @@ For example:
 If **no** constructor is defined in a class, Java compiler automatically create a no-argument (no-arg) constructor, that simply issues a `super()` call, as follows:
 
 ```java
-// if no constructor is defined in a class, 
-// compiler inserts this no-arg constructor 
-public ClassName() 
-{  
+// if no constructor is defined in a class,
+// compiler inserts this no-arg constructor
+public ClassName()
+{
    super();   // call the superclass' no-arg constructor
 }
 ```
@@ -735,7 +737,7 @@ class RacingBike extends MotorBike implements Vehicle {}
 
 #### Substitution
 
-  A subclass possesses all the attributes and operations of its superclass (because a subclass inherited all attributes and operations from its superclass). 
+  A subclass possesses all the attributes and operations of its superclass (because a subclass inherited all attributes and operations from its superclass).
 
   This means that a subclass object can do whatever its superclass can do. As a result, we can substitute a subclass instance when a superclass instance is expected, and everything shall work fine. This is called substitutability.
 
@@ -743,7 +745,7 @@ An example:
 
 ```java
 // Substitute a subclass instance to a superclass reference
-// Compiler checks to ensure that R-value is a subclass of L-value. 
+// Compiler checks to ensure that R-value is a subclass of L-value.
 // Known as up-casting (Circle == superclass)
 Circle c1 = new Cylinder(1.1, 2.2);
 
@@ -758,8 +760,8 @@ c1.getVolume();  // compilation error
 Explaination:
 
 * The error is because `c1` is a **reference** to the Circle class, which does **not** know about methods defined in the subclass Cylinder.
-* `c1` is a reference to the Circle class, but holds an **object of its subclass Cylinder**. 
-* `c1` retains its internal identity. In our example, the subclass Cylinder overrides methods `getArea()` and `toString()`. 
+* `c1` is a reference to the Circle class, but holds an **object of its subclass Cylinder**.
+* `c1` retains its internal identity. In our example, the subclass Cylinder overrides methods `getArea()` and `toString()`.
 * `c1.getArea()` or `c1.toString()` invokes the **overridden** version defined in the subclass Cylinder, instead of the version defined in Circle. **This is because c1 is in fact holding a Cylinder object internally.**
 
 ```java
@@ -820,7 +822,7 @@ Cylinder cy1 = (Cylinder) c1;        // downcast needs the casting operator
 // The above is usually checked at compile time - if at runtime:
 Circle c1 = new Circle(5);
 Point p1 = new Point();
- 
+
 // compilation error: incompatible types (Point is not a subclass of Circle)
 c1 = p1;
 
@@ -829,8 +831,8 @@ c1 = p1;
 c1 = (Circle)p1;
 ```
 
-* Down-casting requires explicit type casting operator in the form of prefix operator (new-type). 
-* Down-casting is not always safe, and throws a runtime `ClassCastException` if the instance to be downcasted **does not** belong to the correct subclass. 
+* Down-casting requires explicit type casting operator in the form of prefix operator (new-type).
+* Down-casting is not always safe, and throws a runtime `ClassCastException` if the instance to be downcasted **does not** belong to the correct subclass.
 * A subclass object can be substituted for its superclass (substitution), but the **reverse is not true**.
 
 
@@ -853,7 +855,7 @@ System.out.println(c2 instanceof Cylinder);  // true
 
 #### Polymorphism summary
 
-* A subclass instance processes *all the attributes operations* of its superclass. 
+* A subclass instance processes *all the attributes operations* of its superclass.
 * When a superclass instance is expected, it can be substituted by a subclass instance - it is called **substitutability**.
 * If a subclass instance is assign to a superclass reference, you can invoke the methods defined in the **superclass only**. You **cannot** invoke methods defined in the subclass.
 * However, the substituted instance retains its own identity in terms of overridden methods and hiding variables. If the subclass overrides methods in the superclass, the subclass's version will be executed, **instead** of the superclass's version.

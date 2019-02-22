@@ -13,7 +13,7 @@
 * **Relation** or Relation state `r` or `r(R)` of the relation schema `R(A1, A2, Ai...)` is a set of tuples:
   * `r = {t1, t2, t3..}`, a set of **n-tuples**.
   * Each n-tuple `t` is an **ordered list** of **n** values `t = <v1, v2, ..., vn>`, where each value v<sub>i</sub>, 1 ≤ i ≤ n, is an element of `dom(Ai)` or is a special `NULL` value.
-  * The **i<sup>th<sup>** value in tuple `t`, which corresponds to the attribute `Ai` , is referred to as `t[Ai]`. 
+  * The **i<sup>th<sup>** value in tuple `t`, which corresponds to the attribute `Ai` , is referred to as `t[Ai]`.
 
 Example:
 
@@ -32,31 +32,31 @@ Tuples = row
 ...
 
 t[Name] = <'Bob'>           // first tuple only
-t[Name, Ssn] = <'Bob, 123'> 
+t[Name, Ssn] = <'Bob, 123'>
 ```
 
 ## Keys
 
-#### Superkey
+### Superkey
 
 * A superkey `SK` specifies a **uniqueness** constraint that **no two** distinct tuples in any state `r` of `R` can have the **same** value for SK.
-* Every relation has at least **one default** superkey — the set of **all** its attributes. 
+* Every relation has at least **one default** superkey — the set of **all** its attributes.
 * A superkey can have redundant attributes, however, so a more useful concept is that of a **key**, which has **no** redundancy.
 
-#### Key
+### Key
 
-* A key `K` of a relation schema `R` is a superkey of `R` with the additional property that **removing** any attribute `A` from `K` leaves a set of attributes `K'` that is **not** a superkey of `R` any more. 
+* A key `K` of a relation schema `R` is a superkey of `R` with the additional property that **removing** any attribute `A` from `K` leaves a set of attributes `K'` that is **not** a superkey of `R` any more.
 
 Hence, a key satisfies **two** properties:
-1. **Two distinct** tuples in any state of the relation **cannot** have identical values for (all) the attributes in the key. 
+
+1. **Two distinct** tuples in any state of the relation **cannot** have identical values for (all) the attributes in the key.
    This first property also applies to a superkey.
-2. It is a **minimal** superkey i.e. a superkey from which we **cannot remove** any attributes and **still** have the uniqueness constraint in **condition 1 hold**. 
+2. It is a **minimal** superkey i.e. a superkey from which we **cannot remove** any attributes and **still** have the uniqueness constraint in **condition 1 hold**.
    This property is **not** required by a superkey.
 
-#### Candidate key
+### Candidate key
 
 * A relation can have more than one key, these are called candidate keys e.g. If a relation contains 2 unique serials.
-
 
 ## T-SQL
 
@@ -67,8 +67,8 @@ SELECT
   CASE WHEN <condition 1> THEN <a1> WHEN <condition 2> THEN <a2> ELSE <a3> END,
   CASE WHEN <condition 1> THEN <b1> WHEN <condition 2> THEN <b2> ELSE <b3> END,
   col3 = CASE WHEN col2 = 0 THEN 'no' ELSE 'yes' END
-FROM 
-  <table> 
+FROM
+  <table>
 ```
 
 ### Alter tables
@@ -76,8 +76,8 @@ FROM
 ```sql
 -- Creating foreign keys
 ALTER TABLE dbo.foreign_table
-ADD CONSTRAINT FK_name FOREIGN KEY (primary_col)     
-REFERENCES dbo.primary_table (primary_col)   
+ADD CONSTRAINT FK_name FOREIGN KEY (primary_col)
+REFERENCES dbo.primary_table (primary_col)
 
 -- Changing a column type etc.
 ALTER TABLE client_devices

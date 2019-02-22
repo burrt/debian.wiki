@@ -5,7 +5,7 @@
 ## Harvard architecture
 
 * Separate storage and signal pathways for instructions and data.
-* In a pure sense, it means that an instruction and data fetch can occur simultaneously. 
+* In a pure sense, it means that an instruction and data fetch can occur simultaneously.
 
 **Modified versions**
 
@@ -13,14 +13,14 @@ This is really common and today's increasing use of a separate I-cache and D-cac
 
 ## von Neumann architecture
 
-* The meaning has evolved to be any stored-program computer in which an instruction fetch and a data operation cannot occur at the same time because they share a common bus. 
+* The meaning has evolved to be any stored-program computer in which an instruction fetch and a data operation cannot occur at the same time because they share a common bus.
 * This is referred to as the von Neumann bottleneck and often 'limits' the performance of the system.
 * With the common use of caches, the distinction between the two is often blurred.
 
 
 ## Endianness
 
-#### Big Endian
+### Big Endian
 
 * Big-End or MSB to low address
 * Assuming byte aligned ie. if it were word aligned - there wouldn't be a change to the example below
@@ -33,7 +33,8 @@ address     offset
 0x11223300: aa bb cc dd
 ```
 
-#### Little Endian
+### Little Endian
+
 * Little-End or LSB to low address
 
 ```
@@ -46,7 +47,7 @@ address     offset
 
 ## Byte/word addressing
 
-* Byte addressable: 
+* Byte addressable:
     * Consider a 16–bit address space = 2^16 (65,536) addressable entities
 * The maximum address space size would depend on the size of the addressable entity.
     * 8-bit Byte Addressable   64 KB  - each address = 1 byte
@@ -56,14 +57,14 @@ address     offset
 ```c
 // 8-bit Byte addressable
  -------------------------------
-|  0x00 | 0x01  | 0x02  | 0x03  | 
+|  0x00 | 0x01  | 0x02  | 0x03  |
  -------------------------------
- 
+
  // 16-bit word addressable
  -------------------------------
 |       0x00    |      0x01     |  // so essentially 2*64K
  -------------------------------
- 
+
  // 32-bit Word addressable
  -------------------------------
 |             0x00              |  // so essentially 4*64K
@@ -92,14 +93,14 @@ address     offset
 **NAND**
 
 * Read and written in blocks/pages.
-* No longer random access and only via **sequential** access. 
+* No longer random access and only via **sequential** access.
 * Reduced erase and write times, and requires less chip area per cell, thus allowing *greater storage density* and lower cost per bit than NOR flash; it also has up to 10 times the endurance of NOR flash.
 * Cells are connected in series.
   * **MLC**: Multi-level - less reliable and slower but can be mitigated through many strategies. There is enterprise NAND.
-  * **SLC**: 
+  * **SLC**:
   * **TLC**: used in Samsung 840?
 
-**NOR** 
+**NOR**
 
 * Read and written in bytes.
 * Random access.

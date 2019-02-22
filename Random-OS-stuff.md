@@ -1,11 +1,11 @@
 # Contents
 
 * [Basics](#basics)
-    * [Processors vs threads](#processors-vs-threads)
-    * [Concurrency and synchronisation](#concurrency-and-synchronisation)
-        * [Semaphores](#semaphores)
-        * [Producer and consumer problem](#producer-consumer-problem)
-    * [File Systems](#file-systems)
+  * [Processors vs threads](#processors-vs-threads)
+  * [Concurrency and synchronisation](#concurrency-and-synchronisation)
+    * [Semaphores](#semaphores)
+    * [Producer and consumer problem](#producer-consumer-problem)
+* [File Systems](#file-systems)
 * [Terms](#terms)
 * [Routines](#initialisation-routines)
 * [Position Independent Code](#pic-position-independent-code)
@@ -40,6 +40,7 @@ Remember, the scheduler's job is to switch between processors/threads - this is 
 ### Test-and-Set
 
 Basically:
+
 * load lock value
 * if `lock == 0`:
     * set `lock = 1`
@@ -62,6 +63,7 @@ leave_region:
 ```
 
 **Issues:**
+
 * prone to starvation - one threads always checking, other always continues
 * consumes CPU cycles - spin lock
 * poor for priority threads/processors - low priority thread may always have the lock
@@ -127,6 +129,7 @@ consumer() {
 ```
 
 **Issues:**
+
 * `count` has race conditions
 * item buffer isn't synchronised at all
 * dead locks
@@ -149,7 +152,7 @@ if (count == N) sleep();
 sleep();  // consumer
 // both threads are now sleeping
 // no progress is made since count == 0 was checked 
-// before the context switch! 
+// before the context switch!
 ```
 
 #### Solution
@@ -170,7 +173,7 @@ producer() {
         wait(mutex);      // obtain lock
         insert_item();    // into some shared data structure
         signal(mutex);    // release lock
-        
+
         signal(full);     // full++ && wake consumer if full <= 0
     }
 }
@@ -208,6 +211,7 @@ The OS manages from FD table - device driver on a typical storage stack.
 ### File structure
 
 Three types:
+
 * byte sequence (most popular for OS)
 * record sequence
 * key-based, tree structure
@@ -234,6 +238,7 @@ Three types:
 ### Implementation
 
 A file system must do the following:
+
 * map symbolic names to block addresses
 * track which blocks belong to which files
 * block order in file
@@ -242,14 +247,15 @@ A file system must do the following:
 
 ### Allocation strategies
 
-##### Contiguous allocation
+#### Contiguous allocation
 
 * (+) easy bookkeeping (track start block + size)
 * (+) increases performance for sequential operations
 * (-) need maximum file size at time of creation
 * (-) external fragmentation - as files are deleted, disk blocks become fragmented/sparse
 
-##### Dynamic allocation
+#### Dynamic allocation
+
 * (+) allocates space on demand
 * (+) allocation in fixed-sized blocks
 * (+) no external fragmentation
@@ -257,15 +263,13 @@ A file system must do the following:
 * (-) internal fragmentation - blocks internally can be sparsely filled
 * (-) file blocks are scattered across disk - can become semi-random
 * (-) metadata management becomes complicated - many strategies
- 
 
-#### Linked list allocation 
+#### Linked list allocation
 
 * link blocks together starting with the head
 * (+) good for sequential access
 * (-) poor random access
 * (-) blocks end up scattered across the disk due to freeing lists - block corruption/loss
-
 
 #### File allocation table
 
@@ -275,7 +279,6 @@ A file system must do the following:
 * (-) this starts to use huge amounts of space
 * (-) freeing a block is slow
 * e.g. FAT32
-
 
 #### i-node based allocation
 
@@ -297,7 +300,7 @@ A file system must do the following:
 
 ### Symmetric Multiprocessor Programming (SMP)
 
-* A **single OS** manages all CPUs and a separate processor runs per CPU. 
+* A **single OS** manages all CPUs and a separate processor runs per CPU.
 * This allows parallel execution of programs.
 * All CPUs access a shared memory - this may be using shared memory buses and crossbar switches - limited scalability.
 * Other memory bus alternatives are on-chip mesh networks - this has significant complexities of communication as well.
@@ -338,7 +341,7 @@ A file system must do the following:
 * Why did `.init_array` turn up?
 
     We added `.init_array/.fini_array` in order to blend the SVR4 version of .init, which contained actual code, with the HP-UX version, which contained function pointers and used a `DT_INIT_SZ` entry in the dynamic array rather than prologue and epilogue pieces contributed from `crt*.o` files. The HP-UX version was seen as an improvement, but it wasn't compatible, so we renamed the sections and the dynamic table entries so that the two versions could live side-by-side and implementations could transition slowly from one to the other.
-    
+
     On HP-UX, we used `.init/.init_array` for static constructors, and they registered the corresponding static destructors on a special atexit list, rather than adding destructors to `.fini_array`, so that we could handle destructors on dlclose() events properly (subject to your interpretation of "properly" in that context)
 The order of execution differs between `.ctors` and `.init_array`
 
@@ -352,6 +355,7 @@ Problem of backwarding order of `.ctors`
 A lot of work was done in both GNU ld and gold to move constructors from `.ctors` to `.init_array`, all to improve startup latency for Firefox
 
 Using `.init_array/.fini_array` instead of `.ctors/.dtors` removes the need for:
+
 * the associated (relative) relocations
 * avoids the backwards disk seeks on startup (since while .ctors are processed backwards, `.init_array` is processed forward).
 
@@ -368,16 +372,14 @@ Comment: Nevertheless the default linker script contains a .ctors output section
 
 One option you have is to configure gcc with `--disable-initfini-array`.
 
-
-
 ## PIC: Position Independent Code
 
 * Is a body of machine code that, being placed somewhere in the primary memory, executes properly regardless of its absolute address. 
-* PIC is commonly used for shared libraries, so that the same library code can be loaded in a location in each program address space where it will not overlap any other uses of memory (for example, other shared libraries). 
+* PIC is commonly used for shared libraries, so that the same library code can be loaded in a location in each program address space where it will not overlap any other uses of memory (for example, other shared libraries).
 * PIC was also used on older computer systems lacking an MMU, so that the operating system could keep applications away from each other even within the single address space of an MMU-less system.
 
-* Position-independent code can be executed at any memory address without modification. 
-* This **differs** from relocatable code, in which a link editor or program loader modifies a program before execution so it can be run **only** from a particular memory location. 
+* Position-independent code can be executed at any memory address without modification.
+* This **differs** from relocatable code, in which a link editor or program loader modifies a program before execution so it can be run **only** from a particular memory location.
 * Generating position-independent code is often the *default* behavior for compilers, but they may place restrictions on the use of some language features, such as disallowing use of absolute addresses (PIC **has** to use relative addressing). 
 * Instructions that refer directly to specific memory addresses sometimes execute faster, and **replacing** them with equivalent relative-addressing instructions may result in slightly slower execution, although modern processors make the difference practically negligible.
 
@@ -403,14 +405,15 @@ To be populated.
 
 `.la` files are static libraries used by the GNU "libtools" package. You can find more information about them in this question: What is libtool's .la file for?
 
-
 ## ABI - Application Binary Interface
+
 * Is the interface between two program modules, one of which is often a library or operating system, at the level of machine code.
 * An ABI determines such details as how functions are called and in which binary format information should be passed from one program component to the next, or to the OS eg. system call.
 * Adhering to ABIs (which may or may not be officially standardized) is usually the job of the compiler, OS or library writer, but application programmers may have to deal with ABIs directly when writing programs in a mix of programming languages, using foreign function call interfaces between them.
 * ABIs differ from application programming interfaces (APIs), which similarly define interfaces between program components, but at the source code level.
 
-#### Responsible for:
+**Responsible for:**
+
 * the sizes, layout, and alignment of data types
 * the calling convention, which controls how functions' arguments are passed and return values retrieved;
     * e.g. whether all parameters are passed on the stack or some are passed in registers, which registers are used for which function parameters
@@ -420,7 +423,8 @@ To be populated.
 
 ## ELF
 
-### Consists of these main sections:
+**Consists of these main sections:**
+
 1. ELF Header
     * Specifics the arch, machine, endianness, 32/64 bit
     * Specifies where the SHT, PHT are located
@@ -436,5 +440,3 @@ To be populated.
 4. Section Header Table
     * This lists all the different sections and where they are found
     * Also lists the virtual addresses they are mapped to, type of section eg. ALLOC
-
-

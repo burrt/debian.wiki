@@ -27,9 +27,9 @@
 
 ```python
 # 79 column rule
-# module_name, package_name, ClassName, method_name, 
-# ExceptionName, function_name, GLOBAL_CONSTANT_NAME, 
-# global_var_name, instance_var_name, function_parameter_name, 
+# module_name, package_name, ClassName, method_name,
+# ExceptionName, function_name, GLOBAL_CONSTANT_NAME,
+# global_var_name, instance_var_name, function_parameter_name,
 # local_var_name
 ```
 
@@ -84,6 +84,7 @@ print("In global scope:", spam)
 ### Sequences
 
 There are three sequence types:
+
 * [list](https://docs.python.org/3.3/library/stdtypes.html#list)
 * [tuple](https://docs.python.org/3.3/library/stdtypes.html#tuple)
 * [range](https://docs.python.org/3.3/library/stdtypes.html#range)
@@ -148,7 +149,7 @@ print("String padded: {0:20}, end of padding.".format("Short String"))
 ### `is` vs `==`
 
 * `is` checks that 2 arguments refer to the **same object**.
-* `==` checks that 2 arguments have the **same value**. 
+* `==` checks that 2 arguments have the **same value**.
 
 ```python
 1 == True  # True
@@ -156,7 +157,7 @@ print("String padded: {0:20}, end of padding.".format("Short String"))
 
 # dir(1) == dir(True)
 # these return the namespace list from both instances
-# both lists contain the same values 
+# both lists contain the same values
 # BUT they are not the same instance
 # hence why the *is* will fail
 
@@ -177,6 +178,7 @@ An **iterable** is:
 * **no** state!
 
 An **iterator** is an **object**:
+
 * with _state_ that remembers where it is during iteration
 * with a `__next__` method that:
     * returns the next value in the iteration
@@ -186,6 +188,7 @@ An **iterator** is an **object**:
     * `next(iterator)` calls `__next__` on the iterator.
 
 In a `for` loop:
+
 ```python
 iterable_obj = 'abcde'  # immutable, no state
 iterator_obj = iter(iterable_obj)  # this calls iterable_obj.__iter__()
@@ -204,7 +207,6 @@ They provide a **dynamic** view on the dictionary's entries, which means that wh
 
 See [the docs](https://docs.python.org/3/library/stdtypes.html#dictionary-view-objects) for more info.
 
-
 ### LEGB-rule
 
 **Local -> Enclosed -> Global -> Built-in**
@@ -214,7 +216,6 @@ where the arrows should denote the direction of the namespace-hierarchy search o
 1. **Local** can be inside a function or class method, for example.
 2. **Enclosed** can be its enclosing function, e.g., if a function is wrapped inside another function.
 3. **Global** refers to the uppermost level of the executing script itself
-
 
 ### For loops
 
@@ -236,13 +237,13 @@ for x, y in zip(num_list1, num_list2):
 
 ### Copy
 
-Assignment statements in Python **do not** copy objects, they create **bindings** between a target and an object. 
-For collections that are **mutable or contain mutable items**, a copy is sometimes needed so one can change one copy without changing the other. 
+Assignment statements in Python **do not** copy objects, they create **bindings** between a target and an object.
+For collections that are **mutable or contain mutable items**, a copy is sometimes needed so one can change one copy without changing the other.
 
 Basically:
+
 * A **shallow copy** constructs a new compound object and then (to the extent possible) inserts references into it to the objects found in the original. This is is okay for flat mutable objects.
 * A **deep copy** constructs a new compound object and then, recursively, inserts copies into it of the objects found in the original. Use this for nested lists.
-
 
 ```python
 import copy as c
@@ -272,7 +273,6 @@ For Python 3.x:
 
 > Removed reduce(). Use functools.reduce() if you really need it; however, 99 percent of the time an explicit for loop is more readable.
 
-
 ```python
 # built-in functions
 q, r = divmod(9, 4)  # 9//4 == 2, 9-(4*2) == 1
@@ -284,7 +284,7 @@ number_list = list(range(10))
 
 # basic list comprehension
 # some_list = [ <output value> for <element> in <list> <optional criteria> ]
-# 
+#
 squared_list = [x**x for x in number_list if x < 5]
 filtered_list = [x if x < 10 else -1 for x in number_list]
 
@@ -316,8 +316,8 @@ def expd(x):
 map(expd, range(10))
 
 # functools.reduce(function, sequence)
-# returns a single value constructed by calling the binary function function 
-# on the first two items of the sequence, then on the result and 
+# returns a single value constructed by calling the binary function function
+# on the first two items of the sequence, then on the result and
 # the next item, and so on
 def sum(seq):
     def add(x, y):
@@ -354,9 +354,9 @@ dict.clear()
 ### Time
 
 * There's a lot of things you can do with it - just refer to the docs everytime..
-    * [datetime](https://docs.python.org/3/library/datetime.html)
-    * [time](https://docs.python.org/3/library/time.html)
-    * [pytz](https://pypi.python.org/pypi/pytz) - for timezone conversions
+  * [datetime](https://docs.python.org/3/library/datetime.html)
+  * [time](https://docs.python.org/3/library/time.html)
+  * [pytz](https://pypi.python.org/pypi/pytz) - for timezone conversions
 
 ```python
 import datetime
@@ -488,7 +488,7 @@ For additional information for time complexity, see my [other page](https://gith
 
 [1] = These operations rely on the "Amortized" part of "Amortized Worst Case". Individual actions may take surprisingly long, depending on the history of the container.
 
-[2] = For these operations, the worst case `n` is the *maximum size* the container ever achieved, rather than just the current size. For example, if `N` objects are added to a dictionary, then `N-1` are deleted, the dictionary will still be sized for `N` objects (at least) until another insertion is made. 
+[2] = For these operations, the worst case `n` is the *maximum size* the container ever achieved, rather than just the current size. For example, if `N` objects are added to a dictionary, then `N-1` are deleted, the dictionary will still be sized for `N` objects (at least) until another insertion is made.
 
 
 ## Classes
@@ -496,6 +496,7 @@ For additional information for time complexity, see my [other page](https://gith
 * [Docs](https://docs.python.org/3/tutorial/classes.html)
 
 Terms:
+
 * data attributes: instance variables (don't need to be declared)
 * method attributes
 
@@ -552,10 +553,10 @@ class DerivedClassName(Base1, Base2, Base3):
 Python doesn't support private variables (class-private members) but has some implementation detail and limited support for such mechanism called **name mangling**.
 
 * `_var`: are by convention used for **semiprivate** variables for e.g. non-public api.
-    * something minor, when doing `from foo import *`, `_names` are not included.
+  * something minor, when doing `from foo import *`, `_names` are not included.
 * `__var`: are by convention to indicate **private** variables.
-    * they cannot be accessed normally e.g. `instance.__var` - exception
-    * they are replaced with `_classname__var` to prevent **accidental** access.
+  * they cannot be accessed normally e.g. `instance.__var` - exception
+  * they are replaced with `_classname__var` to prevent **accidental** access.
 
 ### Misc
 
@@ -799,7 +800,7 @@ str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
 
 ## Here re.findall() returns a list of all the found email strings
 ## ['alice@google.com', 'bob@abc.com']
-emails = re.findall(r'[\w\.-]+@[\w\.-]+', str) 
+emails = re.findall(r'[\w\.-]+@[\w\.-]+', str)
 for email in emails:
     # do something with each found email string
     print(email)
@@ -824,8 +825,8 @@ for tuple in tuples:
 
 * `IGNORECASE`: Ignore upper/lowercase differences for matching, so 'a' matches both 'a' and 'A'.
 
-* `DOTALL`: Allow dot (.) to match newline -- normally it matches anything **but** newline. 
-This can trip you up - you think `.*` matches everything, but by default it does **not** go past the end of a line. 
+* `DOTALL`: Allow dot (.) to match newline -- normally it matches anything **but** newline.
+This can trip you up - you think `.*` matches everything, but by default it does **not** go past the end of a line.
 Note that `\s` (whitespace) includes newlines, so if you want to **match a run of whitespace that may include a newline**, you can just use `\s*`
 
 * `MULTILINE`:Within a string made of many lines, allow `^` and `$` to match the start and end of each line.
@@ -833,7 +834,7 @@ Normally `^/$` would just match the start and end of the whole string.
 
 
 ```python
-# for search()` or `findall()` etc. 
+# for search()` or `findall()` etc.
 re.search(pattern, str, re.IGNORECASE)
 ```
 

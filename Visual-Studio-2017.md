@@ -50,4 +50,4 @@ for  # for loop with int i intializer etc.
 ## Misc
 
 * Holding down `Alt` and dragging the cursor will allow box select
-    * The cursor will also be spawned at the start of the cursor as well
+  * The cursor will also be spawned at the start of the cursor as well
