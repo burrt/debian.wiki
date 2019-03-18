@@ -76,7 +76,6 @@ Basically clients shouldn't be forced to implement interfaces that they don't us
 * A class only implements a subset of an interface which then usually indicates a LSP violation as well.
 * Many `NotImplementedException`
 
-
 ## Dependency Inversion Principle
 
 > Depend on abstractions, not on concretions.
@@ -182,5 +181,3 @@ Plain Old Class Object - it just stores data in memory generally using auto-prop
 ### Entity
 
 An object fundamentally defined not by its attributes, but by a thread of continuity and identity. (Meaning it must have Id)
-
-

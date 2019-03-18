@@ -1,12 +1,14 @@
+# Visual Studio
+
 ## Hotkeys
 
-```
+```text
 F5                  # start debugging, Shift + F5 to stop
 F10                 # step over line, skip over function calls
 F11                 # step into functions, initialisations as well
 F12                 # go to definition, Shift + F12 will display results
 
-Ctrl + -            # navigate backwards (previous position)
+Ctrl +/-            # navigate backwards (previous position)
 
 Ctrl + F5           # start without debugging and set bp at end of main
 Ctrl + Shift + B    # build solution
@@ -27,11 +29,12 @@ Ctrl + ,            # find file by name
 Ctrl + M + O        # collapse all code sections
 Ctrl + M + L        # expand all code sections
 
+Ctrl + R, Ctrl + W  # show spaces
 ```
 
 ### Debugging
 
-```
+```text
 Shift + F9  # opens QuickWatch
 ```
 
@@ -39,12 +42,12 @@ Shift + F9  # opens QuickWatch
 
 Abbreviations can be completed by typing then pressing Tab.
 
-```
-cw  # generate Console.WriteLine, remove first paren for other method overloads
-ctor  # generate a default constructor
+```text
+cw     # generate Console.WriteLine, remove first paren for other method overloads
+ctor   # generate a default constructor
 testm  # generate a default test method
-prop  # generate properties
-for  # for loop with int i intializer etc.
+prop   # generate properties
+for    # for loop with int i intializer etc.
 ```
 
 ## Misc

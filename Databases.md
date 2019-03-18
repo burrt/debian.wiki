@@ -1,8 +1,8 @@
-### Links
+# Links
 
 * [Indexes - clustered and unclustered](https://technet.microsoft.com/en-us/library/jj835095(v=sql.110).aspx)
 
-### Terms
+# Terms
 
 * **DBMS**: Database Management System is a collection of programs that enables users to create and maintain a database.
 * **Domain** `D` is an atomic value. Each domain is specified a data *type* or *format*.

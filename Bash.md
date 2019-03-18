@@ -1,18 +1,8 @@
-### Some useful stuff
+# Bash Notes
 
-```bash
-for file in *.JPG *.jpeg
-    do mv -- "$file" "${file%.*}.jpg"
-done
-```
+## Portability
 
-```bash
-for file in *.junk
-    do rm "$file"
-done
-```
-
-### Portable way
+The raging debate with bash vs shell scripts...
 
 ```bash
 #!/bin/sh
@@ -30,6 +20,20 @@ Don't use `cat` in `bash` for some reason?
   echo "$value"
 ```
 
+## Beginner stuff
+
+```bash
+# rename files
+for file in *.JPG *.jpeg
+    do mv -- "$file" "${file%.*}.jpg"
+done
+
+# remove all .ext files
+for file in *.junk
+    do rm "$file"
+done
+```
+
 ### Incrementing variables
 
 `var=$((var+=1))`
@@ -37,8 +41,8 @@ Don't use `cat` in `bash` for some reason?
 ### Basic
 
 ```bash
-# If statement
-if COMMANDS; then 
+# if statement
+if COMMANDS; then
     OTHER COMMANDS
 elif COMMANDS; then
     OTHER COMMANDS
@@ -46,7 +50,7 @@ else
     OTHER COMMANDS
 fi
 
-# Loops
+# loops
 for (( i=10; i > 0; i-- ))
     do echo "$i empty cans of beer."
 done
@@ -56,4 +60,47 @@ for i in {10..1}
 done
 ```
 
+### Arguments processing
 
+Supports space separated or `=` i.e. `--option=foo -o foo`
+
+```bash
+# check if args are supplied
+if [ $# -eq 0 ]
+then
+    echo "Using default settings"
+else
+    for i in "$@"
+    do
+	case $i in
+	    -a=*|--aw=*)
+		AWURL="${i#*=}"
+		;;
+	    -a*|--aw*)
+		AWURL="$2"
+		shift
+		shift
+		;;
+	    -k=*|--key=*)
+		APIKEY="${i#*=}"
+		;;
+	    -k*|--key*)
+		APIKEY="$2"
+		shift
+		shift
+		;;
+	    -h*|--help*)
+		printf "${HELP}"
+		exit 0
+		;;
+	    --default)
+		DEFAULT=YES
+		;;
+	    *)
+		# unknown option
+		;;
+	esac
+    done
+fi
+
+```

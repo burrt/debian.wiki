@@ -5,15 +5,15 @@
 # FPGA
 
 - The Virtex II FPGA:
-  - A **logic cell** consists of a **lookup table**, a **flip flop**, and connection to adjacent cells. 
+  - A **logic cell** consists of a **lookup table**, a **flip flop**, and connection to adjacent cells.
   - The lookup table uses combinatorial logic to implement a **4-input expression** (and, or, nand, addition, etc.)
-  - A **logic slice** consists of **2 logic cells**. 
+  - A **logic slice** consists of **2 logic cells**.
     - Xilinx counts closer to 2.25 logic cells per slice because they can do more per configurable logic block (CLB) than other architectures.
-- A **CLB** consists of **4 slices**, but differs between different FPGAs. 
+- A **CLB** consists of **4 slices**, but differs between different FPGAs.
   - This combined architecture gives benefits in the final system such as increased performance of logic execution.
-- It is important to note that the efficiency of a gate in an FPGA is not equivalent to that of a gate in an ASIC. 
+- It is important to note that the efficiency of a gate in an FPGA is not equivalent to that of a gate in an ASIC.
   - For example, a 1M gate FPGA is roughly equivalent to a 100K gate ASIC.
-- Die: 
+- Die:
 
 ## LUTs
 
@@ -29,12 +29,12 @@ Two types:
 
 What is used depends on your design.
 * Reset will be buffered from a reset buffer tree, it is wise to limit the amount of logic the reset must traverse
-once it reaches the local logic. 
- 
+once it reaches the local logic.
+
 ### Synchronous
 
 * Usually recommended since your design can be a completely synchronous circuit
-* +Filters out the small glitches that can occur 
+* +Filters out the small glitches that can occur
 * -May need a pulse stretcher on the reset to make it edge triggered, consider multi-clock designs
 * -If the reset input isn't asserted on a clk edge, then the reset may be missed
     * If the design disables the clk to save power (eg. a processor), likewise the reset will be as well.
@@ -63,14 +63,14 @@ clk                    _______
 #### Removal Timing Check:
 
   A removal timing check ensures that there is adequate time between an active clock edge and the release of an asynchronous control signal. The check ensures that the active clock edge has no effect because the asynchronous
-control signal remains active until removal time after the active clock edge. 
+control signal remains active until removal time after the active clock edge.
 
   In other words, the asynchronous control signal is released (becomes inactive) well after the active clock edge so that the clock edge can have no
 effect
 
 #### Recovery Timing Check:
 
-  A recovery timing check ensures that there is a minimum amount of time between the asynchronous signal becoming inactive and the next active clock edge. In other words, this check ensures that after the asynchronous signal becomes inactive, there is adequate time to recover so that the next active clock edge can be effective. 
+  A recovery timing check ensures that there is a minimum amount of time between the asynchronous signal becoming inactive and the next active clock edge. In other words, this check ensures that after the asynchronous signal becomes inactive, there is adequate time to recover so that the next active clock edge can be effective.
 
   For example, consider the time between an asynchronous reset becoming inactive and the clock active edge of a flip-flop. If the active clock edge occurs too soon after the release of reset, the state of the flip-flop may be unknown.
 
@@ -79,7 +79,7 @@ effect
 
 * **Setup time:** `T(su)` is the minimum amount of time a synchronous data input should be held **STEADY BEFORE** the clock'event so that the data input is **reliably** sampled by the clock event.
 * **Hold time:** `T(h)` is the minimum amount of time a synchronous data input should be held **STEADY AFTER** the clock event so that the data input   is **reliably** sampled by the clock event.
-    * Hold time is usually zero or **negative**; if neg, that means the data input can change **before** the clk edge and still have a stable output. 
+    * Hold time is usually zero or **negative**; if neg, that means the data input can change **before** the clk edge and still have a stable output.
 * **Propagation delays:** `T(p)` is the delay for 0 -> 1 or 1 -> 0 for example, and these delays may not be symmetrical!
 
 As usual, a diagram does wonders:
@@ -89,7 +89,7 @@ As usual, a diagram does wonders:
 
 ### Metastability
 
-When two inputs, such as data and clock or clock and reset, are **changing at about the same time**. 
+When two inputs, such as data and clock or clock and reset, are **changing at about the same time**.
 
 * The solution is to reduce either `T(h)` or `T(su)` but can't reduce **both** simultaneously.
     * Can be achieved by chaining two flip-flops together so either the `T(su)` or `T(h)` increases therefore reducing the probability of metastability
@@ -115,7 +115,7 @@ T(min) = MAX{T(p)} + T(NOT GATE) + T(su)
        = 2.7 ns
 F(max) = 370 MHz
 
--- Check for hold time violations; if T(min) < T(h), then we can't achieve the 
+-- Check for hold time violations; if T(min) < T(h), then we can't achieve the
 -- required T(h) for stable signals
 T(min delay) = MIN{T(p)} + T(NOT GATE)
              = 0.8       + 1.1
@@ -150,7 +150,7 @@ No violation!
     * Like flip flops, they have implied memory.
     * **SR latch** has an **illegal** condition since in its truth table, it has has outputs (Q, Q') that **aren't** complements of one another!
         * S = set, R = reset; so yes, it is a 3 input LUT
-    * **D latch** has no reset so it's like a D flip flip but while `clk=1`, output state **can** change. 
+    * **D latch** has no reset so it's like a D flip flip but while `clk=1`, output state **can** change.
 
 Below is the timing differences:
 
@@ -249,11 +249,13 @@ end process;
 Essentially if you had a 4 bit reg. with 0000
 Shift in D = 1, 0, 1, 1
 After 4 clk cycles, reg. with 1011
+
 - useful for buffering data serially
 
 ## Serial-in, parallel-out (SIPO)
 
 You get the output of the reg. in 'real-time'
+
 - useful converting serial input to parallel data
 
 ## Parallel-in, Parallel-out (PIPO)
@@ -302,8 +304,6 @@ end generate tristate;
 - also keeps the same current into parallel (split into 4 eg)
 
 
-
-
 # Binary operations
 
 ## Multiplication
@@ -313,34 +313,34 @@ end generate tristate;
 
     1101    // 13
     0101 x  // 5
-    ----  
+    ----
     1101    // consider these as partial sums eg. p0
    0000-    // p1
   1101--    // p2
   ------
  1000001    // 65
-  
+
  ----------------------------------------------------------
- 
+
  // just do a partial sum
- 
+
  p0[7:0] = a[0] × b[7:0] = {8{a[0]}} & b[7:0]   // if a[0] = 0; 00000000 & b[7:0] = same as muliplying by 0
  p1[7:0] = a[1] × b[7:0] = {8{a[1]}} & b[7:0]
  p2[7:0] = a[2] × b[7:0] = {8{a[2]}} & b[7:0]
  p3[7:0] = a[3] × b[7:0] = {8{a[3]}} & b[7:0]
- p4[7:0] = a[4] × b[7:0] = {8{a[4]}} & b[7:0] 
+ p4[7:0] = a[4] × b[7:0] = {8{a[4]}} & b[7:0]
  p5[7:0] = a[5] × b[7:0] = {8{a[5]}} & b[7:0]
  p6[7:0] = a[6] × b[7:0] = {8{a[6]}} & b[7:0]
  p7[7:0] = a[7] × b[7:0] = {8{a[7]}} & b[7:0]
- 
+
  // where {8{a[0]}} means repeating a[0] (the 0th bit of a) 8 times
- 
+
  answer = p0 + (p1 << 1) + (p2 << 2) ...
- 
+
   ----------------------------------------------------------
-  
+
   // In HW
-  
+
   100 // multiplicand
   011 // multiplier
   ---
