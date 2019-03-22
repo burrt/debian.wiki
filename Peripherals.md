@@ -10,7 +10,6 @@
 * Data is basically buffered up and triggers interrupts to the OS and the OS determines whether to handle this data.
 * This means that there may be data loss if the buffer overflows.
 
-
 ## Timers
 
 * Is used to calibrate an OS's perception of time.

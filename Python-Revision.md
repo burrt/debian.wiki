@@ -1,20 +1,14 @@
-# Links:
-
-* https://developers.google.com/edu/python/
-* https://docs.python.org/3.6/
-* https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do
-
 # Contents
 
 * [Basics](#basics)
-    * [Copy](#copy)
-    * [Loops](#for-loops)
-    * [Lists, generators etc.](#lists-generators-and-other-interesting-built-ins)
-         * [map, filter, reduce](#map-filter-reduce)
-    * [Dictionaries](#dictionaries)
-    * [Time](#time)
-    * [Logging](#logging)
-    * [File](#file)
+  * [Copy](#copy)
+  * [Loops](#for-loops)
+  * [Lists, generators etc.](#lists-generators-and-other-interesting-built-ins)
+    * [map, filter, reduce](#map-filter-reduce)
+  * [Dictionaries](#dictionaries)
+  * [Time](#time)
+  * [Logging](#logging)
+  * [File](#file)
 * [Time complexity](#time-complexity)
 * [Classes](#classes)
 * [Decorators](#decorators)
@@ -22,6 +16,12 @@
 * [Collections](#collections)
 * [Regex](#regex)
 * [Operator precedence](#operator-precedence)
+
+## Links
+
+* https://developers.google.com/edu/python/
+* https://docs.python.org/3.6/
+* https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do
 
 ## Quick style guide
 
@@ -44,11 +44,12 @@ print(__name__)
 if __name__ == '__main__':
     print 'match'
 ```
+
 One of the use of this functionality to write various kind of unit tests within the same module. For example, you can just import many different modules you have written and call specific functions.
 
 ### Scoping
 
-*  `global` statement can be used to indicate that particular variables live in the global scope and should be rebound there.
+* `global` statement can be used to indicate that particular variables live in the global scope and should be rebound there.
 * `nonlocal` statement indicates that particular variables live in an enclosing scope and should be rebound there.
 
 ```python
@@ -105,11 +106,9 @@ These are immutable sequences and assignment to its members aren't possible howe
 
 See [the docs for more info](https://docs.python.org/3.3/library/collections.html#collections.namedtuple).
 
-
 ### Range
 
 The `range` type is similar to Python 2.7 `xrange` where it has constant space cost - small memory usage like generators.
-
 
 ### Misc
 
@@ -171,6 +170,7 @@ list(range(1) is list(range(1))  # False
 See the [stackoverflow post](https://stackoverflow.com/questions/9884132/what-exactly-are-pythons-iterator-iterable-and-iteration-protocols) for more explanations.
 
 An **iterable** is:
+
 * anything that can be looped over (i.e. you can loop over a string or file) or
 * anything that can appear on the right-side of a for-loop: `for x in iterable:`
 * anything you can call with `iter()` that will return an **iterator** e.g. `iter(obj)`
@@ -181,11 +181,11 @@ An **iterator** is an **object**:
 
 * with _state_ that remembers where it is during iteration
 * with a `__next__` method that:
-    * returns the next value in the iteration
-    * updates the state to point at the next value
-    * signals when it is done by raising `StopIteration`
-    * is self-iterable (meaning that it has an `__iter__` method that returns `self`).
-    * `next(iterator)` calls `__next__` on the iterator.
+  * returns the next value in the iteration
+  * updates the state to point at the next value
+  * signals when it is done by raising `StopIteration`
+  * is self-iterable (meaning that it has an `__iter__` method that returns `self`).
+  * `next(iterator)` calls `__next__` on the iterator.
 
 In a `for` loop:
 
@@ -209,9 +209,9 @@ See [the docs](https://docs.python.org/3/library/stdtypes.html#dictionary-view-o
 
 ### LEGB-rule
 
-**Local -> Enclosed -> Global -> Built-in**
+`Local -> Enclosed -> Global -> Built-in`
 
-where the arrows should denote the direction of the namespace-hierarchy search order.
+Where the arrows should denote the direction of the namespace-hierarchy search order.
 
 1. **Local** can be inside a function or class method, for example.
 2. **Enclosed** can be its enclosing function, e.g., if a function is wrapped inside another function.
@@ -350,7 +350,6 @@ dict.pop(key)
 dict.clear()
 ```
 
-
 ### Time
 
 * There's a lot of things you can do with it - just refer to the docs everytime..
@@ -413,16 +412,16 @@ logging.basicConfig(filename='logfile.log',
 
 File open modes
 
-|Char|Meaning                                                         |Further desc|
-|----|----------------------------------------------------------------|------------|
-|'r' |open for reading (default)                                      ||
-|'w' |open for writing, truncating the file first                     ||
-|'x' |open for exclusive creation, failing if the file already exists ||
-|'a' |open for writing, appending to the end of the file if it exists ||
-|'b' |binary mode                                                     |Return contents as bytes objects without any decoding|
-|'t' |text mode (default)                                             |Contents of the file are returned as str, the bytes having been first decoded using a platform-dependent encoding or using the specified encoding if given|
-|'+' |open a disk file for updating (reading and writing)             ||
-|'U' |universal newlines mode (deprecated)                            ||
+| Char | Meaning                                                         | Further desc                                                                                                                                               |
+|------|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 'r'  | open for reading (default)                                      |                                                                                                                                                            |
+| 'w'  | open for writing, truncating the file first                     |                                                                                                                                                            |
+| 'x'  | open for exclusive creation, failing if the file already exists |                                                                                                                                                            |
+| 'a'  | open for writing, appending to the end of the file if it exists |                                                                                                                                                            |
+| 'b'  | binary mode                                                     | Return contents as bytes objects without any decoding                                                                                                      |
+| 't'  | text mode (default)                                             | Contents of the file are returned as str, the bytes having been first decoded using a platform-dependent encoding or using the specified encoding if given |
+| '+'  | open a disk file for updating (reading and writing)             |                                                                                                                                                            |
+| 'U'  | universal newlines mode (deprecated)                            |                                                                                                                                                            |
 
 ## Time complexity
 
@@ -432,64 +431,63 @@ For additional information for time complexity, see my [other page](https://gith
 
 ### list
 
-|Operation   |Average Case|Amortized Worst Case|
-|----------  |------------|--------------------|
-|Copy        |`O(n)`      |`O(n)`|
-|Append[1]   |`O(1)`      |`O(1)`|
-|Pop last    |`O(1)`      |`O(1)`|
-|Pop intermediate|`O(k)`  |`O(k)`|
-|Insert      |`O(n)`      |`O(n)`|
-|Get Item    |`O(1)`      |`O(1)`|
-|Set Item    |`O(1)`      |`O(1)`|
-|Delete Item |`O(n)`      |`O(n)`|
-|Iteration   |`O(n)`      |`O(n)`|
-|Get Slice   |`O(k)`      |`O(k)`|
-|Del Slice   |`O(n)`      |`O(n)`|
-|Set Slice   |`O(k+n)`    |`O(k+n)|
-|Extend[1]   |`O(k)`      |`O(k)`|
-|Sort        |`O(n log n)`|`O(n log n)`|
-|Multiply    |`O(nk)`     |`O(nk)`|
-|x in s	     |`O(n)`      ||
-|`min(s), max(s)`|`O(n)`  ||
-|Get Length  |`O(1)`      |`O(1)`|
+| Operation        | Average Case | Amortized Worst Case |
+|------------------|--------------|----------------------|
+| Copy             | `O(n)`       | `O(n)`               |
+| Append[1]        | `O(1)`       | `O(1)`               |
+| Pop last         | `O(1)`       | `O(1)`               |
+| Pop intermediate | `O(k)`       | `O(k)`               |
+| Insert           | `O(n)`       | `O(n)`               |
+| Get Item         | `O(1)`       | `O(1)`               |
+| Set Item         | `O(1)`       | `O(1)`               |
+| Delete Item      | `O(n)`       | `O(n)`               |
+| Iteration        | `O(n)`       | `O(n)`               |
+| Get Slice        | `O(k)`       | `O(k)`               |
+| Del Slice        | `O(n)`       | `O(n)`               |
+| Set Slice        | `O(k+n)`     | `O(k+n)`             |
+| Extend[1]        | `O(k)`       | `O(k)`               |
+| Sort             | `O(n log n)` | `O(n log n)`         |
+| Multiply         | `O(nk)`      | `O(nk)`              |
+| x in s           | `O(n)`       |                      |
+| `min(s), max(s)` | `O(n)`       |                      |
+| Get Length       | `O(1)`       | `O(1)`               |
 
 ### collections.deque
 
-|Operation   |Average Case|Amortized Worst Case|
-|----------  |------------|--------------------|
-|copy        |`O(n)`      |`O(n)`|
-|append      |`O(1)`      |`O(1)`|
-|appendleft  |`O(1)`      |`O(1)`|
-|pop         |`O(1)`      |`O(1)`|
-|popleft     |`O(1)`      |`O(1)`|
-|extend      |`O(k)`      |`O(k)`|
-|extendleft  |`O(k)`      |`O(k)`|
-|remove      |`O(n)`      |`O(n)`|
+| Operation  | Average Case | Amortized Worst Case |
+|------------|--------------|----------------------|
+| copy       | `O(n)`       | `O(n)`               |
+| append     | `O(1)`       | `O(1)`               |
+| appendleft | `O(1)`       | `O(1)`               |
+| pop        | `O(1)`       | `O(1)`               |
+| popleft    | `O(1)`       | `O(1)`               |
+| extend     | `O(k)`       | `O(k)`               |
+| extendleft | `O(k)`       | `O(k)`               |
+| remove     | `O(n)`       | `O(n)`               |
 
 ### set
 
-|Operation                          |Average Case|Amortized Worst Case|Notes|
-|----------                         |------------|--------------------|-----|
-|x in s                             |`O(1)`      |`O(n)`              ||
-|Union `s\|t`                        |`O(len(s)+len(t))`|||
-|Intersection `s&t`|`O(min(len(s), len(t))`|`O(len(s) * len(t))`|replace "min" with "max" if t is not a set|
-|Multiple intersection `s1&s2&..&sn`||`(n-1)*O(l) where l is max(len(s1),..,len(sn))`||
-|Difference s-t                     |`O(len(s))`|||
+| Operation                           | Average Case            | Amortized Worst Case                            | Notes                                      |
+|-------------------------------------|-------------------------|-------------------------------------------------|--------------------------------------------|
+| x in s                              | `O(1)`                  | `O(n)`                                          |                                            |
+| Union `s\|t`                        | `O(len(s)+len(t))`      |                                                 |                                            |
+| Intersection `s&t`                  | `O(min(len(s), len(t))` | `O(len(s) * len(t))`                            | replace "min" with "max" if t is not a set |
+| Multiple intersection `s1&s2&..&sn` |                         | `(n-1)*O(l) where l is max(len(s1),..,len(sn))` |                                            |
+| Difference s-t                      | `O(len(s))`             |                                                 |                                            |
 
 ### dict
 
-|Operation   |Average Case|Amortized Worst Case|
-|----------  |------------|--------------------|
-|Copy[2]     |O(n)        |O(n)|
-|Get Item    |O(1)        |O(n)|
-|Set Item[1] |O(1)        |O(n)|
-|Delete Item |O(1)        |O(n)|
-|Iteration[2]|O(n)        |O(n)|
+| Operation    | Average Case | Amortized Worst Case |
+|--------------|--------------|----------------------|
+| Copy[2]      | O(n)         | O(n)                 |
+| Get Item     | O(1)         | O(n)                 |
+| Set Item[1]  | O(1)         | O(n)                 |
+| Delete Item  | O(1)         | O(n)                 |
+| Iteration[2] | O(n)         | O(n)                 |
 
 [1] = These operations rely on the "Amortized" part of "Amortized Worst Case". Individual actions may take surprisingly long, depending on the history of the container.
 
 [2] = For these operations, the worst case `n` is the *maximum size* the container ever achieved, rather than just the current size. For example, if `N` objects are added to a dictionary, then `N-1` are deleted, the dictionary will still be sized for `N` objects (at least) until another insertion is made.
-
 
 ## Classes
 
@@ -598,8 +596,8 @@ print(a.static_foo)  # <function A.static_foo at 0x0000021ACE73B9D8>
 Remember that decorators return the wrapped function i.e. a modified version of the function that was passed in as an argument. This can be resolved with `functools.wraps`. There are a few ways to use them:
 
 * as classes
-    * you must be aware that the `help()` may **not** work correctly
-    * the workaround for decorators as wrappers is `functools.update_wrapper()`. This sets the attribute on the **instance** but `help()` looks at the class as it is always called as `help(instance)`. See more [here on stackoverflow](https://stackoverflow.com/questions/6394511/python-functools-wraps-equivalent-for-classes).
+  * you must be aware that the `help()` may **not** work correctly
+  * the workaround for decorators as wrappers is `functools.update_wrapper()`. This sets the attribute on the **instance** but `help()` looks at the class as it is always called as `help(instance)`. See more [here on stackoverflow](https://stackoverflow.com/questions/6394511/python-functools-wraps-equivalent-for-classes).
 * as nested functions
 * with/without arguements
 
@@ -710,7 +708,6 @@ def decorator_with_arguments(arg1, arg2):
     return wrapper
 ```
 
-
 ## Threading
 
 Python 3.6 now provides some awesome simplification for threading. See [concurrent.futures](https://docs.python.org/3/library/concurrent.futures.html).
@@ -734,24 +731,21 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
             print('Thread timeout of task')
 ```
 
-
 ## Regex
 
-### Basics
-
-|   Symbol   | Meaning                                                                        |
-|------------|--------------------------------------------------------------------------------|
-|`a, X, 9`   |Ordinary characters just match themselves exactly. The meta-characters which do not match themselves because they have special meanings are: `.` `^` `$` `*` `+` `?` `{` `[` `]` `\` `\|` `(` `)`                           |
-|`.`         |A period matches **any single character except** newline `\n`                   |
-|`\w`        |Matches a "word" character: a letter or digit or underbar `[a-zA-Z0-9_]`. Note that although "word" is the mnemonic for this, it only matches a single word char, not a whole word.                  |
-|`\W`        |Matches any non-word character.                                                 |
-|`\b`        |Boundary between word and non-word                                              |
-|`\s`        |Matches a **single** whitespace character - space, newline, return, tab, form `[ \n\r\t\f]`. |
-|`\S`        |Matches any **non-whitespace** character.                                       |
-|`\t, \n, \r`|Tab, newline, return.                                                           |
-|`\d`        |Decimal digit `[0-9]` (some older regex utilities do not support but `\d`, but they all support `\w` and `\s`).|
-|`^, $`      |Match the start or end of the string respectively.                              |
-|`\`         |Inhibit the **specialness** of a character. <br>So, for example, use `\.` to match a period or `\\` to match a slash. If you are unsure if a character has special meaning, such as `@`, you can put a slash in front of it, `\@`, to make sure it is treated just as a character. |
+| Symbol       | Meaning                                                                                                                                                                                                                                                                            |
+|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `a, X, 9`    | Ordinary characters just match themselves exactly. The meta-characters which do not match themselves because they have special meanings are: `.` `^` `$` `*` `+` `?` `{` `[` `]` `\` `\|` `(` `)`                                                                                  |
+| `.`          | A period matches **any single character except** newline `\n`                                                                                                                                                                                                                      |
+| `\w`         | Matches a "word" character: a letter or digit or underbar `[a-zA-Z0-9_]`. Note that although "word" is the mnemonic for this, it only matches a single word char, not a whole word.                                                                                                |
+| `\W`         | Matches any non-word character.                                                                                                                                                                                                                                                    |
+| `\b`         | Boundary between word and non-word                                                                                                                                                                                                                                                 |
+| `\s`         | Matches a **single** whitespace character - space, newline, return, tab, form `[ \n\r\t\f]`.                                                                                                                                                                                       |
+| `\S`         | Matches any **non-whitespace** character.                                                                                                                                                                                                                                          |
+| `\t, \n, \r` | Tab, newline, return.                                                                                                                                                                                                                                                              |
+| `\d`         | Decimal digit `[0-9]` (some older regex utilities do not support but `\d`, but they all support `\w` and `\s`).                                                                                                                                                                    |
+| `^, $`       | Match the start or end of the string respectively.                                                                                                                                                                                                                                 |
+| `\`          | Inhibit the **specialness** of a character. <br>So, for example, use `\.` to match a period or `\\` to match a slash. If you are unsure if a character has special meaning, such as `@`, you can put a slash in front of it, `\@`, to make sure it is treated just as a character. |
 
 ### match, search, findall
 
@@ -763,7 +757,6 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
 
 * `{1-4}` will match 104 times!
 
-
 ### Email
 
 ```python
@@ -773,7 +766,7 @@ if match:
     print(match.group())  ## 'b@google'
 ```
 
-### Square brackets:
+### Square brackets
 
 ```python
 match = re.search(r'[\w.-]+@[\w.-]+', str)
@@ -805,6 +798,7 @@ for email in emails:
     # do something with each found email string
     print(email)
 ```
+
 ```python
 # Open file
 f = open('test.txt', 'r')
@@ -812,6 +806,7 @@ f = open('test.txt', 'r')
 # Feed the file text into findall(); it returns a list of all the found strings
 strings = re.findall(r'some pattern', f.read())
 ```
+
 ```python
 str = 'purple alice@google.com, blah monkey bob@abc.com blah dishwasher'
 tuples = re.findall(r'([\w\.-]+)@([\w\.-]+)', str)
@@ -832,28 +827,25 @@ Note that `\s` (whitespace) includes newlines, so if you want to **match a run o
 * `MULTILINE`:Within a string made of many lines, allow `^` and `$` to match the start and end of each line.
 Normally `^/$` would just match the start and end of the whole string.
 
-
 ```python
 # for search()` or `findall()` etc.
 re.search(pattern, str, re.IGNORECASE)
 ```
 
-
-
 ## Operator precedence
 
-|Operator  | Description                                                                    |
-|----------|--------------------------------------------------------------------------------|
-|`**`              |Exponentiation (raise to the power)                                             |
-|`~` `+` `-`       |Complement, unary plus and minus (method names for the last two are +@ and -@)  |
-|`*` `/` `%` `//`  |Multiply, divide, modulo and floor division                                     |
-|`+` `-`           |Addition and subtraction                                                        |
-|`>>` `<<`         |Right and left bitwise shift                                                    |
-|`&`               |Bitwise AND                                                                     |
-|`^` `\|`          |Bitwise exclusive 'OR' and regular 'OR'                                         |
-|`<=` `<` `>` `>=` |Comparison operators                                                            |
-|`<>` `==` `!=`    |Equality operators                                                              |
-|`=` `%=` `/=` <br> `//=` `-=` `+=` `*=` `**=` |Assignment operators                                |
-|`is` `is not`     |Identity operators                                                              |
-|`in` `not in`     |Membership operators                                                            |
-|`not` `or` `and`  |Logical operators                                                               |
+| Operator                                      | Description                                                                    |
+|-----------------------------------------------|--------------------------------------------------------------------------------|
+| `**`                                          | Exponentiation (raise to the power)                                            |
+| `~` `+` `-`                                   | Complement, unary plus and minus (method names for the last two are +@ and -@) |
+| `*` `/` `%` `//`                              | Multiply, divide, modulo and floor division                                    |
+| `+` `-`                                       | Addition and subtraction                                                       |
+| `>>` `<<`                                     | Right and left bitwise shift                                                   |
+| `&`                                           | Bitwise AND                                                                    |
+| `^` `\|`                                      | Bitwise exclusive 'OR' and regular 'OR'                                        |
+| `<=` `<` `>` `>=`                             | Comparison operators                                                           |
+| `<>` `==` `!=`                                | Equality operators                                                             |
+| `=` `%=` `/=` <br> `//=` `-=` `+=` `*=` `**=` | Assignment operators                                                           |
+| `is` `is not`                                 | Identity operators                                                             |
+| `in` `not in`                                 | Membership operators                                                           |
+| `not` `or` `and`                              | Logical operators                                                              |

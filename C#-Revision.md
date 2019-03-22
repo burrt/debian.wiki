@@ -1,40 +1,33 @@
+# C# Revision
+
 ## Links
 
 [MS C# Guide](https://docs.microsoft.com/en-us/dotnet/csharp/index)
-
-## Style guide
-
-Use `PascalCasing` for all identifies **except** parameters which use `camelCasing`. Also `_privateMemberCamelCase`.
-
-### Do Not's
-
-* Avoid underscores
-* Avoid abbreviations and acronyms
 
 ## Contents
 
 * [Terms](#terms)
 * [Types](#types)
-    * [Struct](#struct)
-    * [Enum](#enum)
-    * [Implicit types](#implicit-types)
-    * [Dynamic](#dynamic)
+  * [Struct](#struct)
+  * [Enum](#enum)
+  * [Implicit types](#implicit-types)
+  * [Dynamic](#dynamic)
 * [Expressions](#expressions)
-    * [Lambda expressions](#lambda-expressions)
+  * [Lambda expressions](#lambda-expressions)
 * [Operators](#operators)
 * [Equality](#equality)
 * [Delegates](#delegates)
 * [Exceptions](#exceptions)
 * [Misc examples](#misc-examples)
 * [Classes](#classes)
-    * [Accessibility](#accessibility)
-    * [Parameters](#parameters)
-    * [Methods](#methods)
-    * [Abstract](#abstract)
-    * [Partial](#partial)
-    * [Property](#property)
-    * [Inheritance & Polymorphism](#inheritance-and-polymorphism)
-    * [Constructors](#constructors)
+  * [Accessibility](#accessibility)
+  * [Parameters](#parameters)
+  * [Methods](#methods)
+  * [Abstract](#abstract)
+  * [Partial](#partial)
+  * [Property](#property)
+  * [Inheritance & Polymorphism](#inheritance-and-polymorphism)
+  * [Constructors](#constructors)
 * [Interfaces](#interfaces)
 * [Static](#static)
 * [Enumerating](#enumerating)
@@ -45,11 +38,21 @@ Use `PascalCasing` for all identifies **except** parameters which use `camelCasi
 * [Null](#null)
 * [Async](#async)
 
+## Style guide
+
+* Use `PascalCasing` for all identifies **except** parameters which use `camelCasing`. Also `_privateMemberCamelCase`.
+
+### Do Not's
+
+* Avoid underscores
+* Avoid abbreviations and acronyms
+
 ## Terms
 
-### Variance 
+### Variance
 
 See more [here from the MS Docs](https://docs.microsoft.com/en-us/dotnet/standard/generics/covariance-and-contravariance).
+
 #### Covariance
 
 Allows interface methods to have more derived **return** types that that defined by the generic type parameters.
@@ -60,40 +63,38 @@ Contravariance allows interface methods to have argument types that are less der
 
 #### Variant
 
-A generic interface that has covariant or contravariant generic type parameters is called variant. 
-
-
+A generic interface that has covariant or contravariant generic type parameters is called variant.
 
 ## Types
 
 ### Value types
 
 * Simple:
-    * `sbyte`, `short`, `int`, `long`
-    * `byte`, `ushort`, `uint`, `ulong`
-    * `char` - UTF-16
-    * `float`, `double`
-    * `decimal` - high precision
-    * `bool`
+  * `sbyte`, `short`, `int`, `long`
+  * `byte`, `ushort`, `uint`, `ulong`
+  * `char` - UTF-16
+  * `float`, `double`
+  * `decimal` - high precision
+  * `bool`
 * Enum types
-    * User-defined types of the form `enum E {...}`
+  * User-defined types of the form `enum E {...}`
 * Struct types
-    * User-defined types of the form `struct S {...}`
+  * User-defined types of the form `struct S {...}`
 * Nullable value types
-    Extensions of all other value types with a `null` value
+  * Extensions of all other value types with a `null` value
 
 ### Reference types
 
 * Class types
-    * Ultimate base class of all other types: `object`
-    * Unicode strings: `string` - UTF-16
-    * User-defined types of the form `class C {...}`
+  * Ultimate base class of all other types: `object`
+  * Unicode strings: `string` - UTF-16
+  * User-defined types of the form `class C {...}`
 * Interface types
-    * User-defined types of the form `interface I {...}`
+  * User-defined types of the form `interface I {...}`
 * Array types
-    * Single and multi-dimensional, for example, `int[]` and `int[,]`
+  * Single and multi-dimensional, for example, `int[]` and `int[,]`
 * Delegate types
-    * User-defined types of the form delegate `int D(...)`
+  * User-defined types of the form delegate `int D(...)`
 
 ### Struct
 
@@ -132,7 +133,7 @@ They are converted to numeric literals at compile time hence if you refer to enu
 They can be of the following types: `byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `long`, or `ulong`.
 
 ```cs
-enum Day : byte {Sat=1, Sun, Mon, Tue, Wed, Thu, Fri};  
+enum Day : byte {Sat=1, Sun, Mon, Tue, Wed, Thu, Fri};
 int y = (int)Day.Fri;  // Explicit cast is necessary
 
 enum Range : long { Max = 2147483648L, Min = 255L };
@@ -154,7 +155,7 @@ var a = new[] { 0, 1, 2 };
 var anon = new { Name = "Terry", Age = 34 };
 anon.Name;
 
-foreach(var item in list){...}
+foreach(var item in list) {...}
 
 // More interesting with LINQ
 var words = new[] { "aPPLE", "BlUeBeRrY", "cHeRry" };
@@ -176,13 +177,12 @@ Boxing is the process of converting a value type to the type `object` or to any 
 ```cs
 int i = 123;
 // The following line boxes i.
-object o = i;  
+object o = i;
 
 //The object o can then be unboxed and assigned to integer variable i:
 o = 123;
 i = (int)o;  // unboxing
 ```
-
 
 ### Dynamic
 
@@ -192,7 +192,7 @@ These are reference types that are **not** checked at compile time so expression
 static void Main(string[] args)
 {
     ExampleClass ec = new ExampleClass();
-    // The following call to exampleMethod1 causes a compiler error 
+    // The following call to exampleMethod1 causes a compiler error
     // if exampleMethod1 has only one parameter. Uncomment the line
     // to see the error.
     //ec.exampleMethod1(10, 4);
@@ -202,13 +202,12 @@ static void Main(string[] args)
     // compiler, but it causes a run-time exception.
     dynamic_ec.exampleMethod1(10, 4);
 
-    // The following calls also do not cause compiler errors, whether 
+    // The following calls also do not cause compiler errors, whether
     // appropriate methods exist or not.
     dynamic_ec.someMethod("some argument", 7, null);
     dynamic_ec.nonexistentMethod();
 }
 ```
-
 
 ### Nested types
 
@@ -237,6 +236,7 @@ public class Container
 [More here](https://docs.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/expressions).
 
 Some interesting ones:
+
 * `new T(...)`: Object and delegate creation
 * `new T(...){...}`: Object creation with initializer
 * `new {...}`: Anonymous object initializer
@@ -247,9 +247,9 @@ Some interesting ones:
 * `default(T)`: Obtain default value of type T
 * `delegate {...}`: Anonymous function (anonymous method)
 * `x is T`: Return `true` if `x` is a `T`, `false` otherwise
-    * Checks for inheritance of objects - e.g. downcasting isn't valid unless polymorphism
+  * Checks for inheritance of objects - e.g. downcasting isn't valid unless polymorphism
 * `x as T`: Return `x` typed as `T`, or `null` if `x` is not a `T`
-    * Same as casting but doesn't throw an exception if invalid, returns `null` instead
+  * Same as casting but doesn't throw an exception if invalid, returns `null` instead
 * `x ?? y`: Evaluates to `y` if `x` is `null`, to `x` otherwise
 * `x ? y : z`: Evaluates `y` if `x` is `true`, `z` if `x` is `false`
 * `(T x) => y`: Anonymous function (lambda expression)
@@ -262,7 +262,7 @@ A horrible way to do nothing:
 delegate void delegateFunc();
 private static void Main()
 {
-    delegateFunc f = () => 
+    delegateFunc f = () =>
     {
         Console.WriteLine("Delegate & lambda function");
         Console.WriteLine("Exiting delegate & lambda function");
@@ -276,7 +276,7 @@ Other maybe more useful e.g. in LINQ:
 ```cs
 // Say in a Class
 public override string ToString() => $"{fname} {lname}".Trim();
-public Point Move(int dx, int dy) => new Point(x + dx, y + dy);   
+public Point Move(int dx, int dy) => new Point(x + dx, y + dy);
 
 // The Enumerable.Where has two methods overloads
 var shortDigits = digits.Where((digit, index) => digit.Length < index);
@@ -293,7 +293,7 @@ IEnumerable<string> query = fruits.Where(fruit => fruit.Length < 6);
 
 ```cs
 // returns the left-hand operand if the operand is not null
-// otherwise it returns the right hand operand. 
+// otherwise it returns the right hand operand.
 Person p = FooBar ?? DeadBeef;
 ```
 
@@ -301,9 +301,9 @@ Person p = FooBar ?? DeadBeef;
 
 ```cs
 // used to test for null before performing a member access
-int? length = customers?.Length; // null if customers is null   
-Customer first = customers?[0];  // null if customers is null  
-int? count = customers?[0]?.Orders?.Count();  // null if customers, the first customer, or Orders is null  
+int? length = customers?.Length; // null if customers is null
+Customer first = customers?[0];  // null if customers is null
+int? count = customers?[0]?.Orders?.Count();  // null if customers, the first customer, or Orders is null
 ```
 
 ### Ternary operator
@@ -321,13 +321,6 @@ int x = 1 ^ 0;  // XOR
 int x = 1 | 0;  // OR
 int x = ~1;     // NOT
 ```
-
-### Other
-
-```cs
-int? x = null;  // x is nullable otherwise you will be a compiler error
-```
-Surprisingly, you can also use pointers (dereferencing etc.) by wrapping it with `unsafe` but clearly not ideal.
 
 ## Equality
 
@@ -361,9 +354,10 @@ b = a;
 System.Console.WriteLine("ReferenceEquals(a, b) = {0}", System.Object.ReferenceEquals(a, b));
 ```
 
-### Value types
+### Value types equality
 
 However, sometimes you want to have a custom definition of equality for your **value** types e.g. `struct`
+
 1. Implement the interface `System.IEquatable<T>` which provides **type-specific** equality!
 2. Override the virtual method of `Object.Equals(Object)` - **no** type safety here
     * This usually just calls your type-specific implementation
@@ -405,13 +399,13 @@ public bool Equals(TwoDPoint p)
 }
 ```
 
-### Reference types
+### Reference type equality
 
 You have to care about inheritance when dealing with reference types i.e. in your **base** class, you perform the standard checks, and then in your **derived** class, you call the base class check and then call any additional checks as necessary.
 
 Remember that the static `object.Equals(object lhs, object rhs)` method for reference types will call any overriden virtual method of `object.Equals(object obj)`.
 
-**Note**
+#### NOTE
 
 ```cs
 // The == operator will never call your overriden virtual method
@@ -428,7 +422,6 @@ public CheckIfEqual(object o1, object o2)
 * Use comparisons with `StringComparison.Ordinal` or `StringComparison.OrdinalIgnoreCase` for better performance.
 * Use the non-linguistic `StringComparison.Ordinal` or `StringComparison.OrdinalIgnoreCase` values instead of string operations based on `CultureInfo.InvariantCulture` when the comparison is linguistically irrelevant (symbolic, for example).
 * Do **not** use string operations based on StringComparison.InvariantCulture in most cases. One of the few exceptions is when you are persisting linguistically meaningful but culturally agnostic data.
-
 
 ## Delegates
 
@@ -461,7 +454,7 @@ public class bar
     // now we can run the delegate in a property for example
     private int _sum = 0;
     public int PropertyNameSum
-    { 
+    {
         get
         {
             return _sum;
@@ -519,7 +512,7 @@ You can have statements in the lambdas but do restrict the number.
 ```cs
 delegate bool EqualityComparator(string s1, string s2);
 
-EqualityComparator = (s1, s2) => 
+EqualityComparator = (s1, s2) =>
 {
     if (s1 == null)
         throw ArgumentNullException(nameof(s1));
@@ -540,10 +533,9 @@ Action<string, string> concat = (s1, s2) => Console.WriteLine(${s1}{s2});
 
 ### Closure
 
-A closure is basically a block of code (lambda/anonymous function) that can be executed at a later time but maintains the environment which it was first created. This allows it to continue reference and hold state of those variables in the containing method. 
+A closure is basically a block of code (lambda/anonymous function) that can be executed at a later time but maintains the environment which it was first created. This allows it to continue reference and hold state of those variables in the containing method.
 
 Basically the C# compiler will recognize the closure being created and will promote the local variables into a compiler generated class which the delegate can be invoked and maintain and use the local variables. This means if you were to create a closure on a **disposable** or **mutatable** object, you can easily hit non-deterministic behaviour with `NullReferenceException`.
-
 
 ```cs
 static void Main(string[] args)
@@ -569,7 +561,6 @@ public static Func<int,int> GetAFunc()
 // 9
 ```
 
-
 ## Exceptions
 
 ```cs
@@ -583,9 +574,10 @@ catch (DivideByZero ex)
 }
 catch (InvalidOperation ex)
 {
-
 }
 ```
+
+### Catching multiple exceptions
 
 ```cs
 try
@@ -634,7 +626,7 @@ public class ToolNotSupportedException : Exception
 // foreach
 static void ForEachStatement(string[] args)
 {
-    foreach (string s in args) 
+    foreach (string s in args)
     {
         Console.WriteLine(s);
     }
@@ -648,14 +640,14 @@ static void GoToStatement(string[] args)
     loop:
     Console.WriteLine(args[i++]);
     check:
-    if (i < args.Length) 
+    if (i < args.Length)
         goto loop;
 }
 
 // yield
-static IEnumerable<int> Range(int from, int to) 
+static IEnumerable<int> Range(int from, int to)
 {
-    for (int i = from; i < to; i++) 
+    for (int i = from; i < to; i++)
     {
         yield return i;
     }
@@ -663,24 +655,24 @@ static IEnumerable<int> Range(int from, int to)
 }
 static void YieldStatement(string[] args)
 {
-    foreach (int i in Range(-10,10)) 
+    foreach (int i in Range(-10,10))
     {
         Console.WriteLine(i);
     }
 }
 
 // try, catch, throw
-static double Divide(double x, double y) 
+static double Divide(double x, double y)
 {
-    if (y == 0) 
+    if (y == 0)
         throw new DivideByZeroException();
     return x / y;
 }
-static void TryCatch(string[] args) 
+static void TryCatch(string[] args)
 {
-    try 
+    try
     {
-        if (args.Length != 2) 
+        if (args.Length != 2)
         {
             throw new InvalidOperationException("Two numbers required");
         }
@@ -688,40 +680,40 @@ static void TryCatch(string[] args)
         double y = double.Parse(args[1]);
         Console.WriteLine(Divide(x, y));
     }
-    catch (InvalidOperationException e) 
+    catch (InvalidOperationException e)
     {
         Console.WriteLine(e.Message);
     }
-    finally 
+    finally
     {
         Console.WriteLine("Good bye!");
     }
 }
 
 // checked
-static void CheckedUnchecked(string[] args) 
+static void CheckedUnchecked(string[] args)
 {
     int x = int.MaxValue;
-    unchecked 
+    unchecked
     {
         Console.WriteLine(x + 1);  // Overflow
     }
-    checked 
+    checked
     {
         Console.WriteLine(x + 1);  // Exception
-    }     
+    }
 }
 
-//lock
+// lock
 class Account
 {
     decimal balance;
     private readonly object sync = new object();
-    public void Withdraw(decimal amount) 
+    public void Withdraw(decimal amount)
     {
-        lock (sync) 
+        lock (sync)
         {
-            if (amount > balance) 
+            if (amount > balance)
             {
                 throw new Exception(
                     "Insufficient funds");
@@ -732,7 +724,7 @@ class Account
 }
 
 // using - auto garbage collection like with in Python
-using (TextWriter w = File.CreateText("test.txt")) 
+using (TextWriter w = File.CreateText("test.txt"))
 {
     w.WriteLine("Line one");
     w.WriteLine("Line two");
@@ -744,62 +736,60 @@ using (TextWriter w = File.CreateText("test.txt"))
 **Members** of a class can be `static` or `instance` members. These include:
 
 * Constants
-    * Constant values associated with the class
+  * Constant values associated with the class
 * Fields
-    * Variables of the class
+  * Variables of the class
 * Methods
-    * Computations and actions that can be performed by the class
+  * Computations and actions that can be performed by the class
 * Properties
-    * Actions associated with reading and writing named properties of the class
-    * `set {...}`, `get {...}`
+  * Actions associated with reading and writing named properties of the class
+  * `set {...}`, `get {...}`
 * Indexers
-    * Actions associated with indexing instances of the class like an array
+  * Actions associated with indexing instances of the class like an array
 * Events
-    * Notifications that can be generated by the class
-    * `EventHandler`
+  * Notifications that can be generated by the class
+  * `EventHandler`
 * Operators
-    * Conversions and expression operators supported by the class
+  * Conversions and expression operators supported by the class
 * Constructors
-    * Actions required to initialize instances of the class or the class itself
+  * Actions required to initialize instances of the class or the class itself
 * Finalizers
-    * Actions to perform before instances of the class are permanently discarded
-    * Not recommended since C# has an automatic garbage collection
+  * Actions to perform before instances of the class are permanently discarded
+  * Not recommended since C# has an automatic garbage collection
 * Types
-    * Nested types declared by the class
+  * Nested types declared by the class
 
 ### Accessibility
 
 * `public`
-    * Access not limited
+  * Access not limited
 * `protected`
-    * Access limited to this class or classes derived from this class
+  * Access limited to this class or classes derived from this class
 * `internal`
-    * Access limited to the current assembly (.exe, .dll, etc.)
+  * Access limited to the current assembly (.exe, .dll, etc.)
 * `protected internal`
-    * Access limited to the containing class **or** classes derived from the containing class
+  * Access limited to the containing class **or** classes derived from the containing class
 * `private`
-    * Access limited to this class
+  * Access limited to this class
 * `private protected`
-    * Access limited to the containing class **or** classes derived from the containing type within the same assembly
+  * Access limited to the containing class **or** classes derived from the containing type within the same assembly
 
 #### Defaults
 
 * `private`
-    * `class` members
-    * `struct` members
-    * `delegate` within a nested namespace
+  * `class` members
+  * `struct` members
+  * `delegate` within a nested namespace
 * `internal`
-    * `class`
-    * `struct`
-    * `interfaces` 
-    * `delegate` within a namespace
+  * `class`
+  * `struct`
+  * `interfaces`
+  * `delegate` within a namespace
 * `private`
-    * `interface` members
-
+  * `interface` members
 
 #### Sealed
 
-An interesting keyword is `sealed`:
 * They cannot be used as a base class - prevents derivation and therefore cannot be an `abstract` class
 * You can use this on a `virtual` method to negate the virtual aspect of a member for any further derived class
 
@@ -817,7 +807,7 @@ public class D : C
 public class Point
 {
     public int x, y;
-    public Point(int x, int y) 
+    public Point(int x, int y)
     {
         this.x = x;
         this.y = y;
@@ -826,8 +816,8 @@ public class Point
 public class Point3D: Point
 {
     public int z;
-    public Point3D(int x, int y, int z) : 
-        base(x, y) 
+    public Point3D(int x, int y, int z) :
+        base(x, y)
     {
         this.z = z;
     }
@@ -848,13 +838,13 @@ Like D, it supports both **value and reference parameters**. Value parameters me
 using System;
 class RefExample
 {
-    static void Swap(ref int x, ref int y) 
+    static void Swap(ref int x, ref int y)
     {
         int temp = x;
         x = y;
         y = temp;
     }
-    public static void SwapExample() 
+    public static void SwapExample()
     {
         int i = 1, j = 2;
         Swap(ref i, ref j);
@@ -869,12 +859,12 @@ class RefExample
 using System;
     class OutExample
     {
-        static void Divide(int x, int y, out int result, out int remainder) 
+        static void Divide(int x, int y, out int result, out int remainder)
         {
             result = x / y;
             remainder = x % y;
         }
-        public static void OutUsage() 
+        public static void OutUsage()
         {
             Divide(10, 3, out int res, out int rem);
             Console.WriteLine("{0} {1}", res, rem);	// Outputs "3 1"
@@ -924,16 +914,16 @@ public void ExampleMethod(int required, string optionalstr = "default string",
 Remember that `static` methods **cannot** access instance methods while instance methods can access both since `static` methods belong to the class.
 
 * Virtual
-    * `virtual` modifier
-    * *run-time* type of instance is determines the actual method implementation
-    * these methods **can** be modified in a derived class
-    * you **cannot** use these modifiers with virtual methods: `static`, `abstract, `override`
+  * `virtual` modifier
+  * *run-time* type of instance is determines the actual method implementation
+  * these methods **can** be modified in a derived class
+  * you **cannot** use these modifiers with virtual methods: `static`, `abstract`, `override`
 * Non-virtual
-    * default method types
-    * *compile-time* type of instance is determines the actual method implementation
+  * default method types
+  * *compile-time* type of instance is determines the actual method implementation
 * Abstract
-    * they are `virtual` methods with **no** implementation and can only belong in an `abstract` class
-    * they **must** be overridden in a non-abstract derived class
+  * they are `virtual` methods with **no** implementation and can only belong in an `abstract` class
+  * they **must** be overridden in a non-abstract derived class
 
 A basic use case:
 
@@ -948,12 +938,12 @@ public abstract class Expression
 public class Constant: Expression
 {
     double value;
-    public Constant(double value) 
+    public Constant(double value)
     {
         this.value = value;
     }
     // overriding abstract methods in a derived class is mandatory
-    public override double Evaluate(Dictionary<string,object> vars) 
+    public override double Evaluate(Dictionary<string,object> vars)
     {
         return value;
     }
@@ -1015,11 +1005,10 @@ public class F : E
 }
 ```
 
-
 ### Partial
 
-You can split class implementations using `partial` but they must be in the same `namespace`. 
-Good thing namespaces can be split across multiple files as well. 
+You can split class implementations using `partial` but they must be in the same `namespace`.
+Good thing namespaces can be split across multiple files as well.
 It is also applicable to `struct` and `interface` which is a bit more relevant.
 
 ```cs
@@ -1056,7 +1045,7 @@ This is also applicable to methods where the method can be implemented in a diff
 
 ### Property
 
-These are members that are special methods called accessors. They can be either or both `get` and `set` accessors 
+These are members that are special methods called accessors. They can be either or both `get` and `set` accessors
 
 ```cs
 class TimePeriod
@@ -1078,6 +1067,7 @@ class TimePeriod
 ```
 
 Other misc.
+
 ```cs
 // abstract modifier forces the derived class to implement it
 public abstract int MyIntProperty
@@ -1161,11 +1151,11 @@ public class Derived : BaseClass
 }
 ```
 
-Using the `new` keyword tells the compiler that your definition hides the definition that is contained in the base class. This is the **default** behavior. 
+Using the `new` keyword tells the compiler that your definition hides the definition that is contained in the base class. This is the **default** behavior.
 
 Method override and selection can get a little more confusing when you have method overloading. For example:
 
-```cs 
+```cs
 public class Derived : Base
 {
     public override void DoWork(int param) { }
@@ -1179,11 +1169,12 @@ d.DoWork(val);  // Calls DoWork(double)
 ```
 
 Reasoning:
+
 * Because the variable `val` can be converted to a `double` implicitly, the C# compiler calls `DoWork(double)` instead of `DoWork(int)`.
 * Also because the `DoWork(int)` is an overridden method, it **isn't** considered as declared on a class - they are new implementations of a method declared on a base class. Thus the compiler will first try to make the call on methods compatible with the versions of `DoWork` originally declared in `Derived`.
-* There are two ways to avoid this. 
-    * First, avoid declaring new methods with the same name as virtual methods. 
-    * Second, you can instruct the C# compiler to call the virtual method by making it search the base class method list by casting the instance of `Derived` to `Base`. Because the method is virtual, the implementation of `DoWork(int)` on `Derived` will be called.
+* There are two ways to avoid this.
+  * First, avoid declaring new methods with the same name as virtual methods.
+  * Second, you can instruct the C# compiler to call the virtual method by making it search the base class method list by casting the instance of `Derived` to `Base`. Because the method is virtual, the implementation of `DoWork(int)` on `Derived` will be called.
 * This behaviour for the `new` modifier is applicable to properties as well
 
 ### Constructors
@@ -1239,6 +1230,7 @@ person2.Name = "New Person's name";
 ### Finalises
 
 You can cleanup objects or resources by using:
+
 * `Dispose`
 * `finally`
 * `using`
@@ -1257,6 +1249,7 @@ public class Car
 ```
 
 You don't want to use the `Dispose` method unless you know what you're doing. Read more about it:
+
 * [Cleaning Up Unmanaged Resources](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/unmanaged)
 * [Garbage Collection](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/)
 
@@ -1264,7 +1257,7 @@ You don't want to use the `Dispose` method unless you know what you're doing. Re
 
 * Can **only** contain `abstract` methods and are **all not implemented**
 * Can contain: methods, properties, events, indexers
-    * Methods are default `public` but can be `abstract`
+  * Methods are default `public` but can be `abstract`
 * Cannot contain: constants, fields, operators, instance constructors, finalizers, or types
 * If you are inheriting a base class and also implementing an interface, inheritance comes first
 * Interface members are automatically `public`, and they can't include any access modifiers. Members also can't be `static`
@@ -1295,7 +1288,6 @@ FooInterface bar = new BarClass();
 bar.save()  // "FooInterface save()"
 ```
 
-
 ## Static
 
 We can use `static` constructors to initialise static objects e.g. `readonly` members at compile time and is only run at most once. They also run before any instance constructors and the user cannot access it directly nor control when they are run.
@@ -1304,7 +1296,7 @@ We can use `static` constructors to initialise static objects e.g. `readonly` me
 public class Adult : Person
 {
    private static int minimumAge;
-   
+
    public Adult(string lastName, string firstName) : base(lastName, firstName)
    { }
 
@@ -1332,6 +1324,7 @@ public static class TemperatureConverter
 ## Enumerating
 
 If you want an object e.g. your class to be enumerable, you can derive a class that implements the `IEnumerable` or implemented the following methods:
+
 * `public IEnumerator GetEnumerator()`
 * `public bool MoveNext()`
 * `public void Reset()`
@@ -1339,7 +1332,6 @@ If you want an object e.g. your class to be enumerable, you can derive a class t
 * You need to at least implement the `GetEnumerator` method, the others will be automatically generated
 
 You can also define a method that returns an `IEnumerable` and contains the `yield return` keywords.
-
 
 ## Indexers
 
@@ -1384,17 +1376,17 @@ Too much to cover about generics, [see the MS docs for information](https://docs
 
 Generics at run time are actually optimised so there is instance reuse for reference classes (references have the same value - pointers). This is slightly less optimised for value types as a specialised version of the class is initialised per value type and then reused.
 
-
 ## LINQ
 
-Language-Integrated Query is to have a common query expression that is compatible with common data sources or even structures. 
+Language-Integrated Query is to have a common query expression that is compatible with common data sources or even structures.
 
-The query itself doesn't load the data (filtered/unfiltered) into memory, it just stores the query for **deferred/lazy execution** - this is similar to generators in Python. 
+The query itself doesn't load the data (filtered/unfiltered) into memory, it just stores the query for **deferred/lazy execution** - this is similar to generators in Python.
 
 It has many keywords that are very SQL like:
+
 * `from`, `where`, `select` - called in this order
 * `group` - `group student by student.Last[0]`
-    * You can use this to create groups and iterate over these groups of `IGrouping<>`
+  * You can use this to create groups and iterate over these groups of `IGrouping<>`
 * `into` - use as an alias for a `group` for example
 * `orderby`, `ascending`, `descending`
 * `join`
@@ -1405,7 +1397,7 @@ It has many keywords that are very SQL like:
 * `in`
 * Read more from [the MS docs Query Keywords](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/query-keywords)
 
-It's important to know that you can use either **query expression** and **method-based query** for the same result. However, some queries must be method-based so it is important that you are familiar with both options. You can also use `var` to let the compiler infer types however it is generally better to explicitly define types for clarity. 
+It's important to know that you can use either **query expression** and **method-based query** for the same result. However, some queries must be method-based so it is important that you are familiar with both options. You can also use `var` to let the compiler infer types however it is generally better to explicitly define types for clarity.
 
 Queries can also return anonymous types e.g. `... select new { name =  cust.Name, phone = cut.Phone};`, here the use of `var` is imperative.
 
@@ -1413,7 +1405,7 @@ Queries can also return anonymous types e.g. `... select new { name =  cust.Name
 int[] numbers = { 5, 10, 8, 3, 6, 12};
 
 // Query syntax:
-IEnumerable<int> numQuery1 = 
+IEnumerable<int> numQuery1 =
     from num in numbers
     where num % 2 == 0
     orderby num
@@ -1445,7 +1437,6 @@ var studentQuery8 =
 
 The `List<int> numbers` now has the `Where` method due to method extensions from LINQ.
 
-
 ## Namespaces
 
 * They organize large code projects.
@@ -1453,7 +1444,7 @@ The `List<int> numbers` now has the `Where` method due to method extensions from
 * The `using directive` obviates the requirement to specify the name of the namespace for every class.
 * The `global` namespace is the "root" namespace: `global::System` will always refer to the .NET Framework namespace `
 `System`.
-* If there is any ambiguity if you import two namespaces with name collisions, you will get a compile error. 
+* If there is any ambiguity if you import two namespaces with name collisions, you will get a compile error.
 
 ```cs
 namespace N1     // N1
@@ -1485,11 +1476,13 @@ namespace System
 There's a whole bunch of stuff dealing with `null` - basically C# attempts to provide helper functions and features to avoid magic numbers and redundant code.
 
 C# operators:
+
 * `??` - null coalescing operator
 * `?.` - null conditional operator
 * `?:` - normal ternary operator
 
 C# methods:
+
 * `HasValue`: same as `!= null` but use either consistently - use this with casting nullable types to non-nullable
 
 
@@ -1499,7 +1492,7 @@ Person p = null;
 
 // Normal use of ternary operator although it is limiting
 // and can be quite cluttered
-int nonNullableInt = (p != null) ? 0 
+int nonNullableInt = (p != null) ? 0
                                  : -1;
 
 // Null conditional operator which only evalutes further if
@@ -1534,15 +1527,16 @@ Nullable<int> nullableInt;
 ### Helpers for strings
 
 C# methods:
+
 * `isNullOrEmpty`
 * `isNullOrWhiteSpace`: this will **also** check if the string is empty
-
 
 ## Async
 
 C# has asynchronous support built-in to its language and Microsoft encourages the use of it to alleviate the complexity of concurrency, mulit-threading, locking etc.
 
 With async programming, firstly, you must identify the following situations:
+
 * Is my work IO bound?
 * Is my work CPU bound?
 * Is my work worth having async?
@@ -1568,16 +1562,15 @@ You **don't** want a new thread or queue an IO bound task to the Threadpool beca
 What you want is to **delegate** the work to the OS which in turn delegates the work asynchronously - this is important so that when your HTTP request finally responds - it is bubbled back to the caller via interrupts and in a non-blocking fashion.
 
 You want to use:
+
 ```cs
 await SomeFuncAsync();
 ```
 
-
-
 ```cs
 public async Task DoMixedWork()
 {
-    // Queues the specified work to run on the thread pool 
+    // Queues the specified work to run on the thread pool
     // and returns a Task object that represents that work.
     // Don't block the main/current thread
     Task cpuTask Task.Run(() => Prime95());

@@ -1,4 +1,4 @@
-## Contents
+# Contents
 
 * [Line endings](#annoying-line-ending-differences)
 * [Grep](#grep)
@@ -6,18 +6,18 @@
 * [Using Head^ and HEAD~](#using-head-and-head)
 * [Using multiple SSH keys](#using-multiple-ssh-keys)
 
-### Generating SSH keys (copy paste from Github)
+## Generating SSH keys (copy paste from Github)
 
-```shell
+```bash
 ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 eval $(ssh-agent -s)
 ssh-add ~/.ssh/id_rsa
 cat ~/.ssh/id_rsa.pub
 ```
 
-### Commands easy to forget
+## Commands easy to forget
 
-```
+```bash
 git remote -v
 git rebase -i branchname or commit hash
 git log --stat
@@ -28,9 +28,9 @@ git merge --reset
 
 ```
 
-### Cloning a public repo and pushing your own repo
+## Cloning a public repo and pushing your own repo
 
-```
+```bash
 # make your bitbucket repo
 #
 git clone bitbucket-repo
@@ -58,39 +58,38 @@ git remote add origin ...
 git push origin
 ```
 
-### Tags
+## Tags
 
 Annotated (with message) and light-weight (no message).
-```
+
+```bash
 git tag
 git push origin tag_name
 git show tag_name
 git log -1 tag_name
 ```
 
-### Annoying line-ending differences
+## Annoying line-ending differences
 
-1. **Checkout Windows-style, commit Unix-style**
+### Checkout Windows-style, commit Unix-style
 
-Git will convert LF to CRLF when checking out text files. When committing text files, CRLF will be converted to LF. For cross-platform projects, this is the recommended setting on **Windows** `git config core.autocrlf true`.
+`git config core.autocrlf true`
 
-2. **Checkout as-is, commit Unix-style**
+Git will convert LF to CRLF when checking out text files. When committing text files, CRLF will be converted to LF. For cross-platform projects, this is the recommended setting on **Windows**.
 
-Git will **not** perform any conversion when checking out text files. When committing text files, `CRLF` will be converted to `LF`. For cross-platform projects this is the recommended setting on **Unix** `git config core.autocrlf input`.
+### Checkout as-is, commit Unix-style
 
-3. **Checkout as-is, commit as-is**
+`git config core.autocrlf input`
 
-Git will **not** perform any conversions when checking out or committing text files. Choosing this option is **not** recommended for cross-platform projects `git config core.autocrlf false`.
+Git will **not** perform any conversion when checking out text files. When committing text files, `CRLF` will be converted to `LF`. For cross-platform projects this is the recommended setting on **Unix**.
 
+### Checkout as-is, commit as-is
 
-### Grep
+`git config core.autocrlf false`
 
-```bash
-git grep -iE '(events).*'  # ignore case, extended regex
-git grep -iIE '(events)[a-z]*' -- '*.cs'  # only include .cs files
-```
+Git will **not** perform any conversions when checking out or committing text files. Choosing this option is **not** recommended for cross-platform projects.
 
-### Your own gitignore
+## Gitignore
 
 To create a user `.gitignore` and **not** global, do:
 

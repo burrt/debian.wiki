@@ -1,4 +1,4 @@
-## Contents
+# Contents
 
 ## Basics
 
@@ -43,7 +43,6 @@ get-service | select-object -property @{N='MyNewStatus';E={$_.Status}}, @{N='MyN
 |`|`     | Pipeline separator|
 |`` ` `` | Escape character|
 
-
 ## Comparisons
 
 |Comparator | Explaination|
@@ -55,4 +54,3 @@ get-service | select-object -property @{N='MyNewStatus';E={$_.Status}}, @{N='MyN
 |`-not`, `!`| NOT|
 |`-like`, `-notlike`, `-clike`, `-cnotlike`| Wildcard case (in)sensitive equality|
 |`-match`, `-cmatch`| Regex string matching with case sensitivity - returns as a boolean|
-

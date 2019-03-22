@@ -1,7 +1,7 @@
 # Contents
 
 * [Static libraries](#static)
-    * [Example](#example-of-compiling-a-static-library)
+  * [Example](#example-of-compiling-a-static-library)
 * [Dynamic libraries](#dynamic)
 * [GCC flags](#gcc)
 
@@ -11,9 +11,9 @@
 
 A **static library** `.a` is a library that can be linked **directly into** the final executable produced by the linker, it is contained inside it. There is **no** need to have the library into the system where the executable will be deployed.
 
-A **special** `.la` file are static libraries used by the GNU "libtools" package. 
+A **special** `.la` file are static libraries used by the GNU "libtools" package.
 
-##### Pros/cons:
+#### Pros/cons
 
 * The user always uses the version of the library that you've tested with your application, so there shouldn't be any surprising compatibility problems.
 * If a problem is fixed in a library, you need to redistribute your application to take advantage of it. However, unless it's a library that users are likely to update on their own, you'd might need to do this anyway.
@@ -26,11 +26,11 @@ A **shared library**`.so` is a library that is **linked but not embedded** in th
 
 A **dynamic link library** on Windows `.dll` is like a **shared** library`(.so)` on Linux but there are some differences between the two implementations that are related to the OS (Windows vs Linux):
 
-* A DLL can define two kinds of functions: *exported* and *internal*. 
-* The exported functions are intended to be called by other modules, as well as from within the DLL where they are defined. 
+* A DLL can define two kinds of functions: *exported* and *internal*.
+* The exported functions are intended to be called by other modules, as well as from within the DLL where they are defined.
 * Internal functions are typically intended to be called only from within the DLL where they are defined.
 
-##### Pros:
+#### Pros
 
 * An SO library on Linux doesn't need special export statement to indicate exportable symbols, since all symbols are available to an interrogating process.
 * Your process's memory footprint is smaller, because the memory used for the library is amortized among all the processes using the library.
@@ -38,9 +38,11 @@ A **dynamic link library** on Windows `.dll` is like a **shared** library`(.so)`
 * Dynamic libraries are especially useful for system libraries, like `libc`. These libraries often need to include code that's dependent on the specific OS and version, because kernel interfaces have changed. If you link a program with a static system library, it will only run on the version of the OS that this library version was written for. But if you use a dynamic library, it will automatically pick up the library that's installed on the system you run on.
 
 
-### Example of compiling a static library
+## Examples
 
-```
+### Compiling a static library
+
+```bash
 TARGET = prog
 
 $(TARGET): main.o lib.a
@@ -66,8 +68,6 @@ clean:
 # ar -t libctest.a                          # list files
 ```
 
-
-
 ## GCC
 
 ### Misc. flags
@@ -90,6 +90,3 @@ clean:
 |`-msoft-float`   | Do not use floating-point coprocessor instructions. Implement floating-point calculations using library calls instead - i.e emulate fpu instructions. |
 |`-mno-abicalls`  | Generate (do not generate) code that is suitable for SVR4-style dynamic objects.        |
 |`-EL, -EB`       | Endianness.
-
-
-

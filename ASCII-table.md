@@ -1,5 +1,6 @@
-## ASCII table
-```
+# ASCII table
+
+```text
 Dec Hex Char                           Dec Hex Char     Dec Hex Char     Dec Hex Char
 ------------                           ------------     ------------     ------------
   0  0   NUL (null)                     32  20  SPACE    64  40  @        96  60  `
@@ -35,9 +36,10 @@ Dec Hex Char                           Dec Hex Char     Dec Hex Char     Dec Hex
  30  1E  RS  (record separator)         62  3E  >        94  5E  ^       126  7E  ~
  31  1F  US  (unit separator)           63  3F  ?        95  5F  _       127  7F  DEL
 ```
+
 ## Extended ASCII table
 
-```
+```text
 Dec 	Hex 	Unicode Char   	Description
 ---     ---     ------------    -----------
 128 	80 	U+00C7 	Ç 	latin capital letter c with cedilla

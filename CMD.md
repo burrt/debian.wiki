@@ -19,9 +19,9 @@ w32tm  # setting time sync/zone/server
 attrib  # file attributes
 comp  # compare file contents
 copy/xcopy  # copy files
-del  # 
+del  #
 rmdir /q /s # remove dir recursively and silent
-tree # show directories graphically 
+tree # show directories graphically
 ```
 
 ## Network
@@ -32,9 +32,11 @@ nslookup  # query DNS
 telnet
 tracert
 ```
+
 ## Batchfiles
 
 Overview of some basic functionality you can use:
+
 * `"%~dp0`: path of the batchfile script (regardless of where the batchfile is ran)
   * This also handles paths with spaces
 * `%cd%`: refers to the current working directory (variable)

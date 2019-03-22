@@ -2,12 +2,11 @@
 
 ## Basics
 
-
 ```javascript
 // Variables
 let x = 1; // let is replaced by var, they are block scoped
 let y = (true) ?
-  1 : 
+  1 :
   2;
 
 // Functions
@@ -28,5 +27,3 @@ welcome();
 
 
 ```
-
-

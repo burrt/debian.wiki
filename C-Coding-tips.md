@@ -1,4 +1,12 @@
-#### Mallocing by reference
+# Contents
+
+* [Mallocing by reference](#mallocing-by-reference)
+* [Function pointers](#function-pointers)
+* [Typedef](#typedef)
+* [Indexing a 2D array with pointers](#indexing-a-2d-array-with-pointers)
+* [Types](#types)
+
+## Mallocing by reference
 
 ```c
 int main(int argc, char **argv)
@@ -11,15 +19,16 @@ int main(int argc, char **argv)
 // We could have simply returned a pointer to the malloc'd
 // memory like normally but we can do this via parameters as well
 void alloc_memory(int **b)
-{ 
-    *b = (int *)malloc(10); // dereferencing gives us the 
+{
+    *b = (int *)malloc(10); // dereferencing gives us the
                             // original pointer
     assert(*b != NULL);
-} 
+}
 ```
 
-#### Function pointers
-- Useful for passing functions as parameters to a different function.
+## Function pointers
+
+Useful for passing functions as parameters to a different function.
 
 ```c
 // Normal function
@@ -33,15 +42,15 @@ functionPtr = &addInt;           // Now we can safely point to our function
 int sum = (*functionPtr)(2, 3);  // sum == 5
 
 // Passing the pointer to another function is basically the same.
-int add2to3( int (*functionPtr)(int, int) ) 
+int add2to3( int (*functionPtr)(int, int) )
 {
     return (*functionPtr)(2, 3); // function pointer is a parameter to add2to3
 }
 
 // this is a function called functionFactory which receives parameter n
 // and returns a pointer to another function which receives two ints
-// and it returns another int 
-int (*functionFactory(int n))(int, int) 
+// and it returns another int
+int (*functionFactory(int n))(int, int)
 {
     printf("Got parameter %d", n);
     int (*functionPtr)(int,int) = &addInt;  // func ptr -> &func
@@ -52,14 +61,14 @@ int (*functionFactory(int n))(int, int)
 typedef int (*myFuncDef)(int, int);  // myFuncDef is the name to replace
 
 myFuncDef functionFactory(int n) // only the parameter and func name is retained
-{ 
+{
     printf("Got parameter %d", n);
     myFuncDef functionPtr = &addInt; // Alternate is func_ptr = addInt;
     return functionPtr;
 }
 ```
 
-#### typedef
+## typedef
 
 ```c
 // better this way
@@ -70,22 +79,22 @@ struct S {};
 typedef struct S S;
 ```
 
-#### Indexing a 2D array with pointers
+## Indexing a 2D array with pointers
 
 ```c
-    u8 l_matrix[10][20];    
+    u8 l_matrix[10][20];
     u8 (*matrix_ptr)[20] = l_matrix;
 
     matrix_ptr[0][1] = ...;
 ```
 
-#### Debugging
+## Debugging
 
 ```c
 void foo ()
 {
     // __FILE___ and ___line___ are existing macros
-    printf("Debug print: inside %s; at line %d\n", __FILE__, ___line___);   
+    printf("Debug print: inside %s; at line %d\n", __FILE__, ___line___);
 }
 ```
 
@@ -107,7 +116,7 @@ perror("My error string") // Just use perror(), much easier
             }
 ```
 
-###### C types
+## Types
 
 * `45U` is an unsigned int constant.
 * `45UL` is an unsigned long int.
@@ -115,7 +124,7 @@ perror("My error string") // Just use perror(), much easier
 |Type             |Storage size | Value range                                            |
 |-----------------|-------------|--------------------------------------------------------|
 |char             |1 byte       |-128 to 127 or <br> 0 to 255                            |
-|unsigned char    |1 byte 	|0 to 255                                                |
+|unsigned char    |1 byte       |0 to 255                                                |
 |signed char      |1 byte       |-128 to 127                                             |
 |int              |2 or 4 bytes |-32,768 to 32,767 or <br>-2,147,483,648 to 2,147,483,647|
 |unsigned int     |2 or 4 bytes | 0 to 65,535  or <br>0 to 4,294,967,295                 |
@@ -126,5 +135,3 @@ perror("My error string") // Just use perror(), much easier
 |float            |4 bytes      |1.2E-38 to 3.4E+38 (6 decimal places)                   |
 |double           |8 bytes      |2.3E-308 to 1.7E+308 (15 decimal places)                |
 |long double      |10 bytes     |3.4E-4932 to 1.1E+4932 (19 decimal places)              |
-
-```

@@ -1,6 +1,6 @@
-## Basic hotkeys
+# Basic hotkeys
 
-```
+```text
 Ctrl + Shift + A          # Search for commands/hotkeys
 
 Ctrl + B                  # Go to declaration - can also Ctrl + click

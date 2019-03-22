@@ -1,4 +1,5 @@
 # Contents
+
 * [Basics](#basics)
 * [Streams](#streams)
 * [ArrayList vs LinkedList](#arraylist-vs-linkedlist)
@@ -22,7 +23,6 @@
 
 * [A summary of the Java tutorial by NTU](https://www.ntu.edu.sg/home/ehchua/programming/#Java)
 * [Java 8 tutorial](https://docs.oracle.com/javase/tutorial/java)
-
 
 ## Basics
 
@@ -95,16 +95,16 @@ class Hello {
 ### Streams
 
 A few streams that you should be aware of:
-* `Input/OutputStream`
-    * `ByteArrayInput/OutputStream`
-    * `PipedInput/OutputStream`
-    * `FileInput/OutputStream`
-* `Reader/Writer`
-    * `CharArrayReader/Writer`
-    * `StringReader/Writer`
-    * `PiperReader/Writer`
-    * `InputStreamReader/Writer`
 
+* `Input/OutputStream`
+  * `ByteArrayInput/OutputStream`
+  * `PipedInput/OutputStream`
+  * `FileInput/OutputStream`
+* `Reader/Writer`
+  * `CharArrayReader/Writer`
+  * `StringReader/Writer`
+  * `PiperReader/Writer`
+  * `InputStreamReader/Writer`
 
 ```java
 // This is similar to with() in Python
@@ -336,7 +336,6 @@ It's important to understand how you can take advantage of the hierachial loggin
 
 ```
 
-
 ## Regex
 
 |Symbol   |Description|
@@ -358,9 +357,8 @@ Also known as access control modifiers.
 * `private`: the class/variable/method is accessible and available within **this class only**.
 * `static`: they belong to the **class** instead of a specific instance. All instances will shared this field.
 * `final`: can only be initialised to **once** - compiler will check this.
-    * `final static`: useful for making a static constant for all classes.
-    * compiler doesn't care about the value, only the reference - see [More confusing stuff](#more-confusing-stuff)
-
+  * `final static`: useful for making a static constant for all classes.
+  * compiler doesn't care about the value, only the reference - see [More confusing stuff](#more-confusing-stuff)
 
 |Modifier      |Class|Package|Subclass|World|
 |--------------|-----|-------|--------|-----|
@@ -368,7 +366,6 @@ Also known as access control modifiers.
 |`protected`   |Y    |Y      |Y       |N    |
 |`no modifier` |Y    |Y      |N       |N    |
 |`private`     |Y    |N      |N       |N    |
-
 
 ### More on static methods
 
@@ -425,6 +422,7 @@ class Hello {
 ```
 
 Explanation:
+
 * *Scenario 1*: this is fine since the compiler knows that constructors are called only **once** for instances and since `List li` is an instance variable - this is safe.
 * *Scenario 2*: now `List li` is a class variable that is initialised once at the top. We can mutate the list and will be seen in all instances of `Hello`.
 * *Scenario 3*: we attempted to initialise a class variable in the constructor - but `List li` no longer belongs to an instance so therefore attempting to **change the value** of `List li` every time a new instance is created!
@@ -436,7 +434,7 @@ Explanation:
 * Instance methods: can access **class** variables and **class** methods directly.
 * Class methods: can access **class** variables and **class** methods directly.
 * Class methods: **cannot** access **instance variables or instance methods** directly - they must use an object reference.
-    * Also, class methods **cannot** use the `this` keyword as there is **no** instance for `this` to refer to.
+  * Also, class methods **cannot** use the `this` keyword as there is **no** instance for `this` to refer to.
 
 You can also have a **static block**:
 
@@ -455,7 +453,7 @@ class Example {
 
 ## UML
 
-```
+```text
 +: public
 -: private
 
@@ -478,6 +476,30 @@ Instance:
 +------------------+
 | +getArea():float |
 +------------------+
+
+
+
+                          +------------------+
+                          | Shape            |
+                          |------------------|
+                          |-color:String     |
+                          |------------------|
+                          |+getArea():double | // abstract methods should be italics
+                          |+toString():String| // normal default implemented method
+                          +---------.--------+
+                                   /_\
+                                    |
+             +----------------------+--------------------+
+             |                                           |
+    +------------------+                         +------------------+
+    | Rectangle        |                         | Triangle         |
+    +------------------+                         +------------------+
+    |+length:int       |                         |+base:int         |
+    |+width:int        |                         |+height:int       |
+    +------------------+                         +------------------+
+    |+getArea():double |                         |+getArea():double | // subclass implements
+    |+toString():String|                         |+toString():String| // overrides parent
+    +------------------+                         +------------------+
 
 ```
 
@@ -543,11 +565,11 @@ public class TestMethodOverloading {
 ## Classes
 
 There's a lot to cover but some funky things:
+
 * Nested and local classes
 * Anonymous classes
 
-
-#### Anonymous class
+### Anonymous class
 
 * An anonymous class has access to the members of its **enclosing** class.
 * An anonymous class cannot access local variables in its enclosing scope that are **not** declared as `final` or effectively final.
@@ -557,11 +579,11 @@ There's a lot to cover but some funky things:
 * An anonymous **class** can have `static` members provided that they are **constant** variables.
 
 Note that you can declare the following in anonymous classes:
+
 * Fields
 * Extra methods (even if they do not implement any methods of the supertype)
 * Instance initializers
 * Local classes
-
 
 ```java
 public class Hello {
@@ -577,7 +599,6 @@ public class Hello {
     }
 }
 ```
-
 
 ## OO Designs
 
@@ -601,7 +622,7 @@ public class Book {
 
 **UML:**
 
-```
+```text
 +-------+       +-------+
 | Book  |<>----1| Author|
 +-------+       +-------+
@@ -615,7 +636,8 @@ public class Book {
 * By pulling out all the **common** variables and methods into the superclasses, and leave the **specialized** variables and methods in the subclasses, redundancy can be greatly reduced or eliminated as these common variables and methods do not need to be repeated in all the subclasses.
 
 For example:
-```
+
+```text
                           +--------------+
                           | SoccerPlayer |
                           +-------.------+
@@ -698,7 +720,6 @@ For example:
 
   If it is **not** used in the constructor, Java compiler automatically insert a `super()` statement to invoke the no-arg constructor of its immediate superclass. This follows the fact that the *parent must be born before the child* can be born. You need to properly construct the superclasses before you can construct the subclass.
 
-
 #### Default no-arg constructors
 
 If **no** constructor is defined in a class, Java compiler automatically create a no-argument (no-arg) constructor, that simply issues a `super()` call, as follows:
@@ -716,12 +737,12 @@ public ClassName()
 
   If the immediate superclass does not have the default constructor (it defines some constructors but does not define a no-arg constructor), you will get a compilation error in doing a super() call. Note that Java compiler inserts a super() as the first statement in a constructor if there is no super(args).
 
-
 ### Polymorphism
 
 So stemming from the definition of something having many forms, Java uses this to describe how an object can be many things.
 
 For example:
+
 ```java
 interface Vehicle {}
 class MotorBike {}
@@ -802,11 +823,10 @@ cat.sayMeow();        // compile error: cannot find symbol
 ```
 
 Reasons for using up-casting:
+
 * If you want to replace one implementation with another, you can do it with minimal coding e.g. if you are currently using `ArrayList` and looking to change it to `LinkedList`, just change the place where the object is created.
 * API support - consider you got a 3rd party library which restricts you to use `ArrayList`. You can't use that library for code which uses `LinkedList`.
 * Code re-usability - the parent class methods can be re-written and all derived classes will be using the new implementations providing no overriding occurred.
-
-
 
 #### Down-casting
 
@@ -835,7 +855,6 @@ c1 = (Circle)p1;
 * Down-casting is not always safe, and throws a runtime `ClassCastException` if the instance to be downcasted **does not** belong to the correct subclass.
 * A subclass object can be substituted for its superclass (substitution), but the **reverse is not true**.
 
-
 ```java
 // An instance of subclass is also an instance of its superclass
 // No upcasting here
@@ -860,7 +879,6 @@ System.out.println(c2 instanceof Cylinder);  // true
 * If a subclass instance is assign to a superclass reference, you can invoke the methods defined in the **superclass only**. You **cannot** invoke methods defined in the subclass.
 * However, the substituted instance retains its own identity in terms of overridden methods and hiding variables. If the subclass overrides methods in the superclass, the subclass's version will be executed, **instead** of the superclass's version.
 
-
 ### Abstract classes & interfaces
 
 Basically interfaces acts as **rules** - they must be implemented. Abstract classes however, allow the flexibility of partial implementations as well as allowing private members, etc. (though Java 9 does allow more flexibility with interfaces)
@@ -868,6 +886,7 @@ Basically interfaces acts as **rules** - they must be implemented. Abstract clas
 An `abstract` method is a method with only signature (i.e. the method name, the list of arguments and the return type) without implementation (i.e. the method's body).
 
 An example `abstract` class:
+
 ```java
 abstract public class Shape {
     private String name;
@@ -882,33 +901,6 @@ abstract public class Shape {
 * An `abstract` method, on the other hand, must be overridden in a **descendant** before it can be used.
 * An `abstract` method cannot be `private` (which generates a compilation error). This is because `private` method are *not* visible to the subclass and thus cannot be overridden!
 
-
-#### UML
-```
-                          +------------------+
-                          | Shape            |
-                          |------------------|
-                          |-color:String     |
-                          |------------------|
-                          |+getArea():double | // abstract methods should be italics
-                          |+toString():String| // normal default implemented method
-                          +---------.--------+
-                                   /_\
-                                    |
-             +----------------------+--------------------+
-             |                                           |
-    +------------------+                         +------------------+
-    | Rectangle        |                         | Triangle         |
-    +------------------+                         +------------------+
-    |+length:int       |                         |+base:int         |
-    |+width:int        |                         |+height:int       |
-    +------------------+                         +------------------+
-    |+getArea():double |                         |+getArea():double | // subclass implements
-    |+toString():String|                         |+toString():String| // overrides parent
-    +------------------+                         +------------------+
-
-```
-
 #### Interfaces
 
 * Enforces an interface/protocol is implemented - allows you to program at the interface level not the implementation level
@@ -917,6 +909,7 @@ abstract public class Shape {
 * Polymorphism can be used with interfaces like normally
 
 Changes in later versions of Java:
+
 * Java 8: `default`, `static` methods supported
 * Java 9: `private` methods supported
 

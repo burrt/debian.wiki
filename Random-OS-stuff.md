@@ -43,13 +43,13 @@ Basically:
 
 * load lock value
 * if `lock == 0`:
-    * set `lock = 1`
-    * `return 0` - we acquire the lock
+  * set `lock = 1`
+  * `return 0` - we acquire the lock
 * if `lock == 1`:
-    * `return 1` - another processor has the lock
+  * `return 1` - another processor has the lock
 * hardware guarantees atomic execution
 
-```
+```asm
 enter_region:
     TSL REGISTER, LOCK # copy lock to register, set lock to 1
                        # if lock == 0, else leave alone
@@ -151,7 +151,7 @@ if (count == N) sleep();
 
 sleep();  // consumer
 // both threads are now sleeping
-// no progress is made since count == 0 was checked 
+// no progress is made since count == 0 was checked
 // before the context switch!
 ```
 
@@ -309,9 +309,9 @@ A file system must do the following:
 ## Initialisation routines
 
 * Constructors - initialisation routines - functions to initialise data in the program when the program is started ie. before main()
-    * called in reverse order
+  * called in reverse order
 * Destructors - termination routines - that are called when the program terminates
-    * called in forward order
+  * called in forward order
 * The linker must generate a list of these constructors/descructors `__CTOR_LIST__` and the exec file format traverses these lists at startup/exit.
 * Sections `.ctors` and `.dtors` and usually set aside for these lists
 * On systems that support .init, parts of crtstuff.c are compiled into that section. The program is linked by the gcc driver by:
@@ -323,10 +323,10 @@ A file system must do the following:
   The linker will pull all parts of a section together, which results in a complete `__init` function that invokes the routines we need at startup.
 * If **no** `.init` section is available, gcc compiles any function called main, it inserts a procedure call to __main as the first executable code after the function prologue. The __main function is designed in libhcc2.c and runs the global constructors.
 * The last method *doesn't* use arbitrary sections nor the GNU linker. This is useful for dynamic linking and when using file formats the linker doesn't support eg. ECOFF.
-    * The initialisation and termination functions are recognised by their names.
-    * An extra program called `collect2` which pretends to be the linker (as the GNU linked is not called) ie. it does the same as the original linker but also arranges to include the vectors of initialisation and terminations functions.
-    * These functions are called via `__main`.
-    * `use_collect2` needs to be defined in the target in `config.gcc`
+  * The initialisation and termination functions are recognised by their names.
+  * An extra program called `collect2` which pretends to be the linker (as the GNU linked is not called) ie. it does the same as the original linker but also arranges to include the vectors of initialisation and terminations functions.
+  * These functions are called via `__main`.
+  * `use_collect2` needs to be defined in the target in `config.gcc`
 
 ### ctors dtors
 
@@ -334,7 +334,6 @@ A file system must do the following:
 
 * `crt1.o` is used on system that support constructors and destructors (functions called before and after main and exit). In this case main is treated like a normal function call.
 * `crt0.o` is used on systems that does not support constructors/destructors.
-
 
 ### .init_array
 
@@ -374,13 +373,13 @@ One option you have is to configure gcc with `--disable-initfini-array`.
 
 ## PIC: Position Independent Code
 
-* Is a body of machine code that, being placed somewhere in the primary memory, executes properly regardless of its absolute address. 
+* Is a body of machine code that, being placed somewhere in the primary memory, executes properly regardless of its absolute address.
 * PIC is commonly used for shared libraries, so that the same library code can be loaded in a location in each program address space where it will not overlap any other uses of memory (for example, other shared libraries).
 * PIC was also used on older computer systems lacking an MMU, so that the operating system could keep applications away from each other even within the single address space of an MMU-less system.
 
 * Position-independent code can be executed at any memory address without modification.
 * This **differs** from relocatable code, in which a link editor or program loader modifies a program before execution so it can be run **only** from a particular memory location.
-* Generating position-independent code is often the *default* behavior for compilers, but they may place restrictions on the use of some language features, such as disallowing use of absolute addresses (PIC **has** to use relative addressing). 
+* Generating position-independent code is often the *default* behavior for compilers, but they may place restrictions on the use of some language features, such as disallowing use of absolute addresses (PIC **has** to use relative addressing).
 * Instructions that refer directly to specific memory addresses sometimes execute faster, and **replacing** them with equivalent relative-addressing instructions may result in slightly slower execution, although modern processors make the difference practically negligible.
 
 ### More in-depth
@@ -391,11 +390,9 @@ Data references from position-independent code are usually made indirectly, thro
 
 Position independent functions accessing global data start by determining the **absolute** address of the GOT given their own **current program counter value**. This often takes the form of a **fake function call** in order to obtain the return value on stack (x86) or in a **special register** (PowerPC, SPARC, MIPS etc.), which can then be stored in a predefined standard register. Some processor architectures, such as the Motorola 68000, ARM and x86-64 allow referencing data by **offset** from the program counter. This is specifically targeted at making position-independent *code smaller, less register demanding and hence more efficient*.
 
-
 ## GOT: Global Offset Table
 
-To be populated.
-
+*To be populated.*
 
 ## Static, shared, dynamic libraries
 
@@ -416,8 +413,8 @@ To be populated.
 
 * the sizes, layout, and alignment of data types
 * the calling convention, which controls how functions' arguments are passed and return values retrieved;
-    * e.g. whether all parameters are passed on the stack or some are passed in registers, which registers are used for which function parameters
-    * whether the first function parameter passed on the stack is pushed first or last onto the stack
+  * e.g. whether all parameters are passed on the stack or some are passed in registers, which registers are used for which function parameters
+  * whether the first function parameter passed on the stack is pushed first or last onto the stack
 * how an application should make system calls to the operating system and, if the ABI specifies direct system calls rather than procedure calls to system call stubs, the system call numbers
 * in the case of a complete operating system ABI, the binary format of object files, program libraries and so on.
 

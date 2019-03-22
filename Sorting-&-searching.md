@@ -3,9 +3,9 @@
 * [Time complexity](#time-complexity)
 * [Sorts](#sorts)
 * [Searching](#searching)
-    * [Uniformed searches](#uninformed-searches)
-    * [Informed searches](#informed-searches)
-    * [Heuristics](#heuristics)
+  * [Uniformed searches](#uninformed-searches)
+  * [Informed searches](#informed-searches)
+  * [Heuristics](#heuristics)
 
 ## Definitions
 
@@ -28,6 +28,7 @@ Searching:
 ## Time complexity
 
 Useful links:
+
 * [Easy mode intro](https://discrete.gr/complexity/)
 * [Different complexities from Hackerrank](https://www.hackerearth.com/practice/basic-programming/complexity-analysis/time-and-space-complexity/tutorial/)
 * [Graphs visualized](http://bigocheatsheet.com/) - this actually shows what **tight bound** means graphically!
@@ -36,13 +37,13 @@ We basically only care about O(n) since it is more practical and easier to calcu
 
 |Asymptotic comparison operator| Explanation|
 |------------------------------|--------------------------------------------------------------|
-|o(n) - Small-O of n     | Asymptotic 'loose' upper bound - if we know a O(n) is **not** a tight bound, we can denote a o(n)|
-|O(n) - Big-O of n       | Asymptotic upper bound - can't be worse than this but can be *better*|
-|Θ(n) - Theta n          | Asymptotic tight bound - exactly the behaviour (graph is between constants - see Hackerrank link)|
-|Ω(n) - Big-Omega of n   | Asymptotic lower bound|
-|ω(n) - Small-Omega of n | Asymptotic 'loose' lower bound - similar to small-o of n|
+|`o(n)` - Small-O of n     | Asymptotic 'loose' upper bound - if we know a `O(n)` is **not** a tight bound, we can denote a `o(n)`|
+|`O(n)` - Big-O of n       | Asymptotic upper bound - can't be worse than this but can be *better*|
+|`Θ(n)` - Theta n          | Asymptotic tight bound - exactly the behaviour (graph is between constants - see Hackerrank link)|
+|`Ω(n)` - Big-Omega of n   | Asymptotic lower bound|
+|`ω(n)` - Small-Omega of n | Asymptotic 'loose' lower bound - similar to small-o of n|
 
-To determine if a bound is tight, we have to compare O(n) and Θ(n). If O(n) > Θ(n), then we say the **bound is not tight** and can generally speaking, replace O(n) with o(n).
+To determine if a bound is tight, we have to compare `O(n)` and `Θ(n)`. If `O(n)` > `Θ(n)`, then we say the **bound is not tight** and can generally speaking, replace `O(n)` with `o(n)`.
 
 For example, we have Θ(n) and O(n<sup>2</sup>) for a given algorithm, we can determine that the bound is not tight and can denote o(n<sup>2</sup>).
 
@@ -53,7 +54,6 @@ For example, we have Θ(n) and O(n<sup>2</sup>) for a given algorithm, we can de
   * i.e. 1.5n<sup>2</sup> + 3n + 10 = O(n<sup>2</sup>)
 * **All** logarithmic function are in the same class **O(log(n))**
   * i.e. O(log<sub>2</sub>(n)) = O(log<sub>3</sub>(n)) as log<sub>b</sub>(a) * log<sub>a</sub>(n) = log<sub>b</sub>(n)
-
 
 |Big-O      | Term | Explanation                                                                  |
 |----------|------|-----------------------------------------------------------------------|
@@ -84,52 +84,52 @@ Amortized analysis from [Wikipedia](https://en.wikipedia.org/wiki/Amortized_anal
 
 > **Aggregate** analysis determines the upper bound `T(n)` on the total cost of a sequence of n operations, then calculates the amortized cost to be `T(n) / n.`
 
-> The **accounting** method is a form of aggregate analysis which *assigns* to each operation an amortized cost which may differ from its actual cost. Early operations have an amortized cost higher than their actual cost, which accumulates a saved "credit" that pays for later operations having an amortized cost lower than their actual cost. 
+> The **accounting** method is a form of aggregate analysis which *assigns* to each operation an amortized cost which may differ from its actual cost. Early operations have an amortized cost higher than their actual cost, which accumulates a saved "credit" that pays for later operations having an amortized cost lower than their actual cost.
 > Because the credit begins at zero, the *actual cost of a sequence of operations equals the amortized cost minus the accumulated credit*. Because the credit is required to be *non-negative*, the amortized cost is an **upper bound on the actual cost**. Usually, many short-running operations accumulate such a credit in small increments, while rare long-running operations decrease it drastically.[4]
 
 >The **potential** method is a form of the accounting method where the saved credit is computed as a function (the "potential") of the state of the data structure. The amortized cost is the immediate cost plus the change in potential.
-
 
 ## Sorts
 
 * [Python implementation example](https://github.com/burrt/debian/blob/master/languages/python/sorts.py)
 
-| Sort       | Complexity          | Features                                             | Link| Description|
-| ---------- | ----------          | --------------------------------------------------   |-----|------------|
-|Bubble      | O(n<sup>2</sup>)    | * Comparison   <br> * Adaptive     <br> * Stable <br> * In-place |[Wikipedia](https://en.wikipedia.org/wiki/Bubble_sort)|* Really simple, it just compares adjacent pairs in the array.<br>* Repeat this `n` times.|
-|Insertion   | O(n<sup>2</sup>)    | * Adaptive     <br> * Stable       <br> * In-place         |[Wikipedia](https://en.wikipedia.org/wiki/Insertion_sort)|* Compares a value in the list iteratively and places it in order - compares values to its left.<br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc.|
-|Selection   | O(n<sup>2</sup>)    | * Non-adaptive <br> * Stability depends   <br> * In-place  |[Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)|* Keeps track of the current minimum index/value in the array.<br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.|
-|Merge       | O(nlog(n))          | * Non-adaptive <br> * Unstable   <br> * In-place         ||* Splits the array into sub-arrays, then recursively sorts and merges the sub-arrays.|
-|Heap        | O(nlog(n))          | * Non-adaptive <br> * Unstable   <br> * In-place         |||
-|Quick       | O(nlog(n))          | * Adaptive     <br> * Stability depends                  |[Wikipedia](https://en.wikipedia.org/wiki/Quicksort)|* Makes use of pivots and applies divide and conquer strategy to sort.|
+| Sort      | Complexity       | Features                                                         | Link                                                      | Description                                                                                                                                                                                                    |
+|-----------|------------------|------------------------------------------------------------------|-----------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Bubble    | O(n<sup>2</sup>) | * Comparison   <br> * Adaptive     <br> * Stable <br> * In-place | [Wikipedia](https://en.wikipedia.org/wiki/Bubble_sort)    | * Really simple, it just compares adjacent pairs in the array.<br>* Repeat this `n` times.                                                                                                                     |
+| Insertion | O(n<sup>2</sup>) | * Adaptive     <br> * Stable       <br> * In-place               | [Wikipedia](https://en.wikipedia.org/wiki/Insertion_sort) | * Compares a value in the list iteratively and places it in order - compares values to its left.<br>* i.e. it will start at index 1, compare with index 0 - (swap)?, index 2 compares with 1..0 - (swap)? etc. |
+| Selection | O(n<sup>2</sup>) | * Non-adaptive <br> * Stability depends   <br> * In-place        | [Wikipedia](https://en.wikipedia.org/wiki/Selection_sort) | * Keeps track of the current minimum index/value in the array.<br>* If the next values in the array are smaller, we swap - but only after traversing the RHS of the array.                                     |
+| Merge     | O(nlog(n))       | * Non-adaptive <br> * Unstable   <br> * In-place                 |                                                           | * Splits the array into sub-arrays, then recursively sorts and merges the sub-arrays.                                                                                                                          |
+| Heap      | O(nlog(n))       | * Non-adaptive <br> * Unstable   <br> * In-place                 |                                                           |                                                                                                                                                                                                                |
+| Quick     | O(nlog(n))       | * Adaptive     <br> * Stability depends                          | [Wikipedia](https://en.wikipedia.org/wiki/Quicksort)      | * Makes use of pivots and applies divide and conquer strategy to sort.                                                                                                                                         |
 
 ### Quick sort
 
 A few useful links:
+
 * [Partition comparison](https://cs.stackexchange.com/questions/11458/quicksort-partitioning-hoare-vs-lomuto)
 
 ## Searching
 
 Two different types:
+
 * [Uninformed searches](#uninformed-searches) can only distinguish goal states from non-goal states.
 * [Informed searches](#informed-searches) search strategies use heuristics to try to get 'closer' to the goal using a heuristic.
 
 Time and space complexity are measured in terms of:
+
 * `b` – maximum branching factor of the search tree
 * `d` – depth of the least-cost/optimal/shallowest solution
 * `m` – maximum depth of the state space (may be infinite)
 
-
-
 ## Uninformed searches
 
 Examples:
+
 * [Uniform Cost Search](#uniform-cost-search)
 * [Breadth First Search](#breadth-first-search)
 * [Depth First Search](#depth-first-search)
 * [Depth Limited Search](#depth-first-search-limited)
 * [Iterative Deepening Search](#iterative-deepening-search)
-
 
 ### Uniform Cost Search
 
@@ -138,13 +138,12 @@ Examples:
 * Once the queue of **un-discovered** nodes have been popped.
 * C<sup>∗</sup> = cost of optimal solution.
 
-| Attribute  | Explanation                                                                     |
-|------------|---------------------------------------------------------------------------------|
-|Complete    | Yes, if `b` is finite and step cost  for some                         |
-|Time        | O(b<sup>⌈C∗/e⌉</sup>) where , and assume every action costs at least ε |
-|Space       | O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) where b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**. <br> Or in other words, this reduces to BFS if paths are equal.             |
-|Optimal     |  **Yes**, it will always find the shortest-distance path.             |
-
+| Attribute | Explanation                                                                                                                                                                           |
+|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Complete  | Yes, if `b` is finite and step cost  for some                                                                                                                                         |
+| Time      | O(b<sup>⌈C∗/e⌉</sup>) where , and assume every action costs at least `ε`                                                                                                                |
+| Space     | O(b<sup>⌈C<sup>∗</sup>/e⌉</sup>) where b<sup>⌈C<sup>∗</sup>/e⌉</sup> = b<sup>d</sup> if **all step costs are equal**. <br> Or in other words, this reduces to BFS if paths are equal. |
+| Optimal   | **Yes**, it will always find the shortest-distance path.                                                                                                                              |
 
 ### Breadth First Search
 
@@ -156,13 +155,13 @@ Difference with DFS:
 
 In order words, neighbour nodes can be added to the visited queue as well even it if hasn't been visited - this is actually an optimisation as it removes duplicated nodes on the unvisited fifo.
 
-| Attribute  | Explanation                                                                     |
-|------------|---------------------------------------------------------------------------------|
-| Complexity |**Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite).                                                                       |
-| Time       | **O(b<sup>d</sup>)**                                                                          |
-| Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`          |
-| Optimal    | **Yes**, but **only** if all actions have the same cost - so if you had weighted edges.       |
-|Other       | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!** |
+| Attribute  | Explanation                                                                                                                                    |
+|------------|------------------------------------------------------------------------------------------------------------------------------------------------|
+| Complexity | **Yes**. The shallowest goal must be at some fixed depth `d` . It will be found before any deeper nodes are expanded (assuming `b` is finite). |
+| Time       | **O(b<sup>d</sup>)**                                                                                                                           |
+| Space      | **O(b<sup>d</sup>)**: keeps every node in memory; generate all nodes up to level `d`                                                           |
+| Optimal    | **Yes**, but **only** if all actions have the same cost - so if you had weighted edges.                                                        |
+| Other      | **Space** is the big problem for Breadth-First Search; it grows exponentially with **depth!**                                                  |
 
 ### Depth First Search
 
@@ -175,28 +174,24 @@ Difference with BFS:
 
 In other words, it cannot mark a node as visited like in BFS until it has been popped off the stack.
 
-| Attribute  | Explanation                                                  |
-|------------|--------------------------------------------------------------|
-|Complete    | **No!** Fails in infinite depth spaces, spaces with loops; modify to avoid repeated by keeping track of visited states. |
-|Time        | **O(b<sup>m</sup>)** - terrible if `m` is much larger than `d` but if solutions are **dense**, may be much faster than breadth-first                                                   |
-|Space       | **O(bm)**, i.e. linear space!                                 |
-|Optimal     | **No**, can find sub-optimal solutions first                  |
-
-
+| Attribute | Explanation                                                                                                                          |
+|-----------|--------------------------------------------------------------------------------------------------------------------------------------|
+| Complete  | **No!** Fails in infinite depth spaces, spaces with loops; modify to avoid repeated by keeping track of visited states.              |
+| Time      | **O(b<sup>m</sup>)** - terrible if `m` is much larger than `d` but if solutions are **dense**, may be much faster than breadth-first |
+| Space     | **O(bm)**, i.e. linear space!                                                                                                        |
+| Optimal   | **No**, can find sub-optimal solutions first                                                                                         |
 
 ### Depth First Search (limited)
 
 * Expands nodes like Depth First Search but imposes a cutoff on the maximum depth of path - `k`.
 * How to pick a good limit?
 
-| Attribute  | Explanation                                                                    |
-|------------|--------------------------------------------------------------------------------|
-|Complete    | **Yes** - no infinite loops anymore, don't need to keep track of visited nodes |
-|Time        | **O(b<sup>k</sup>)** where `k` is the depth limit                              |
-|Space       | **O(bk)** i.e. linear space similar to DFS                                     |
-|Optimal     | **No**, can find sub optimal solutions first                                   |
-
-
+| Attribute | Explanation                                                                    |
+|-----------|--------------------------------------------------------------------------------|
+| Complete  | **Yes** - no infinite loops anymore, don't need to keep track of visited nodes |
+| Time      | **O(b<sup>k</sup>)** where `k` is the depth limit                              |
+| Space     | **O(bk)** i.e. linear space similar to DFS                                     |
+| Optimal   | **No**, can find sub optimal solutions first                                   |
 
 ### Iterative Deepening Search
 
@@ -221,13 +216,12 @@ In other words, it cannot mark a node as visited like in BFS until it has been p
 * It is an informed search but is greedy!
 * It almost functions like UCS but uses a heuristic instead.
 
-| Attribute  | Explanation                                            |
-|------------| -------------------------------------------------------|
-|Complete    | **No** - like DFS, need to keep track of visited nodes |
-|Time        | **O(b<sup>m</sup>)**                                   |
-|Space       | **O(b<sup>m</sup>)** i.e. linear space similar to DFS  |
-|Optimal     | **No**, greedy for a reason                            |
-
+| Attribute | Explanation                                            |
+|-----------|--------------------------------------------------------|
+| Complete  | **No** - like DFS, need to keep track of visited nodes |
+| Time      | **O(b<sup>m</sup>)**                                   |
+| Space     | **O(b<sup>m</sup>)** i.e. linear space similar to DFS  |
+| Optimal   | **No**, greedy for a reason                            |
 
 ### A* Search
 
@@ -239,13 +233,12 @@ In other words, it cannot mark a node as visited like in BFS until it has been p
 * Space or memory can be an issue.
 * There are other `h(n)` to use to make it more optimal e.g. Manhattan, Misplaced, Euclidean.
 
-| Attribute  | Explanation                                                               |
-|------------|----------------------------------------------------------------------------|
-|Complete    | Yes – unless there are infinitely many nodes with **f(n) ≤ C<sup>*</sup>** |
-|Time        | Number of nodes for which **f(n) ≤ C<sup>*</sup>** (exponential)           |
-|Space       | O(b<sup>d</sup>)                                                           |
-|Optimal     | Yes - assuming `h(n)` is admissible                                        |
-
+| Attribute | Explanation                                                                |
+|-----------|----------------------------------------------------------------------------|
+| Complete  | Yes – unless there are infinitely many nodes with **f(n) ≤ C<sup>*</sup>** |
+| Time      | Number of nodes for which **f(n) ≤ C<sup>*</sup>** (exponential)           |
+| Space     | O(b<sup>d</sup>)                                                           |
+| Optimal   | Yes - assuming `h(n)` is admissible                                        |
 
 ### Iterative Deepening A* Search
 
@@ -254,12 +247,12 @@ In other words, it cannot mark a node as visited like in BFS until it has been p
   * This threshold - like IDS, increases iteratively.
 * IDA* is asymptotically as efficient as A* for domains where the number of states grows exponentially.
 
-| Attribute  | Explanation                                                                |
-|------------|----------------------------------------------------------------------------|
-|Complete    | **Yes** – unless there are infinitely many nodes with f(n) ≤ C<sup>*</sup> |
-|Time        | Number of nodes for which f(n) ≤ C<sup>*</sup> (exponential)               |
-|Space       | Exponential - keeps all nodes is memory                                    |
-|Optimal     | **Yes** - assuming `h(n)` is admissible                                    |
+| Attribute | Explanation                                                                |
+|-----------|----------------------------------------------------------------------------|
+| Complete  | **Yes** – unless there are infinitely many nodes with f(n) ≤ C<sup>*</sup> |
+| Time      | Number of nodes for which f(n) ≤ C<sup>*</sup> (exponential)               |
+| Space     | Exponential - keeps all nodes is memory                                    |
+| Optimal   | **Yes** - assuming `h(n)` is admissible                                    |
 
 ### Alpha-Beta search
 
@@ -270,26 +263,27 @@ I actually think this algorithm is magic - it's so awesome!
 * Instead of traversing all decisions of a Minmax **O(b<sup>d</sup>)**, alpha-beta effectively prunes unnecessary decisions from the search by 'intuition'.
 
 Basic steps:
+
 * Each level alternate between MIN/MAX.
 * Do a depth first traversal until you hit the leaves.
 * Recursively traverse the tree and return the values up to the upper level.
 * Depending on the previous *alpha* and *beta* values - we can skip a whole subtree.
 
-
 ## Heuristics
 
 Some of them include:
+
 * Straight line distance
 * Manhattan
-* Diagonal 
-* Euclidean 
+* Diagonal
+* Euclidean
 * Breaking ties
 
 I think [this website](http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html) will summarise heuristics far better than I can.
 
 ### Straight line distance
 
-```
+```c
 D = sqrt((x1 - x2)**2 + (y1 - y2)**2)
 ```
 
@@ -297,14 +291,14 @@ D = sqrt((x1 - x2)**2 + (y1 - y2)**2)
 
 For your typical 4 move heuristic (N, S, E, W).
 
-```
+```python
 # http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html
 function heuristic(node) =
     dx = abs(node.x - goal.x)
     dy = abs(node.y - goal.y)
     return D * (dx + dy)
 ```
+
 ### Breaking ties
 
 Basically when the search needs to decide upon two or more paths to search but they are both **equal** cost, we can introduce a bias in the path cost algorithm. This may break a heuristic being admissible - read the link for further explanation.
-

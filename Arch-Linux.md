@@ -63,10 +63,66 @@ gtk-font-name = DejaVu Sans 11
   * Chromium Settings had `DejaVu Sans` set by default.
 * Make sure to check if you're using a `GTK` or `GNOME` theme and what its font defaults are.
 
+## Installing on a VM
+
+For VMware workstation, some has documented the steps well.
+
+* Change the boot options on the VM to EFI before booting
+Follow this guide - [installing ArchLinux on VMware workstation](#https://chaseafterstart.github.io/#installing_arch_linux_on_vmware_workstation)
+* Pay close attention when making the partition types: Microsoft Basic Data and Linux Filesystem
+* Before executing `pacstrap` - remember to update your **mirrorlist** with a pacman mirrorlist generator
+
+### VMware Tools
+
+Useful for input peripherals and having the screen resolution auto adjust.
+
+#### Windows resizing
+
+```bash
+# install open-vm-tools and not the official tools
+pacman -S open-vm-tools
+
+# some reports necessary
+pacman -S gtkmm3
+
+# potentially others
+pacman -S gtk2 gtkmm
+
+# check status vmtoolsd is enabled and running
+systemctl enable vmtoolsd
+systemctl start vmtoolsd
+```
+
+##### Last resort
+
+Edit the `mkinitcpio.conf` file:
+
+```conf
+/etc/mkinitcpio.conf
+MODULES="vsock vmw_vsock_vmci_transport vmw_balloon vmw_vmci vmwgfx"
+```
+
+And then run:
+
+```bash
+mkinitcpio -p linux
+reboot
+```
+
 ## Installation tips
 
 * A few issues I had when installing Arch Linux for the ASUS Zenbook UX303LB-C4028H
 * *Sorry for those thinking this was an installation guide - I didn't doc my steps before when I had so many issues with the official guide.*
+
+### Partitioning
+
+* When partitioning with `fdisk -l`
+  * `fdisk /dev/sda/`
+  * **Don't** include the number!
+* When partitioning with `cfdisk`
+  * Pay attention to the partition types as well
+* When partitioning an EFI type, use:
+  * `mkfs.fat -F32 /dev/sdb1`
 
 ### Getting some GUI
 
@@ -80,7 +136,7 @@ pacman -S xorg-xinit
 
 # if you have command not found errors
 pacman -S xterm
-pacman -S i3-wm
+pacman -S i3-wm i3status dmenu
 
 # if you don't have any fonts installed - i3 might look weird
 pacman -S ttf-dejavu
@@ -89,17 +145,14 @@ pacman -S ttf-dejavu
 startx /usr/bin/i3
 ```
 
-### Partitioning
+### Configuring X11
 
-* When partitioning with `fdisk -l`
-  * `fdisk /dev/sda/`
-  * **Don't** include the number!
-* When partitioning with `cfdisk`
-  * Pay attention to the partition types as well
-* When partitioning an EFI type, use:
-  * `mkfs.fat -F32 /dev/sdb1`
+```bash
+# if it doesn't exist
+cp /etc/X11/xinit/xinitrc ~/.xinitrc
+```
 
-### Hotkey issues
+### Hotkey issues for laptops
 
 * Install `acpilight` from AUR
 * Not all the steps, it you're using `i3` as a WM, use its `bindsym` features to adjust `sys/proc`
@@ -127,18 +180,10 @@ systemctl start getty@tty1.service
 
 ```bash
 if [[ -z $DISPLAY ]] && [[ $(tty) = /dev/tty1 ]]; then
- exec startx
+  exec startx /usr/bin/i3
 fi
 ```
 
-### Installing on a VM
-
-For VMware workstation, some has documented the steps well.
-
-* Change the boot options on the VM to EFI before booting
-Follow this guide - [installing ArchLinux on VMware workstation](#https://chaseafterstart.github.io/#installing_arch_linux_on_vmware_workstation)
-* Pay close attention when making the partition types: Microsoft Basic Data and Linux Filesystem
-* Before executing `pacstrap` - remember to update your mirrorlist with a pacman mirrorlist generator
 
 ## Basics
 

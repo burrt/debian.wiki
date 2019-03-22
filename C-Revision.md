@@ -1,9 +1,9 @@
 # Contents
 
 * [Basics](#basics)
-    * [printf](#printf)
-    * [static](#static)
-    * [enum](#enum)
+  * [printf](#printf)
+  * [static](#static)
+  * [enum](#enum)
 * [Stack & heap](#stack-and-heap)
 * [Operator precedence](#operator-precedence)
 
@@ -12,11 +12,11 @@
 [I agreed with most of what was said here](https://users.ece.cmu.edu/~eno/coding/CCodingStandard.html#formatting)
 
 Summary:
-* 79 column rule
+
+* 79 column rule (nope...)
 * `_` delimiter
 * `g_` prefix for globals
 * UPPERCASE for `enum`, `#define`
-
 
 ## Basics
 
@@ -35,9 +35,9 @@ int num_elements = sizeof(arr)/sizeof(arr[0]);  // total_size/element_size
 strncpy(p3, p2, sizeof(p1)-1); // strncpy doesn't auto NULL terminate
 
 // ternary operator
-// boolean_expr ? true : false;  
+// boolean_expr ? true : false;
 int x = (true)
-        ? 1 
+        ? 1
         : 2;
 ((i < 3) ? i : j) = 7;  // more confusing example up example
 (false) ? printf("Always false!\n")
@@ -53,11 +53,10 @@ int x = (true)
 * `%.10s`:  prints the string, but print only 10 characters of the string.
 * `%-10s`: prints the string, but prints at least 10 characters. If the string is smaller “whitespace” is added at the end.
 
-
 ### static
 
-- A `static` variable **inside** a function keeps its value between invocations.
-- A `static` **global** variable or a function is "seen" only in the file it's declared in
+* A `static` variable **inside** a function keeps its value between invocations.
+* A `static` **global** variable or a function is "seen" only in the file it's declared in
 
 ```c
 void foo() {
@@ -114,7 +113,7 @@ void *foo(int **second_array) {
 
     // malloc a second array using the reference passed in
     // note: de-referencing  will point to the original pointer!
-    *second_array = (int *)malloc(sizeof(int)*10); 
+    *second_array = (int *)malloc(sizeof(int)*10);
 
     // casting as (void *) can be useful for allocating
     // memory for 'generic' types
@@ -128,7 +127,7 @@ int main(int argc, char **argv) {
     // don't declare super large variables here
     // also malloc'ing memory allows it to survive the life cycle
     // of this function - useful for nested functions
-    int stack_var = 10;               
+    int stack_var = 10;
 
     int *reference_pointer;  // we want to obtain a array of ints
     foo(&reference_pointer); // so we pass by reference
@@ -153,13 +152,13 @@ int k = i++;  // k == 11
 
 |Precedence | Operator        |Description                           | Associativity|
 |-----------|-----------------|--------------------------------------|--------------|
-|2          |`a++` `a--`      |Suffix/postfix increment and decrement| Left-Right
+|2          |`a++` `a--`      |Suffix/postfix increment and decrement| Left-Right |
 |           |`type()` `type{}`|Functional cast                       |
 |           |`a()`            |Function call                         |
 |           |`a[]`            |Subscript                             |
 |           |`.` `->`         |Member access                         |
-|3	    |`++a` `--a`      |Prefix increment and decrement        | Right-to-left
-|           |`+a` `-a`        |Unary plus and minus                  |  
+|3          |`++a` `--a`      |Prefix increment and decrement        | Right-to-left|
+|           |`+a` `-a`        |Unary plus and minus                  |
 |           |`!` `~`          |Logical NOT and bitwise NOT           |
 |           |`(type)`         |C-style cast                          |
 |           |`*a`             |Indirection (dereference)             |
@@ -167,7 +166,7 @@ int k = i++;  // k == 11
 |           |`sizeof`         |Size-of<sup>**1**</sup>               |
 |           |`new` `new[]`    |Dynamic memory allocation             |
 |           |`delete` `delete[]`|Dynamic memory deallocation           |
-|4          |`.*` `->* `      |Pointer-to-member                     |Left-to-right
+|4          |`.*` `->* `      |Pointer-to-member                     |Left-to-right|
 |5          |`a*b` `a/b` `a%b`|Multiplication, division, and remainder|
 |6          |`a+b` `a-b`      |Addition and subtraction              |
 |7          |`<<` `>>`        |Bitwise left shift and right shift    |
@@ -179,26 +178,27 @@ int k = i++;  // k == 11
 |12         |`\|`             |Bitwise OR (inclusive or)             |
 |13         |`&&`             |Logical AND                           |
 |14         |`\|\|`           |Logical OR                            |
-|15         |`a ? b : c`      |Ternary conditional<sup>**2**</sup>   |Right-to-left
+|15         |`a ? b : c`      |Ternary conditional<sup>**2**</sup>   |Right-to-left|
 |           |`throw`          |throw operator                        |
 |           |`=`              |Direct assignment (provided by default for C++ classes)  |
 |           |`+=` `-=`        |Compound assignment by sum and difference                |
 |           |`*=` `/=` `%=`   |Compound assignment by product, quotient, and remainder  |
 |           |`<<=` `>>=`      |Compound assignment by bitwise left shift and right shift|
 |           |`&=` `^=` `\|=`  |Compound assignment by bitwise AND, XOR, and OR          |
-|16         |`,`              |Comma                                  |Left-to-right
+|16         |`,`              |Comma                                  |Left-to-right    |
 
 * **<sup>1</sup>**: The operand of `sizeof` can't be a C-style type cast: the expression `sizeof (int) * p` is unambiguously interpreted as `(sizeof(int)) * p`, but **not** `sizeof((int)*p)`.
 * **<sup>2</sup>**: The expression in the middle of the conditional operator (between ? and :) is parsed as if **parenthesized**: its precedence relative to `?:` is **ignored**.
 
-#### Associativity
+### Associativity
 
 Operators that have the same precedence are bound to their arguments in the direction of their associativity.
 
 For example the expressions:
-* `a = b = c` is parsed as `a = (b = c)` and **not** as `(a = b) = c` because of *right-to-left* associativity of assignment. 
+
+* `a = b = c` is parsed as `a = (b = c)` and **not** as `(a = b) = c` because of *right-to-left* associativity of assignment.
 * `a + b - c` is parsed as `(a + b) - c` and **not** as `a + (b - c)` because of *left-to-right* associativity of addition and subtraction.
 
-Associativity specification is redundant for unary operators and is only shown for completeness: unary prefix operators always associate right-to-left `(delete ++*p is delete(++(*p)))` and unary postfix operators always associate left-to-right `(a[1][2]++ is ((a[1])[2])++)`. 
+Associativity specification is redundant for unary operators and is only shown for completeness: unary prefix operators always associate right-to-left `(delete ++*p is delete(++(*p)))` and unary postfix operators always associate left-to-right `(a[1][2]++ is ((a[1])[2])++)`.
 
 Note that the associativity is meaningful for member access operators, even though they are grouped with unary postfix operators: `a.b++` is parsed `(a.b)++` and **not** `a.(b++)`.

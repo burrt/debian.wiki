@@ -117,7 +117,6 @@ func main() {
 s := "go is interesting"  // double quotes matter!
 fmt.Printf("Type: %T, val: %v\n", 100, 100)
 fmt.Printf("Type: %T, without quotes: %v, with quotes: %q\n", s, s, s)
-// %g
 ```
 
 ### Slices
@@ -169,7 +168,6 @@ b = b[:cap(b)] // len(b)=5, cap(b)=5
 b = b[1:]      // len(b)=4, cap(b)=4
 
 ```
-
 
 ### Defers
 

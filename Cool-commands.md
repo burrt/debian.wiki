@@ -1,9 +1,9 @@
-
-#### grep & find
+## Finding stuff
 
 There's too many cool things with `grep` so I'll have to limit this, also heard `Ag` is interesting as well.
 
 Flags to take note of:
+
 * `-r`: recursive
 * `-n`: line numbers
 * `-i`: case insensitive
@@ -12,23 +12,25 @@ Flags to take note of:
 * `-w`: whole word match
 
 ```bash
-egrep -irn "^hello.*" --exclude-dir=".*"  # exclude .directories
-egrep -irn "hello$" --include=\*.{py,}    # that trailing comma is important!
+egrep -irn "^hello.*" --exclude-dir=".*"    # exclude .directories
+egrep -irn "hello$" --include=\*.{py,}      # that trailing comma is important!
+egrep -i '^(COMP[29]041).*(\|F$)'           # standard cool regex
 
-find . -name CASE_SENSITIVE_FILENAME      # other tricks that I don't know
+git grep -iE '(events).*'                   # ignore case, extended regex
+git grep -iIE '(events)[a-z]*' -- '*.cs'    # only include .cs files
+
+find . -name CASE_SENSITIVE_FILENAME        # other tricks that I don't know
 find . -name "*.jg" | grep -i "wallpaper"
 ```
 
-### Misc commands
+## Misc commands
 
 ```bash
 wc -l                               # word count, I always forget this one
-egrep -i '^(COMP[29]041).*(\|F$)'   # standard cool regex
 cut -d '|' -f2 file | sort | uniq   # -d delimiter, -f2 'group' and stuff
 ```
 
-
-### Hexdump etc.
+## Memory related
 
 ```bash
 xxd -i file                 # will print output of file as a hex array in C!
