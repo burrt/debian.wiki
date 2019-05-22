@@ -1,4 +1,4 @@
-# Home
+**This wiki is no longer up to date** - please see https://burrt.github.io/compsci-docs/.
 
 A bunch of random stuff that's handy every now and then.
 
