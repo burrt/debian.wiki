@@ -81,3 +81,10 @@ Then you can mount it by:
 ```bash
 $ mount -t cifs -o username=shared //nas/public /mnt/nas
 ```
+
+### Intel NUC
+
+Running Ubuntu 20.04 on the BXNUC10I5FNH4, the iwlwifi crashes and when no display/peripherals were connected, a hard shutdown was necessary.
+
+* [NixOS wilwifi](https://github.com/NixOS/nixpkgs/issues/40091)
+* [iwlwifi bugzilla](https://bugzilla.kernel.org/show_bug.cgi?id=172431)
