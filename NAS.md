@@ -88,3 +88,6 @@ Running Ubuntu 20.04 on the BXNUC10I5FNH4, the iwlwifi crashes and when no displ
 
 * [NixOS wilwifi](https://github.com/NixOS/nixpkgs/issues/40091)
 * [iwlwifi bugzilla](https://bugzilla.kernel.org/show_bug.cgi?id=172431)
+
+Used Ethernet instead and no problems occurred thereafter.
+
