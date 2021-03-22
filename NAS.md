@@ -2,7 +2,7 @@
 
 Some scribbles on setting up and running a SAMBA NAS on something like a Raspberry Pi.
 
-See [Ubunutu - setting up SAMBA](https://ubuntu.com/tutorials/install-and-configure-samba#1-overview).
+See [Ubuntu - setting up SAMBA](https://ubuntu.com/tutorials/install-and-configure-samba#1-overview).
 
 ### User management
 
