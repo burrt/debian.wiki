@@ -1,23 +1,23 @@
 # Essentials
 
-* IAM user: gchoy
-* Account ID: 398018169858
+* **IAM user**: gchoy
+* **Account ID**: 398018169858
 
 ## Networking
 
-VPC ID: 
-VPC CIDR: 10.0.0.0/16
+* **VPC ID**: vpc-0e505bbfc0084b071
+* **VPC CIDR**: 10.0.0.0/16
 
-Proposed networking:
+### Subnets
 
-| **Type**        | **CIDR Block**    | **Purpose**                     |**Name**|
+| **Type**        | **CIDR Block**    | **ARN**                     |**Name**|
 |-----------------|-------------------|---------------------------------|---|
-| Public Subnet 1 | 10.0.1.0/24       | Public resources in AZ 1        ||
-| Public Subnet 2 | 10.0.2.0/24       | Public resources in AZ 2        ||
+| `main-subnet-public1-ap-southeast-2a` | 10.0.1.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-032489051af339b0f`        ||
+| `main-subnet-public2-ap-southeast-2b` | 10.0.2.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-09936b1d99c57b6cf`        ||
 | Reserved        | 10.0.3.0/24       | Future public resources         ||
-| Private Subnet 1| 10.0.10.0/24      | Private resources in AZ 1       ||
-| Private Subnet 2| 10.0.11.0/24      | Private resources in AZ 2       ||
-| Reserved        | 10.0.20.0/24      | Database subnet        ||
+| `main-subnet-private1-ap-southeast-2a`| 10.0.10.0/24      | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-0803188b621d8cfda`       ||
+| `main-subnet-private2-ap-southeast-2b`| 10.0.11.0/24      | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-04b5c4d447795d6f9`       ||
+| Reserved        | 10.0.20.0/24      | Future database subnet        ||
 
 The idea to split the IP blocks into large, obvious blocks so that they can be easily distinguished.
 
