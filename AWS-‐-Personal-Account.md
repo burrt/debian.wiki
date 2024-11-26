@@ -3,10 +3,13 @@
 * **IAM user**: `gchoy`
 * **Account ID**: `398018169858`
 
+Since AWS IDs may change on TF updates, the use of names is preferred here.
+
 ## Networking
 
 * **VPC ID**: `vpc-`
-* **VPC CIDR**: `10.0.0.0/16`
+* **VPC CIDR (ipv4)**: `10.0.0.0/16`
+* ipv6 is auto assigned
 
 ### Subnets
 
