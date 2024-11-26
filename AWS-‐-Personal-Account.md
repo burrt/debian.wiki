@@ -10,14 +10,14 @@
 
 ### Subnets
 
-| **Name**        | **CIDR Block**    | **ARN**                     |**ARN**|
-|-----------------|-------------------|---------------------------------|---|
-| `main-subnet-public1-ap-southeast-2a` | 10.0.1.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-032489051af339b0f`        ||
-| `main-subnet-public2-ap-southeast-2b` | 10.0.2.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-09936b1d99c57b6cf`        ||
-| Reserved        | 10.0.3.0/24       | Future public resources         ||
-| `main-subnet-private1-ap-southeast-2a`| 10.0.10.0/24      | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-0803188b621d8cfda`       ||
-| `main-subnet-private2-ap-southeast-2b`| 10.0.11.0/24      | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-04b5c4d447795d6f9`       ||
-| Reserved        | 10.0.20.0/24      | Future database subnet        ||
+| **Name**        | **CIDR Block**    | **ARN**                     |
+|-----------------|-------------------|---------------------------------|
+| `main-subnet-public1-ap-southeast-2a` | 10.0.1.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-032489051af339b0f`        |
+| `main-subnet-public2-ap-southeast-2b` | 10.0.2.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-09936b1d99c57b6cf`        |
+| Reserved        | 10.0.3.0/24       | Future public resources         |
+| `main-subnet-private1-ap-southeast-2a`| 10.0.10.0/24      | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-0803188b621d8cfda`       |
+| `main-subnet-private2-ap-southeast-2b`| 10.0.11.0/24      | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-04b5c4d447795d6f9`       |
+| Reserved        | 10.0.20.0/24      | Future database subnet        |
 
 The idea to split the IP blocks into large, obvious blocks so that they can be easily distinguished.
 
@@ -37,6 +37,10 @@ Essentially virtual firewalls.
 Spin up a tiny EC2 instance to serve as a jump host in the public subnet. Apply a security group to the EC2 for it to allow public -> private subnet access, IAM roles/permissions for other AWS services, and then finally SSH port forwarding.
 
 Use an AWS Elastic IP (static).
+
+* Amazon Linux - some gimped down crap
+* Install redis-cli: `sudo dnf install redis6.aarch64`
+* Connect: `redis6-cli -h shared-cache-cluster.m18jqs.0001.apse2.cache.amazonaws.com`
 
 # Resources
 
