@@ -1,12 +1,12 @@
 # Essentials
 
-* **IAM user**: gchoy
-* **Account ID**: 398018169858
+* **IAM user**: `gchoy`
+* **Account ID**: `398018169858`
 
 ## Networking
 
-* **VPC ID**: vpc-0e505bbfc0084b071
-* **VPC CIDR**: 10.0.0.0/16
+* **VPC ID**: `vpc-`
+* **VPC CIDR**: `10.0.0.0/16`
 
 ### Subnets
 
@@ -36,7 +36,20 @@ Essentially virtual firewalls.
 
 Spin up a tiny EC2 instance to serve as a jump host in the public subnet. Apply a security group to the EC2 for it to allow public -> private subnet access, IAM roles/permissions for other AWS services, and then finally SSH port forwarding.
 
+* Security groups
+  * `` - Inbound SSH from laptop IP
+  * `` - Outbound TCP 6379 to Redis cluster
+
+
+|Rules|Name|
+|---|---|
+|ec2-jump-box-ssh-sg|Inbound SSH 22, laptop IP                         |
+|ec2-jump-box-ssh-sg|Outbound All traffic, ipv4: 0.0.0.0/0, ipv6: ::/0 |
+|redis-in-traffic-sg|Inbound TCP Port 6379.                            |
+
 Use an AWS Elastic IP (static).
+
+Dev steps:
 
 * SSH: `ssh -i "aws-ec2.pem" ec2-user@52.62.129.136`
 * Amazon Linux - some gimped down crap
@@ -48,6 +61,8 @@ Use an AWS Elastic IP (static).
 ## ElastiCache
 
 * Deployed to the private subnet group: ``
+* Security group: ``
+  * source: EC2 Jump box inbound traffic on TCP 6379
 * The purpose of a subnet group is if you want it to span multiple availability zones potentially. 
 
 Don't mix private and public subnets?
@@ -55,6 +70,11 @@ Don't mix private and public subnets?
 ## API Gateway
 
 Doesn't need a VPC?
+
+## Lambda
+
+* Lambdas are built and tested in GitHub Actions, however, are not deployed anymore to AWS
+* The build binaries are zipped, and used by terraform to deploy (file hash is checked)
 
 # Authentication
 
@@ -64,9 +84,10 @@ Doesn't need a VPC?
 * IAM Role: `arn:aws:iam::398018169858:role/HcpTerraformRole`
 * The IAM policies attached would be quite extensive for any AWS services it deploys/manages
 * The IAM trust relationship defines the HCP Terraform OIDC configuration
+* [Setup guide for HCP Terraform](https://developer.hashicorp.com/terraform/tutorials/automation/github-actions)
 
 ## GitHub Actions Authenticating to AWS
 
-* Use OIDC provider
-* IAM Role: `[GitHubActionsRole](GitHubActionsRole`
+* Use [OIDC provider](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
+* IAM Role: `arn:aws:iam::398018169858:role/GitHubActionsRole`
 * The IAM policies only have Lambda deployments
