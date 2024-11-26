@@ -47,9 +47,26 @@ Use an AWS Elastic IP (static).
 
 ## ElastiCache
 
-Deploy a non-clustered Redis instance to <private subnet> but it may require a subnet group - can create a subnet group with just the single subnet. The purpose of a subnet group is if you want it to span multiple availability zones potentially. Don't mix private and public subnets?
+* Deployed to the private subnet group: ``
+* The purpose of a subnet group is if you want it to span multiple availability zones potentially. 
+
+Don't mix private and public subnets?
 
 ## API Gateway
 
 Doesn't need a VPC?
 
+# Authentication
+
+## HCP Terraform Authenticating to AWS
+
+* Use [OIDC provider](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/dynamic-provider-credentials/aws-configuration)
+* IAM Role: `arn:aws:iam::398018169858:role/HcpTerraformRole`
+* The IAM policies attached would be quite extensive for any AWS services it deploys/manages
+* The IAM trust relationship defines the HCP Terraform OIDC configuration
+
+## GitHub Actions Authenticating to AWS
+
+* Use OIDC provider
+* IAM Role: `[GitHubActionsRole](GitHubActionsRole`
+* The IAM policies only have Lambda deployments
