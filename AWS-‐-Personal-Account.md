@@ -10,7 +10,7 @@
 
 ### Subnets
 
-| **Type**        | **CIDR Block**    | **ARN**                     |**Name**|
+| **Name**        | **CIDR Block**    | **ARN**                     |**ARN**|
 |-----------------|-------------------|---------------------------------|---|
 | `main-subnet-public1-ap-southeast-2a` | 10.0.1.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-032489051af339b0f`        ||
 | `main-subnet-public2-ap-southeast-2b` | 10.0.2.0/24       | `arn:aws:ec2:ap-southeast-2:398018169858:subnet/subnet-09936b1d99c57b6cf`        ||
