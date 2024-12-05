@@ -3,7 +3,9 @@
 * **IAM user**: `gchoy`
 * **Account ID**: `398018169858`
 
-Since AWS IDs may change on TF updates, the use of names is preferred here. Use `_` as the delimiter for naming.
+Since AWS IDs may change on TF updates, the use of names is preferred here. 
+
+Use `-` as the delimiter for naming where possible as AWS doesn't like `_` a lot of the times. TF variables should use the `_` though.
 
 ## Networking
 
