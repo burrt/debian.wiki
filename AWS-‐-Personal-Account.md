@@ -9,9 +9,12 @@ Use `-` as the delimiter for naming where possible as AWS doesn't like `_` a lot
 
 ## Networking
 
+### VPC
+
 * **VPC**: `main_vpc`
 * **VPC CIDR (ipv4)**: `10.0.0.0/16`
 * ipv6 is auto assigned
+* An internet gateway is attached for the 
 
 ### Subnets
 
