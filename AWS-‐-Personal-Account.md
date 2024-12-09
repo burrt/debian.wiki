@@ -14,7 +14,7 @@ Use `-` as the delimiter for naming where possible as AWS doesn't like `_` a lot
 * **VPC**: `main_vpc`
 * **VPC CIDR (ipv4)**: `10.0.0.0/16`
 * ipv6 is auto assigned
-* An internet gateway is attached for the 
+* An internet gateway is needed with a route table with routes for public traffic to the internet gateway
 
 ### Subnets
 
