@@ -48,7 +48,7 @@ Dev steps:
 * SSH: `ssh -i "aws-ec2.pem" ec2-user@52.62.129.136`
 * Amazon Linux - some gimped down crap
 * Install redis-cli: `sudo dnf install redis6.aarch64`
-* Connect: `redis6-cli -h shared-cache-cluster.m18jqs.0001.apse2.cache.amazonaws.com`
+* Connect: `redis6-cli -h hostname --tls`
 
 # Resources
 
