@@ -41,6 +41,7 @@ Essentially virtual firewalls.
 |`elasticache_redis_in_traffic_sg`|Inbound TCP Port 6379                                |
 
 Use an AWS Elastic IP (static).
+Will need to ensure the internet gateway has been created, and then associate the Elastic IP to the EC2 instance.
 
 Dev steps:
 
