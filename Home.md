@@ -2,6 +2,12 @@
 
 A bunch of random stuff that's handy every now and then.
 
+## Package managers
+
+* rvm - Ruby
+* sdkman - Java
+* nvm - Node
+
 ## Exiting VIM
 
 `:wq` or `:x`
