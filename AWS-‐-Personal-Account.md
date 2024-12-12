@@ -74,6 +74,7 @@ Doesn't need a VPC?
 
 * Use [OIDC provider](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/dynamic-provider-credentials/aws-configuration)
 * IAM Role: `arn:aws:iam::398018169858:role/HcpTerraformRole`
+  * This role needs a large set of privileged permissions to deploy lambda, setup networking, elasticache etc.
 * The IAM policies attached would be quite extensive for any AWS services it deploys/manages
 * The IAM trust relationship defines the HCP Terraform OIDC configuration
 * [Setup guide for HCP Terraform](https://developer.hashicorp.com/terraform/tutorials/automation/github-actions)
