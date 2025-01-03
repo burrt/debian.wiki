@@ -42,7 +42,7 @@ Essentially virtual firewalls.
 
 Use an AWS Elastic IP (static).
 Will need to ensure the internet gateway has been created, and then associate the Elastic IP to the EC2 instance.
-Will need to update my laptop IP address in HCP TF ENV variable.
+**Will need to update my laptop IP address in HCP TF ENV variable.**
 
 Dev steps:
 
@@ -79,7 +79,7 @@ Needed to be configured with:
 
 * VPC
 * Security groups which allows access to Redis
-* In the public subnets - TODO: should be the private ones maybe?
+* In the private subnets
 * Resource based policy (this is attached to the lambda, not through IAM?)
 
 # Authentication
