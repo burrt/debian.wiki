@@ -66,7 +66,7 @@ The API Gateway has an authorizer attached to it, which is then linked to an AWS
 * API: https://2wwtpu9vd1.execute-api.ap-southeast-2.amazonaws.com/dev
 * API Gateway Authorizer ID: `djm4zo`
 * API Gateway needs permissions to invoke the Lambda
-* 
+* Created IAM role for logging into Cloudwatch
 
 ## Lambda
 
