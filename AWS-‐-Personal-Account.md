@@ -61,12 +61,26 @@ Dev steps:
 
 ## API Gateway
 
-Doesn't need a VPC?
+The API Gateway has an authorizer attached to it, which is then linked to an AWS Lambda.
+
+* API: https://2wwtpu9vd1.execute-api.ap-southeast-2.amazonaws.com/dev
+* API Gateway Authorizer ID: `djm4zo`
+* API Gateway needs permissions to invoke the Lambda
+* 
 
 ## Lambda
 
 * Lambdas are built and tested in GitHub Actions, however, are not deployed anymore to AWS
 * The build binaries are zipped, and used by terraform to deploy (file hash is checked)
+
+Web API Lambda
+
+Needed to be configured with:
+
+* VPC
+* Security groups which allows access to Redis
+* In the public subnets - TODO: should be the private ones maybe?
+* Resource based policy (this is attached to the lambda, not through IAM?)
 
 # Authentication
 
