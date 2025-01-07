@@ -37,12 +37,14 @@ Essentially virtual firewalls.
 |---|---|
 |`ec2-jump-box-ssh-sg`            |Inbound SSH 22, laptop IP                            |
 |`ec2-jump-box-ssh-sg`            |Outbound All traffic, ipv4: 0.0.0.0/0, ipv6: ::/0    |
-|`elasticache_redis_in_traffic_sg`|Inbound TCP Port 6379 from `ec2-jump-box-ssh-sg` only|
-|`elasticache_redis_in_traffic_sg`|Inbound TCP Port 6379                                |
+|`elasticache_redis_in_traffic_sg`|Inbound TCP Port 6379 from `ec2-jump-box-ssh-sg`, `lambda-dotnet-web-api-sg` only|
+|`elasticache_redis_in_traffic_sg`|Outbound All traffic, ipv4: 0.0.0.0/0, ipv6: ::/0                                |
 
-Use an AWS Elastic IP (static).
-Will need to ensure the internet gateway has been created, and then associate the Elastic IP to the EC2 instance.
-**Will need to update my laptop IP address in HCP TF ENV variable.**
+### EC2 SSH Box
+
+1. Allocate an Elastic IP address
+2. Will need to ensure the internet gateway has been created, and then associate the Elastic IP to the EC2 instance.
+3. **Will need to update my laptop IP address in HCP TF ENV variable.**
 
 Dev steps:
 
@@ -57,7 +59,8 @@ Dev steps:
 
 * Deployed to the private subnet groups: `[ main_subnet_private1, main_subnet_private2 ]`
 * Security group: `elasticache_redis_traffic_sg`
-* The purpose of a subnet group is if you want it to span multiple availability zones potentially. 
+* The purpose of a subnet group is if you want it to span multiple availability zones potentially.
+* Requires TLS, user authentication via IAM Redis users - `web-api-lambda-user`
 
 ## API Gateway
 
@@ -73,16 +76,18 @@ The API Gateway has an authorizer attached to it, which is then linked to an AWS
 * Lambdas are built and tested in GitHub Actions, however, are not deployed anymore to AWS
 * The build binaries are zipped, and used by terraform to deploy (file hash is checked)
 
-Web API Lambda
+### Web API Lambda
 
 Needed to be configured with:
 
 * VPC
-* Security groups which allows access to Redis
+* Security groups which allows access to Redis - `lambda-dotnet-web-api-sg`
 * In the private subnets
-* Resource based policy (this is attached to the lambda, not through IAM?)
+* IAM Role: `AwsLambdaDotnetWebApiRole`
+* Resource based policy (this is attached to the lambda, not through IAM?) to allow the API Gateway to invoke the function
+    * TBD - not sure if this can be configured at the rol level
 
-# Authentication
+# Authentication to other Platform Tools
 
 ## HCP Terraform Authenticating to AWS
 
