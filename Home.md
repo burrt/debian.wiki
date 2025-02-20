@@ -1,1 +1,1 @@
-**This wiki is no longer up to date** - please see https://cs-docs-2.gitbook.io/.
+**This wiki is no longer up to date** - please see https://cs-docs-2.gitbook.io/
